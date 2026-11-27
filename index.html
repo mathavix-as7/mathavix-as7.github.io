@@ -7,85 +7,133 @@
 <meta name="theme-color" content="#172554">
 <meta name="description" content="MATHAVIX - Master Mathematics. Build Your Future.">
 <link rel="manifest" href="manifest.json">
-<title>MATHAVIX - Learn Mathematics</title>
+<title>MATHAVIX - Mathematics Learning</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fc;
- color:#172554;
+* {
+  box-sizing: border-box;
 }
-header{
- background:linear-gradient(135deg,#172554,#2563eb);
- color:white;
- padding:28px 18px;
- border-radius:0 0 24px 24px;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #172554;
 }
-.logo{
- color:#f4b942;
- font-size:29px;
- font-weight:900;
- letter-spacing:3px;
+
+header {
+  background: linear-gradient(135deg,#172554,#2563eb);
+  color: white;
+  padding: 28px 18px;
+  border-radius: 0 0 24px 24px;
 }
-.tagline{
- font-size:23px;
- font-weight:bold;
- margin:18px 0 8px;
+
+.logo {
+  color: #f4b942;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 3px;
 }
-header p{line-height:1.6;color:#dbeafe}
-main{padding:18px;max-width:750px;margin:auto}
-h2{font-size:19px;margin:25px 0 13px}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+
+.tagline {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 18px 0 8px;
 }
-.card{
- background:white;
- padding:18px 12px;
- border-radius:15px;
- border:1px solid #e2e8f0;
- text-align:center;
- font-weight:bold;
- cursor:pointer;
- box-shadow:0 3px 10px #17255408;
+
+header p {
+  line-height: 1.6;
+  color: #dbeafe;
 }
-.card:active{background:#eaf1ff}
-#details{
- display:none;
- background:white;
- padding:20px;
- border-radius:15px;
- margin-top:20px;
- line-height:1.7;
+
+main {
+  padding: 18px;
+  max-width: 750px;
+  margin: auto;
 }
-button{
- border:0;
- background:#1d4ed8;
- color:white;
- padding:11px 17px;
- border-radius:9px;
- font-weight:bold;
+
+h2 {
+  font-size: 19px;
+  margin: 25px 0 13px;
 }
-.notice{
- background:#fff7e6;
- border:1px solid #f4d58d;
- padding:12px;
- border-radius:12px;
- margin-top:22px;
- font-size:12px;
- line-height:1.6;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
 }
-footer{
- text-align:center;
- padding:25px;
- color:#64748b;
- font-size:12px;
+
+.card {
+  background: white;
+  padding: 18px 12px;
+  border-radius: 15px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 10px #17255408;
 }
-@media(min-width:600px){
- .grid{grid-template-columns:repeat(3,1fr)}
+
+.card:active {
+  background: #eaf1ff;
+}
+
+#details {
+  display: none;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+button {
+  border: 0;
+  background: #1d4ed8;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pdf-link {
+  display: block;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 12px 0;
+  color: #1d4ed8;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.pdf-link:active {
+  background: #dbeafe;
+}
+
+.notice {
+  background: #fff7e6;
+  border: 1px solid #f4d58d;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media(min-width:600px) {
+  .grid {
+    grid-template-columns: repeat(3,1fr);
+  }
 }
 </style>
 </head>
@@ -93,104 +141,210 @@ footer{
 <body>
 
 <header>
- <div class="logo">MATHAVIX</div>
- <div class="tagline">Master Mathematics.<br>Build Your Future.</div>
- <p>
-  Your Mathematics Study Companion<br>
-  Osmania University<br>
-  M.Sc Mathematics - Semester 1
- </p>
+  <div class="logo">MATHAVIX</div>
+
+  <div class="tagline">
+    Master Mathematics.<br>
+    Build Your Future.
+  </div>
+
+  <p>
+    Your Mathematics Study Companion<br>
+    Osmania University<br>
+    M.Sc Mathematics - Semester 1
+  </p>
 </header>
 
 <main>
 
 <section id="home">
 
-<h2>📚 Semester 1 Subjects</h2>
+  <h2>📚 Semester 1 Subjects</h2>
 
-<div class="grid">
- <div class="card" onclick="openPage('Abstract Algebra')">Abstract Algebra</div>
- <div class="card" onclick="openPage('Mathematical Analysis')">Mathematical Analysis</div>
- <div class="card" onclick="openPage('Ordinary Differential Equations')">Ordinary Differential Equations</div>
- <div class="card" onclick="openPage('Numerical Analysis')">Numerical Analysis</div>
- <div class="card" onclick="openPage('Elementary Number Theory')">Elementary Number Theory</div>
-</div>
+  <div class="grid">
+    <div class="card" onclick="openPage('Abstract Algebra')">
+      Abstract Algebra
+    </div>
 
-<h2>📝 Examination Preparation</h2>
+    <div class="card" onclick="openPage('Mathematical Analysis')">
+      Mathematical Analysis
+    </div>
 
-<div class="grid">
- <div class="card" onclick="openPage('Internal Examination 1')">
- Internal 1<br>15 Marks
- </div>
- <div class="card" onclick="openPage('Internal Examination 2')">
- Internal 2<br>10 Marks
- </div>
- <div class="card" onclick="openPage('External Examination')">
- External Exam<br>70 Marks Planned
- </div>
-</div>
+    <div class="card" onclick="openPage('Ordinary Differential Equations')">
+      Ordinary Differential Equations
+    </div>
 
-<h2>📖 Study Resources</h2>
+    <div class="card" onclick="openPage('Numerical Analysis')">
+      Numerical Analysis
+    </div>
 
-<div class="grid">
- <div class="card" onclick="openPage('PDF Notes')">PDF Notes</div>
- <div class="card" onclick="openPage('Previous Question Papers')">Previous Papers</div>
- <div class="card" onclick="openPage('Important Questions')">Important Q&A</div>
- <div class="card" onclick="openPage('Practice Tests')">Practice Tests</div>
- <div class="card" onclick="openPage('Formula Sheets')">Formula Sheets</div>
- <div class="card" onclick="openPage('Unit-wise Materials')">Unit Materials</div>
-</div>
+    <div class="card" onclick="openPage('Elementary Number Theory')">
+      Elementary Number Theory
+    </div>
+  </div>
 
-<div class="notice">
- <b>Welcome to MATHAVIX!</b><br>
- Your Mathematics learning journey starts here.
- Study notes, solutions, previous papers and practice tests will be added step by step.
- Subject details and exam patterns will be verified against the latest OU syllabus before publication.
-</div>
+  <h2>📝 Examination Preparation</h2>
+
+  <div class="grid">
+    <div class="card" onclick="openPage('Internal Examination 1')">
+      Internal 1<br>15 Marks
+    </div>
+
+    <div class="card" onclick="openPage('Internal Examination 2')">
+      Internal 2<br>10 Marks
+    </div>
+
+    <div class="card" onclick="openPage('External Examination')">
+      External Exam<br>70 Marks Planned
+    </div>
+  </div>
+
+  <h2>📖 Study Resources</h2>
+
+  <div class="grid">
+    <div class="card" onclick="openPage('PDF Notes')">
+      PDF Notes
+    </div>
+
+    <div class="card" onclick="openPage('Previous Question Papers')">
+      Previous Papers
+    </div>
+
+    <div class="card" onclick="openPage('Important Questions')">
+      Important Q&A
+    </div>
+
+    <div class="card" onclick="openPage('Practice Tests')">
+      Practice Tests
+    </div>
+
+    <div class="card" onclick="openPage('Formula Sheets')">
+      Formula Sheets
+    </div>
+
+    <div class="card" onclick="openPage('Unit-wise Materials')">
+      Unit Materials
+    </div>
+  </div>
+
+  <div class="notice">
+    <b>Welcome to MATHAVIX!</b><br>
+    Your Mathematics learning journey starts here.
+    Access subject notes, unit materials and exam preparation resources.
+    More study materials will be added step by step.
+  </div>
 
 </section>
 
 <section id="details">
 
-<button onclick="goHome()">← Back to Home</button>
+  <button onclick="goHome()">← Back to Home</button>
 
-<h2 id="pageTitle"></h2>
+  <h2 id="pageTitle"></h2>
 
-<p id="pageText">
- Study materials will be added here.
-</p>
+  <div id="pageText">
+    Study materials will be added here.
+  </div>
 
 </section>
 
 </main>
 
 <footer>
- MATHAVIX © 2026<br>
- Master Mathematics. Build Your Future.
+  MATHAVIX © 2026<br>
+  Master Mathematics. Build Your Future.
 </footer>
 
 <script>
-function openPage(name){
- document.getElementById("home").style.display="none";
- document.getElementById("details").style.display="block";
- document.getElementById("pageTitle").textContent=name;
- document.getElementById("pageText").textContent=
- "Welcome to "+name+". Study materials and learning resources will be added here.";
- window.scrollTo(0,0);
+
+const pdfLink = `
+  <a class="pdf-link"
+     href="./abstract%20algebra-1.pdf"
+     target="_blank"
+     rel="noopener">
+     📖 Open Abstract Algebra – Unit 1 PDF
+  </a>
+`;
+
+function openPage(name) {
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("details").style.display = "block";
+
+  document.getElementById("pageTitle").textContent = name;
+
+  const pageText = document.getElementById("pageText");
+
+  if (name === "Abstract Algebra") {
+
+    pageText.innerHTML = `
+      <h3>OU M.Sc Mathematics – Semester 1</h3>
+      <h3>Abstract Algebra</h3>
+
+      <h3>📚 Unit-wise Study Materials</h3>
+
+      <p><b>Unit 1 – Abstract Algebra</b></p>
+
+      ${pdfLink}
+
+      <p>More units will be added soon.</p>
+    `;
+
+  } else if (name === "PDF Notes") {
+
+    pageText.innerHTML = `
+      <h3>📖 Available PDF Notes</h3>
+
+      <p><b>Abstract Algebra – Unit 1</b></p>
+
+      ${pdfLink}
+
+      <p>More subject PDFs will be added soon.</p>
+    `;
+
+  } else if (name === "Unit-wise Materials") {
+
+    pageText.innerHTML = `
+      <h3>Unit-wise Study Materials</h3>
+
+      <p><b>Abstract Algebra – Unit 1</b></p>
+
+      ${pdfLink}
+    `;
+
+  } else {
+
+    pageText.innerHTML = `
+      <h3>${name}</h3>
+      <p>Study materials and learning resources will be added here.</p>
+      <p>Stay tuned for updates on MATHAVIX.</p>
+    `;
+  }
+
+  window.scrollTo(0,0);
 }
 
-function goHome(){
- document.getElementById("details").style.display="none";
- document.getElementById("home").style.display="block";
- window.scrollTo(0,0);
+function goHome() {
+
+  document.getElementById("details").style.display = "none";
+  document.getElementById("home").style.display = "block";
+
+  window.scrollTo(0,0);
 }
 
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js")
-  .catch(error=>console.log("Offline support registration failed",error));
- });
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", () => {
+
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log(
+        "Offline support registration failed", error
+      ));
+
+  });
+
 }
+
 </script>
 
 </body>
