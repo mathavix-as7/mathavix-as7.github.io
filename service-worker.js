@@ -1,12 +1,12 @@
 
-const CACHE_NAME = "mathavix-v2";
+const CACHE_NAME = "mathavix-v3";
 
 const APP_FILES = [
-  "/MATHAVIX/",
-  "/MATHAVIX/index.html",
-  "/MATHAVIX/manifest.json",
-  "/MATHAVIX/icon-192.png",
-  "/MATHAVIX/icon-512.png"
+  "/",
+  "/index.html",
+  "/manifest.json",
+  "/icon-192.png",
+  "/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -21,7 +21,7 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys.filter(key => key !== CACHE_NAME)
-            .map(key => caches.delete(key))
+          .map(key => caches.delete(key))
       )
     )
   );
@@ -34,7 +34,10 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+        if (
+          response.ok &&
+          new URL(event.request.url).origin === self.location.origin
+        ) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache =>
             cache.put(event.request, copy)
