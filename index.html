@@ -5,14 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="MATHAVIX - Master Mathematics. Build Your Future.">
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="MATHAVIX - Mathematics Learning App">
+<link rel="manifest" href="./manifest.json">
 <title>MATHAVIX - Mathematics Learning</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -39,6 +37,7 @@ header {
   font-size: 23px;
   font-weight: bold;
   margin: 18px 0 8px;
+  line-height: 1.4;
 }
 
 header p {
@@ -109,10 +108,6 @@ button {
   text-decoration: none;
 }
 
-.pdf-link:active {
-  background: #dbeafe;
-}
-
 .notice {
   background: #fff7e6;
   border: 1px solid #f4d58d;
@@ -142,12 +137,10 @@ footer {
 
 <header>
   <div class="logo">MATHAVIX</div>
-
   <div class="tagline">
     Master Mathematics.<br>
     Build Your Future.
   </div>
-
   <p>
     Your Mathematics Study Companion<br>
     Osmania University<br>
@@ -229,9 +222,9 @@ footer {
 
   <div class="notice">
     <b>Welcome to MATHAVIX!</b><br>
-    Your Mathematics learning journey starts here.
-    Access subject notes, unit materials and exam preparation resources.
-    More study materials will be added step by step.
+    Learn mathematics with subject-wise notes,
+    unit materials and examination preparation.
+    More study materials will be added soon.
   </div>
 
 </section>
@@ -242,9 +235,7 @@ footer {
 
   <h2 id="pageTitle"></h2>
 
-  <div id="pageText">
-    Study materials will be added here.
-  </div>
+  <div id="pageText"></div>
 
 </section>
 
@@ -257,14 +248,20 @@ footer {
 
 <script>
 
-const pdfLink = `
-  <a class="pdf-link"
-     href="./abstract%20algebra-1.pdf"
-     target="_blank"
-     rel="noopener">
-     📖 Open Abstract Algebra – Unit 1 PDF
-  </a>
-`;
+// Uploaded PDF filename
+const abstractAlgebraPDF =
+  "./Abstract%20Algebra%20-%20Unit%201.pdf";
+
+function pdfButton() {
+  return `
+    <a class="pdf-link"
+       href="${abstractAlgebraPDF}"
+       target="_blank"
+       rel="noopener">
+       📖 Open Abstract Algebra – Unit 1 PDF
+    </a>
+  `;
+}
 
 function openPage(name) {
 
@@ -285,7 +282,7 @@ function openPage(name) {
 
       <p><b>Unit 1 – Abstract Algebra</b></p>
 
-      ${pdfLink}
+      ${pdfButton()}
 
       <p>More units will be added soon.</p>
     `;
@@ -293,31 +290,25 @@ function openPage(name) {
   } else if (name === "PDF Notes") {
 
     pageText.innerHTML = `
-      <h3>📖 Available PDF Notes</h3>
-
+      <h3>Available PDF Notes</h3>
       <p><b>Abstract Algebra – Unit 1</b></p>
-
-      ${pdfLink}
-
-      <p>More subject PDFs will be added soon.</p>
+      ${pdfButton()}
+      <p>More notes will be added soon.</p>
     `;
 
   } else if (name === "Unit-wise Materials") {
 
     pageText.innerHTML = `
       <h3>Unit-wise Study Materials</h3>
-
       <p><b>Abstract Algebra – Unit 1</b></p>
-
-      ${pdfLink}
+      ${pdfButton()}
     `;
 
   } else {
 
     pageText.innerHTML = `
       <h3>${name}</h3>
-      <p>Study materials and learning resources will be added here.</p>
-      <p>Stay tuned for updates on MATHAVIX.</p>
+      <p>Study materials will be added here soon.</p>
     `;
   }
 
@@ -333,16 +324,10 @@ function goHome() {
 }
 
 if ("serviceWorker" in navigator) {
-
   window.addEventListener("load", () => {
-
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log(
-        "Offline support registration failed", error
-      ));
-
+      .catch(error => console.log(error));
   });
-
 }
 
 </script>
