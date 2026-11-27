@@ -1,0 +1,10 @@
+
+{
+  "name": "MATHAVIX - Mathematics Learning",
+  "short_name": "MATHAVIX",
+  "description": "Master Mathematics. Build Your Future.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fc",
+  "theme_color": "#172554"
+}
