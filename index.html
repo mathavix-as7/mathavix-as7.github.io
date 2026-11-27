@@ -5,12 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172554">
-<meta name="description" content="MATHAVIX - Mathematics Learning App">
+<meta name="description" content="MATHAVIX Mathematics Learning App">
 <link rel="manifest" href="./manifest.json">
 <title>MATHAVIX - Mathematics Learning</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -137,10 +139,12 @@ footer {
 
 <header>
   <div class="logo">MATHAVIX</div>
+
   <div class="tagline">
     Master Mathematics.<br>
     Build Your Future.
   </div>
+
   <p>
     Your Mathematics Study Companion<br>
     Osmania University<br>
@@ -155,6 +159,7 @@ footer {
   <h2>📚 Semester 1 Subjects</h2>
 
   <div class="grid">
+
     <div class="card" onclick="openPage('Abstract Algebra')">
       Abstract Algebra
     </div>
@@ -174,11 +179,13 @@ footer {
     <div class="card" onclick="openPage('Elementary Number Theory')">
       Elementary Number Theory
     </div>
+
   </div>
 
   <h2>📝 Examination Preparation</h2>
 
   <div class="grid">
+
     <div class="card" onclick="openPage('Internal Examination 1')">
       Internal 1<br>15 Marks
     </div>
@@ -190,11 +197,13 @@ footer {
     <div class="card" onclick="openPage('External Examination')">
       External Exam<br>70 Marks Planned
     </div>
+
   </div>
 
   <h2>📖 Study Resources</h2>
 
   <div class="grid">
+
     <div class="card" onclick="openPage('PDF Notes')">
       PDF Notes
     </div>
@@ -218,13 +227,13 @@ footer {
     <div class="card" onclick="openPage('Unit-wise Materials')">
       Unit Materials
     </div>
+
   </div>
 
   <div class="notice">
     <b>Welcome to MATHAVIX!</b><br>
     Learn mathematics with subject-wise notes,
     unit materials and examination preparation.
-    More study materials will be added soon.
   </div>
 
 </section>
@@ -248,11 +257,12 @@ footer {
 
 <script>
 
-// Uploaded PDF filename
+// Exact uploaded PDF filename
 const abstractAlgebraPDF =
-  "./Abstract%20Algebra%20-%20Unit%201.pdf";
+  "./Abstract%20Algebra%20Unit%201.pdf";
 
 function pdfButton() {
+
   return `
     <a class="pdf-link"
        href="${abstractAlgebraPDF}"
@@ -266,6 +276,7 @@ function pdfButton() {
 function openPage(name) {
 
   document.getElementById("home").style.display = "none";
+
   document.getElementById("details").style.display = "block";
 
   document.getElementById("pageTitle").textContent = name;
@@ -276,6 +287,7 @@ function openPage(name) {
 
     pageText.innerHTML = `
       <h3>OU M.Sc Mathematics – Semester 1</h3>
+
       <h3>Abstract Algebra</h3>
 
       <h3>📚 Unit-wise Study Materials</h3>
@@ -291,16 +303,21 @@ function openPage(name) {
 
     pageText.innerHTML = `
       <h3>Available PDF Notes</h3>
+
       <p><b>Abstract Algebra – Unit 1</b></p>
+
       ${pdfButton()}
-      <p>More notes will be added soon.</p>
+
+      <p>More PDFs will be added soon.</p>
     `;
 
   } else if (name === "Unit-wise Materials") {
 
     pageText.innerHTML = `
       <h3>Unit-wise Study Materials</h3>
+
       <p><b>Abstract Algebra – Unit 1</b></p>
+
       ${pdfButton()}
     `;
 
@@ -308,6 +325,7 @@ function openPage(name) {
 
     pageText.innerHTML = `
       <h3>${name}</h3>
+
       <p>Study materials will be added here soon.</p>
     `;
   }
@@ -318,16 +336,21 @@ function openPage(name) {
 function goHome() {
 
   document.getElementById("details").style.display = "none";
+
   document.getElementById("home").style.display = "block";
 
   window.scrollTo(0,0);
 }
 
 if ("serviceWorker" in navigator) {
+
   window.addEventListener("load", () => {
+
     navigator.serviceWorker.register("./service-worker.js")
       .catch(error => console.log(error));
+
   });
+
 }
 
 </script>
