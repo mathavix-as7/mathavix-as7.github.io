@@ -4,1248 +4,793 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091426">
-<meta name="description" content="MATHAVIX Mathematics Learning Platform">
-<title>MATHAVIX - Mathematics Learning</title>
-
-<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071426">
+<title>MATHAVIX | Mathematics Learning</title>
 
 <style>
 :root {
-    --bg:#081426;
-    --panel:#10223a;
-    --panel2:#152b46;
-    --gold:#d4af37;
-    --gold2:#f3d779;
-    --text:#f5f6fa;
-    --muted:#a9b7ca;
-    --border:rgba(212,175,55,.22);
-    --green:#35c98b;
-    --red:#ff6577;
-    --blue:#63b8ff;
-    --shadow:0 8px 28px rgba(0,0,0,.23);
+  --bg: #071426;
+  --panel: #102541;
+  --card: #132b49;
+  --gold: #d4af37;
+  --white: #f4f6fb;
+  --muted: #b9c5d6;
+  --border: #344b68;
+  --purple: #c59cff;
+  --blue: #68baff;
+  --green: #6cdda1;
+  --orange: #ffb36b;
 }
-body.light {
-    --bg:#f1f4f9;
-    --panel:#ffffff;
-    --panel2:#e9eef6;
-    --text:#17243a;
-    --muted:#617087;
-    --border:rgba(150,120,30,.2);
-    --shadow:0 8px 25px rgba(20,35,60,.08);
-}
+
 * {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-html {
-    scroll-behavior:smooth;
-}
+
 body {
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial,Helvetica,sans-serif;
-    min-height:100vh;
-    transition:.2s;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  min-height: 100vh;
+  padding-bottom: 85px;
 }
+
 button {
-    font:inherit;
-    cursor:pointer;
+  font: inherit;
 }
-.app-container {
-    max-width:1100px;
-    min-height:100vh;
-    margin:auto;
-    padding-bottom:90px;
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #091a30;
 }
-.header {
-    height:68px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 17px;
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:var(--bg);
-    border-bottom:1px solid var(--border);
+
+.logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #071426;
+  font-size: 28px;
+  font-weight: 900;
+  border-radius: 12px;
 }
-.brand {
-    display:flex;
-    align-items:center;
-    gap:11px;
+
+.brand h1 {
+  color: #f4d477;
+  font-size: 23px;
+  letter-spacing: 1.5px;
 }
-.brand-logo {
-    height:42px;
-    width:42px;
-    display:grid;
-    place-items:center;
-    border-radius:13px;
-    background:linear-gradient(140deg,var(--gold2),var(--gold));
-    color:#17243a;
-    font-size:23px;
-    font-weight:900;
+
+.brand p {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 3px;
 }
-.brand-name {
-    color:var(--gold2);
-    font-size:20px;
-    font-weight:900;
-    letter-spacing:1px;
+
+.container {
+  width: min(100% - 28px, 900px);
+  margin: auto;
 }
-.brand-caption {
-    font-size:9px;
-    color:var(--muted);
-    letter-spacing:1px;
-}
-.icon-button {
-    width:40px;
-    height:40px;
-    border:1px solid var(--border);
-    border-radius:12px;
-    background:var(--panel);
-    color:var(--gold2);
-    font-size:18px;
-}
-.main {
-    padding:18px;
-}
+
 .page {
-    display:none;
-    animation:appear .2s ease;
+  display: none;
+  padding: 22px 0 30px;
+  animation: appear .25s ease;
 }
+
 .page.active {
-    display:block;
+  display: block;
 }
+
 @keyframes appear {
-    from {opacity:0;transform:translateY(5px)}
-    to {opacity:1;transform:translateY(0)}
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+
 .hero {
-    padding:26px 21px;
-    border-radius:23px;
-    border:1px solid var(--border);
-    background:
-      radial-gradient(circle at 90% 10%,rgba(212,175,55,.22),transparent 40%),
-      linear-gradient(135deg,#142f50,#0b192b);
-    box-shadow:var(--shadow);
-    margin-bottom:24px;
+  background: linear-gradient(135deg,#102541,#172e4b);
+  border: 1px solid var(--border);
+  padding: 25px 20px;
+  border-radius: 20px;
+  margin-bottom: 24px;
 }
-body.light .hero {
-    background:linear-gradient(135deg,#e5edf9,#fff);
-}
+
 .hero-label {
-    display:inline-block;
-    color:var(--gold2);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:5px 10px;
-    font-size:10px;
-    font-weight:bold;
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid #806c32;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
 }
-.hero h1 {
-    font-size:29px;
-    margin-top:15px;
-    line-height:1.3;
+
+.hero h2 {
+  color: #f4d477;
+  font-size: clamp(25px,6vw,36px);
+  line-height: 1.2;
+  margin-bottom: 12px;
 }
-.hero h1 span {
-    color:var(--gold2);
-}
+
 .hero p {
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.6;
-    margin-top:9px;
-    max-width:480px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
 }
+
 .section-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:23px 0 14px;
+  font-size: 19px;
+  margin-bottom: 15px;
+  color: var(--white);
 }
-.section-heading h2 {
-    font-size:17px;
-    font-weight:800;
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
 }
-.section-heading small {
-    color:var(--muted);
-    font-size:10px;
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 17px 14px;
+  min-height: 155px;
+  text-align: left;
+  color: var(--white);
+  cursor: pointer;
+  transition: transform .2s,border-color .2s;
 }
-.gold-line {
-    width:35px;
-    height:3px;
-    background:var(--gold);
-    border-radius:5px;
-    margin-top:6px;
+
+.card:active {
+  transform: scale(.97);
 }
-.home-grid {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:13px;
+
+.card:hover {
+  border-color: var(--gold);
 }
-.home-card {
-    min-height:155px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:19px;
-    padding:16px;
-    cursor:pointer;
-    transition:.2s;
-    position:relative;
-    overflow:hidden;
+
+.card-icon {
+  font-size: 29px;
+  margin-bottom: 12px;
 }
-.home-card:active {
-    transform:scale(.97);
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
 }
-.home-card .symbol {
-    width:45px;
-    height:45px;
-    border-radius:14px;
-    display:grid;
-    place-items:center;
-    background:var(--panel2);
-    font-size:23px;
-    margin-bottom:13px;
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
-.home-card h3 {
-    font-size:13px;
-    font-weight:800;
-}
-.home-card p {
-    color:var(--muted);
-    font-size:10px;
-    line-height:1.5;
-    margin-top:6px;
-}
-.home-card .arrow {
-    position:absolute;
-    top:14px;
-    right:15px;
-    color:var(--gold2);
-}
-.home-card:focus-visible,
-.nav-button:focus-visible {
-    outline:2px solid var(--gold2);
-    outline-offset:3px;
-}
+
+.purple h3, .purple .page-title { color: var(--purple); }
+.blue h3, .blue .page-title { color: var(--blue); }
+.green h3, .green .page-title { color: var(--green); }
+.orange h3, .orange .page-title { color: var(--orange); }
+
 .page-title {
-    font-size:25px;
-    font-weight:850;
+  font-size: 26px;
+  margin-bottom: 9px;
 }
-.page-subtitle {
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.6;
-    margin-top:6px;
-    margin-bottom:20px;
+
+.page-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 22px;
 }
-.panel {
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:17px;
-    margin-bottom:13px;
-}
-.panel h3 {
-    font-size:14px;
-    margin-bottom:7px;
-}
-.panel p {
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.6;
-}
-.quick-row {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:12px 0;
-    border-bottom:1px solid var(--border);
-}
-.quick-row:last-child {
-    border-bottom:0;
-}
-.quick-icon {
-    width:38px;
-    height:38px;
-    border-radius:12px;
-    background:var(--panel2);
-    display:grid;
-    place-items:center;
-    font-size:18px;
-}
-.quick-text {
-    flex:1;
-}
-.quick-text strong {
-    display:block;
-    font-size:12px;
-}
-.quick-text span {
-    display:block;
-    color:var(--muted);
-    font-size:10px;
-    margin-top:3px;
-}
-.bottom-nav {
-    position:fixed;
-    bottom:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:100%;
-    max-width:1100px;
-    height:72px;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    background:var(--panel);
-    border-top:1px solid var(--border);
-    z-index:200;
-}
-.nav-button {
-    border:0;
-    background:transparent;
-    color:var(--muted);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-}
-.nav-button .nav-icon {
-    font-size:19px;
-}
-.nav-button .nav-label {
-    font-size:9px;
-    font-weight:700;
-}
-.nav-button.active {
-    color:var(--gold2);
-}
+
 .back-button {
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    border:1px solid var(--border);
-    background:var(--panel);
-    color:var(--text);
-    border-radius:11px;
-    padding:9px 13px;
-    margin-bottom:17px;
-    font-size:12px;
-    font-weight:bold;
+  background: #1a3555;
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  margin-bottom: 20px;
 }
-.back-button span {
-    color:var(--gold2);
+
+.item-list {
+  display: grid;
+  gap: 11px;
 }
-.placeholder {
-    text-align:center;
-    padding:35px 18px;
-    background:var(--panel);
-    border:1px dashed var(--border);
-    border-radius:18px;
+
+.item-button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
-.placeholder .big-icon {
-    font-size:40px;
-    margin-bottom:12px;
+
+.item-button strong {
+  display: block;
+  margin-bottom: 5px;
 }
-.placeholder h3 {
-    font-size:15px;
+
+.item-button small {
+  color: var(--muted);
+  line-height: 1.4;
 }
-.placeholder p {
-    color:var(--muted);
-    font-size:11px;
-    margin-top:7px;
-    line-height:1.6;
+
+.item-button span {
+  color: var(--gold);
+  font-size: 20px;
 }
-.btn {
-    border:0;
-    border-radius:11px;
-    padding:11px 16px;
-    font-size:12px;
-    font-weight:800;
+
+.subheading {
+  color: var(--gold);
+  font-size: 16px;
+  margin: 22px 0 12px;
 }
-.btn-gold {
-    background:linear-gradient(135deg,var(--gold2),var(--gold));
-    color:#142238;
+
+.empty-note {
+  color: var(--muted);
+  background: #102541;
+  border: 1px dashed var(--border);
+  padding: 18px;
+  border-radius: 12px;
+  line-height: 1.6;
 }
-.btn-outline {
-    background:transparent;
-    border:1px solid var(--gold);
-    color:var(--gold2);
+
+footer {
+  text-align: center;
+  color: #8d9db3;
+  font-size: 11px;
+  padding: 22px 10px;
 }
-.form-control {
-    width:100%;
-    padding:12px;
-    border:1px solid var(--border);
-    border-radius:11px;
-    background:var(--panel);
-    color:var(--text);
-    outline:none;
+
+.bottom-nav {
+  position: fixed;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  background: #0c1d32;
+  border-top: 1px solid var(--border);
+  padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
 }
-.form-control:focus {
-    border-color:var(--gold);
+
+.nav-button {
+  border: 0;
+  background: transparent;
+  color: #aab8cb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 0;
 }
-.status {
-    display:inline-block;
-    padding:4px 9px;
-    border-radius:20px;
-    font-size:9px;
-    font-weight:800;
+
+.nav-button .nav-icon {
+  font-size: 20px;
 }
-.status-ready {
-    background:rgba(53,201,139,.13);
-    color:var(--green);
+
+.nav-button.active {
+  color: var(--gold);
 }
-.status-coming {
-    background:rgba(212,175,55,.13);
-    color:var(--gold2);
+
+.hidden {
+  display: none !important;
 }
-.toast {
-    position:fixed;
-    z-index:500;
-    bottom:88px;
-    left:50%;
-    transform:translateX(-50%);
-    max-width:90%;
-    padding:12px 17px;
-    border-radius:12px;
-    background:#263c55;
-    color:white;
-    font-size:12px;
-    box-shadow:var(--shadow);
-    display:none;
-    text-align:center;
-}
-.toast.show {
-    display:block;
-}
-.footer-note {
-    text-align:center;
-    color:var(--muted);
-    font-size:10px;
-    padding:22px 0;
-}
-@media(min-width:650px) {
-    .main {padding:28px}
-    .home-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
-    .home-card {min-height:175px;padding:19px}
-    .hero {padding:36px}
-    .hero h1 {font-size:36px}
-}
-@media(max-width:360px) {
-    .main {padding:12px}
-    .hero h1 {font-size:24px}
-    .brand-name {font-size:17px}
-    .nav-button .nav-label {font-size:8px}
+
+@media (min-width:650px) {
+  .cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .card {
+    min-height: 175px;
+    padding: 22px;
+  }
 }
 </style>
 </head>
-
 <body>
 
-<div class="app-container">
-
-<header class="header">
-    <div class="brand">
-        <div class="brand-logo">M</div>
-        <div>
-            <div class="brand-name">MATHAVIX</div>
-            <div class="brand-caption">MATHEMATICS LEARNING</div>
-        </div>
-    </div>
-    <button class="icon-button" id="themeToggle"
-        aria-label="Toggle theme">☀</button>
+<header>
+  <div class="logo">M</div>
+  <div class="brand">
+    <h1>MATHAVIX</h1>
+    <p>MATHEMATICS LEARNING</p>
+  </div>
 </header>
 
-<main class="main" id="mainContent">
+<main class="container">
 
-<!-- HOME -->
-<section class="page active" id="homePage">
-
+  <!-- HOME PAGE -->
+  <section id="homePage" class="page active">
     <div class="hero">
-        <span class="hero-label">✦ M.SC MATHEMATICS</span>
-        <h1>Welcome to <span>MATHAVIX</span></h1>
-        <p>
-            Your complete learning platform for M.Sc Mathematics,
-            CSIR-NET preparation, previous papers and mathematical
-            problem-solving practice.
-        </p>
+      <div class="hero-label">M.SC MATHEMATICS</div>
+      <h2>Welcome to MATHAVIX</h2>
+      <p>
+        Your complete learning platform for M.Sc Mathematics,
+        CSIR-NET preparation, previous papers and mathematical
+        problem-solving practice.
+      </p>
+      <br>
+      <strong style="color:#f4d477">Explore MATHAVIX</strong>
     </div>
 
-    <div class="section-heading">
-        <div>
-            <h2>Explore MATHAVIX</h2>
-            <div class="gold-line"></div>
-        </div>
-        <small>Choose your section</small>
-    </div>
+    <h2 class="section-heading">Choose your section</h2>
 
-    <div class="home-grid">
+    <div class="cards">
 
-        <div class="home-card" data-open="materialsPage"
-             role="button" tabindex="0">
-            <span class="arrow">↗</span>
-            <div class="symbol">📚</div>
-            <h3>Study Materials</h3>
-            <p>Semester-wise subjects, notes and PDF files.</p>
-        </div>
+      <button class="card purple"
+        onclick="openPage('internalPage','Internal Exams')">
+        <div class="card-icon">📝</div>
+        <h3>Internal Exams</h3>
+        <p>Semester-wise internal examination papers.</p>
+      </button>
 
-        <div class="home-card" data-open="testPage"
-             role="button" tabindex="0">
-            <span class="arrow">↗</span>
-            <div class="symbol">📝</div>
-            <h3>Online Test Series</h3>
-            <p>CSIR-NET Part A, B, C and full mock tests.</p>
-        </div>
+      <button class="card blue"
+        onclick="openPage('materialsPage','Study Materials')">
+        <div class="card-icon">📚</div>
+        <h3>Study Materials</h3>
+        <p>Semester-wise subjects, notes and PDF files.</p>
+      </button>
 
-        <div class="home-card" data-open="speedPage"
-             role="button" tabindex="0">
-            <span class="arrow">↗</span>
-            <div class="symbol">⚡</div>
-            <h3>Speed Maths</h3>
-            <p>Timed practice from Easy to Expert.</p>
-        </div>
+      <button class="card green"
+        onclick="openPage('speedPage','Speed Maths')">
+        <div class="card-icon">⚡</div>
+        <h3>Speed Maths</h3>
+        <p>Timed practice from Easy to Expert.</p>
+      </button>
 
-        <div class="home-card" data-open="pyqPage"
-             role="button" tabindex="0">
-            <span class="arrow">↗</span>
-            <div class="symbol">📄</div>
-            <h3>Previous Year Papers</h3>
-            <p>Previous examination papers and solutions.</p>
-        </div>
+      <button class="card orange"
+        onclick="openPage('pyqPage','Previous Year Papers')">
+        <div class="card-icon">📂</div>
+        <h3>Previous Year Papers</h3>
+        <p>Previous examination papers and solutions.</p>
+      </button>
 
     </div>
+  </section>
 
-    <div class="section-heading">
-        <div>
-            <h2>Your Learning Centre</h2>
-            <div class="gold-line"></div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <div class="quick-row">
-            <div class="quick-icon">🎓</div>
-            <div class="quick-text">
-                <strong>M.Sc Mathematics</strong>
-                <span>Semester-wise academic resources</span>
-            </div>
-        </div>
-        <div class="quick-row">
-            <div class="quick-icon">🎯</div>
-            <div class="quick-text">
-                <strong>CSIR-NET Preparation</strong>
-                <span>Practice and examination preparation</span>
-            </div>
-        </div>
-        <div class="quick-row">
-            <div class="quick-icon">⚡</div>
-            <div class="quick-text">
-                <strong>Speed and Accuracy</strong>
-                <span>Build confidence with regular practice</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-note">
-        MATHAVIX · Learn More. Think Better. Achieve More.
-    </div>
-</section>
-
-<!-- MATERIALS -->
-<section class="page" id="materialsPage">
-    <h1 class="page-title">Study Materials</h1>
-    <p class="page-subtitle">
-        Select a semester, then choose a subject to view its PDF files.
+  <!-- INTERNAL EXAMS -->
+  <section id="internalPage" class="page purple">
+    <button class="back-button" onclick="goHome()">← Home</button>
+    <h2 class="page-title">Internal Exams</h2>
+    <p class="page-description">
+      Select your semester and internal examination.
     </p>
+
+    <div class="item-list">
+      <button class="item-button" onclick="showInternalOptions()">
+        <div>
+          <strong>Semester 1</strong>
+          <small>M.Sc Mathematics – First Semester</small>
+        </div>
+        <span>›</span>
+      </button>
+    </div>
+
+    <div id="internalOptions" class="hidden">
+      <h3 class="subheading">Choose Internal Examination</h3>
+
+      <div class="item-list">
+        <button class="item-button"
+          onclick="showInternalPapers(1)">
+          <div>
+            <strong>Internal 1</strong>
+            <small>First internal examination papers</small>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button class="item-button"
+          onclick="showInternalPapers(2)">
+          <div>
+            <strong>Internal 2</strong>
+            <small>Second internal examination papers</small>
+          </div>
+          <span>›</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="internalPaperList"></div>
+  </section>
+
+  <!-- STUDY MATERIALS -->
+  <section id="materialsPage" class="page blue">
+    <button class="back-button" onclick="goHome()">← Home</button>
+    <h2 class="page-title">Study Materials</h2>
+    <p class="page-description">
+      Select a semester to explore subjects and available notes.
+    </p>
+
+    <div id="semesterList" class="item-list">
+      <button class="item-button" onclick="showMaterials(1)">
+        <div><strong>Semester 1</strong><small>Five subjects</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showMaterials(2)">
+        <div><strong>Semester 2</strong><small>Five subjects</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showMaterials(3)">
+        <div><strong>Semester 3</strong><small>Available notes and upcoming subjects</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showMaterials(4)">
+        <div><strong>Semester 4</strong><small>Subject information</small></div>
+        <span>›</span>
+      </button>
+    </div>
+
     <div id="materialsContent"></div>
-</section>
+  </section>
 
-<!-- TEST SERIES -->
-<section class="page" id="testPage">
-    <h1 class="page-title">Online Test Series</h1>
-    <p class="page-subtitle">
-        CSIR-NET Mathematical Sciences preparation.
+  <!-- SPEED MATHS -->
+  <section id="speedPage" class="page green">
+    <button class="back-button" onclick="goHome()">← Home</button>
+    <h2 class="page-title">Speed Maths</h2>
+    <p class="page-description">
+      Improve your calculation speed with different practice levels.
     </p>
-    <div id="testContent"></div>
-</section>
 
-<!-- SPEED MATHS -->
-<section class="page" id="speedPage">
-    <h1 class="page-title">Speed Maths</h1>
-    <p class="page-subtitle">
-        Improve your calculation speed and accuracy.
-    </p>
+    <div class="item-list">
+      <button class="item-button" onclick="showSpeedLevel('Easy')">
+        <div><strong>Easy</strong><small>Start with basic calculations</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showSpeedLevel('Medium')">
+        <div><strong>Medium</strong><small>Build calculation accuracy</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showSpeedLevel('Hard')">
+        <div><strong>Hard</strong><small>Challenge your speed</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showSpeedLevel('Expert')">
+        <div><strong>Expert</strong><small>Advanced calculation practice</small></div>
+        <span>›</span>
+      </button>
+    </div>
+
     <div id="speedContent"></div>
-</section>
+  </section>
 
-<!-- PYQ -->
-<section class="page" id="pyqPage">
-    <h1 class="page-title">Previous Year Papers</h1>
-    <p class="page-subtitle">
-        Select an examination year to access available papers.
+  <!-- PREVIOUS YEAR PAPERS -->
+  <section id="pyqPage" class="page orange">
+    <button class="back-button" onclick="goHome()">← Home</button>
+    <h2 class="page-title">Previous Year Papers</h2>
+    <p class="page-description">
+      Choose a semester to view available university examination papers.
     </p>
+
+    <div class="item-list">
+      <button class="item-button" onclick="showPYQ(1)">
+        <div><strong>Semester 1</strong><small>University question papers</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showPYQ(2)">
+        <div><strong>Semester 2</strong><small>University question papers</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showPYQ(3)">
+        <div><strong>Semester 3</strong><small>Coming soon</small></div>
+        <span>›</span>
+      </button>
+      <button class="item-button" onclick="showPYQ(4)">
+        <div><strong>Semester 4</strong><small>Coming soon</small></div>
+        <span>›</span>
+      </button>
+    </div>
+
     <div id="pyqContent"></div>
-</section>
+  </section>
 
 </main>
 
+<footer>
+  MATHAVIX · Mathematics Learning Platform
+</footer>
+
 <!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav" id="bottomNavigation">
+<nav class="bottom-nav">
+  <button class="nav-button active" id="navHome"
+    onclick="goHome()">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </button>
 
-    <button class="nav-button active" data-open="homePage">
-        <span class="nav-icon">⌂</span>
-        <span class="nav-label">Home</span>
-    </button>
+  <button class="nav-button" id="navMaterials"
+    onclick="openPage('materialsPage','Study Materials')">
+    <span class="nav-icon">▤</span>
+    <span>Materials</span>
+  </button>
 
-    <button class="nav-button" data-open="materialsPage">
-        <span class="nav-icon">📚</span>
-        <span class="nav-label">Materials</span>
-    </button>
+  <button class="nav-button" id="navSpeed"
+    onclick="openPage('speedPage','Speed Maths')">
+    <span class="nav-icon">ϟ</span>
+    <span>Speed</span>
+  </button>
 
-    <button class="nav-button" data-open="testPage">
-        <span class="nav-icon">📝</span>
-        <span class="nav-label">Test</span>
-    </button>
-
-    <button class="nav-button" data-open="speedPage">
-        <span class="nav-icon">⚡</span>
-        <span class="nav-label">Speed</span>
-    </button>
-
-    <button class="nav-button" data-open="pyqPage">
-        <span class="nav-icon">📄</span>
-        <span class="nav-label">PYQ</span>
-    </button>
-
+  <button class="nav-button" id="navPYQ"
+    onclick="openPage('pyqPage','Previous Year Papers')">
+    <span class="nav-icon">▣</span>
+    <span>PYQ</span>
+  </button>
 </nav>
 
-<div class="toast" id="appToast"></div>
-
-<!--
-================================================
-PART 1 ENDS HERE.
-
-PART 2 WILL ADD:
-- Semester 1, 2, 3 and 4
-- Subject-wise PDF lists
-- Exact PDF file paths
-- Actual PDF opening
-- PYQ 2023 and 2024 paper links
-- Working back navigation
-
-DO NOT CLOSE THE APP CONTAINER, BODY OR HTML HERE.
-================================================
--->
 <script>
+/* =================================
+   MATHAVIX PAGE NAVIGATION
+================================= */
 
-/* ============================================
-   MATHAVIX PART 1 JAVASCRIPT
-   SHARED NAVIGATION AND THEME
-============================================ */
+function openPage(pageId, navName) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-const MATHAVIX = {
-    currentPage: "homePage",
-    history: ["homePage"]
-};
+  document.getElementById(pageId).classList.add("active");
 
-const pageIds = [
-    "homePage",
-    "materialsPage",
-    "testPage",
-    "speedPage",
-    "pyqPage"
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const navMap = {
+    "Home": "navHome",
+    "Study Materials": "navMaterials",
+    "Speed Maths": "navSpeed",
+    "Previous Year Papers": "navPYQ"
+  };
+
+  if (navMap[navName]) {
+    document.getElementById(navMap[navName]).classList.add("active");
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  openPage("homePage", "Home");
+}
+
+/* =================================
+   FILE LINK HELPER
+   Files must be in the repository root.
+================================= */
+
+function fileLink(filename, label) {
+  const url = encodeURIComponent(filename);
+
+  return `
+    <a class="item-button"
+       href="${url}"
+       target="_blank"
+       rel="noopener"
+       style="text-decoration:none">
+      <div>
+        <strong>${label}</strong>
+        <small>${filename}</small>
+      </div>
+      <span>↗</span>
+    </a>
+  `;
+}
+
+/* =================================
+   INTERNAL EXAMINATION PAPERS
+================================= */
+
+const internal1 = [
+  ["Abstract Algebra", "Abstract Algebra 1st Internal.png"],
+  ["Mathematical Analysis", "Mathematical Analysis 1st Internal.png"],
+  ["Ordinary Differential Equations", "ODE 1st Internal.jpg"],
+  ["Numerical Analysis", "NA 1st Internal.jpg"],
+  ["Elementary Number Theory", "ENT 1st Internal.jpg"]
 ];
 
-function showPage(pageId, saveHistory = true) {
+const internal2 = [
+  ["Abstract Algebra", "Osmania University Paper I Abstract Algebra Internal II.pdf"],
+  ["Mathematical Analysis", "Osmania University Paper II Mathematical Analysis Internal II.pdf"],
+  ["Ordinary Differential Equations", "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"],
+  ["Numerical Analysis", "Osmania University Paper IV Numerical Analysis Internal II.pdf"],
+  ["Elementary Number Theory", "Osmania University Paper V Elementary Number Theory Internal II.pdf"]
+];
 
-    if (!pageIds.includes(pageId)) {
-        return;
-    }
-
-    pageIds.forEach(id => {
-        const page = document.getElementById(id);
-        if (page) page.classList.remove("active");
-    });
-
-    const selected = document.getElementById(pageId);
-
-    if (selected) {
-        selected.classList.add("active");
-    }
-
-    document.querySelectorAll(".nav-button").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.open === pageId
-        );
-    });
-
-    MATHAVIX.currentPage = pageId;
-
-    if (saveHistory) {
-        MATHAVIX.history.push(pageId);
-    }
-
-    window.scrollTo({top:0,behavior:"smooth"});
+function showInternalOptions() {
+  document.getElementById("internalOptions").classList.remove("hidden");
+  document.getElementById("internalPaperList").innerHTML = "";
 }
 
-document.querySelectorAll("[data-open]").forEach(element => {
+function showInternalPapers(number) {
+  const papers = number === 1 ? internal1 : internal2;
 
-    element.addEventListener("click", () => {
-        showPage(element.dataset.open);
-    });
+  let html = `
+    <h3 class="subheading">Internal ${number} Papers</h3>
+    <div class="item-list">
+  `;
 
-    if (element.classList.contains("home-card")) {
-        element.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                showPage(element.dataset.open);
-            }
-        });
-    }
+  papers.forEach(paper => {
+    html += fileLink(paper[1], paper[0]);
+  });
 
-});
+  html += "</div>";
 
-function goBackPage(defaultPage = "homePage") {
-
-    if (MATHAVIX.history.length > 1) {
-        MATHAVIX.history.pop();
-
-        const previous =
-            MATHAVIX.history[MATHAVIX.history.length - 1];
-
-        showPage(previous, false);
-    } else {
-        showPage(defaultPage);
-    }
+  document.getElementById("internalPaperList").innerHTML = html;
 }
 
-/* THEME SWITCH */
+/* =================================
+   STUDY MATERIALS
+================================= */
 
-const themeToggle = document.getElementById("themeToggle");
+const materials = {
+  1: {
+    "Abstract Algebra": [
+      "Abstract Algebra Unit 1.pdf",
+      "Abstract Algebra Unit 2.pdf",
+      "Abstract Algebra Unit 3.pdf",
+      "Abstract Algebra Unit 4.pdf",
+      "Abstract Algebra textBook.pdf",
+      "Abstract_Algebra_Complete_Notes.pdf"
+    ],
+    "Mathematical Analysis": [
+      "Mathematical Analysis Complete Note.pdf",
+      "Mathematical_Analysis_Unit_1.pdf",
+      "Mathematical_Analysis_Unit_2.pdf",
+      "Mathematical_Analysis_Unit_3.pdf",
+      "Mathematical_Analysis_Unit_4.pdf",
+      "Walter_Rudin_Principles_of_mathematical_analysis_McGraw_Hill_1976.pdf"
+    ],
+    "Ordinary Differential Equations": [
+      "Ordinary Differential Equations Complete Note.pdf",
+      "ODE_Unit_1.pdf",
+      "ODE_Unit_2.pdf",
+      "ODE_Unit_3.pdf",
+      "ODE_Unit_4.pdf"
+    ],
+    "Numerical Analysis": [
+      "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+      "NA UNIT 1.pdf",
+      "NA UNIT 2.pdf",
+      "NA UNIT 3.pdf",
+      "NA UNIT 4.pdf"
+    ],
+    "Elementary Number Theory": [
+      "Elementary Number Theory Complete Notes.pdf",
+      "ENT_Unit_1.pdf",
+      "ENT_Unit_2.pdf",
+      "ENT_Unit_3.pdf",
+      "ENT_Unit_4.pdf"
+    ]
+  },
 
-function setTheme(theme) {
-    document.body.classList.toggle("light", theme === "light");
-    themeToggle.textContent = theme === "light" ? "☾" : "☀";
+  2: {
+    "Galois Theory": [
+      "Galois_Theory_Notes.pdf",
+      "Galois theory unit 1.pdf",
+      "Galois theory unit 2.pdf",
+      "Galois theory unit 3.pdf",
+      "Galois theory unit 4.pdf"
+    ],
+    "Lebesgue Measure and Integration": [
+      "LMI Unit-1.pdf",
+      "LMI Unit-2.pdf",
+      "LMI Unit-3.pdf",
+      "LMI Unit-4.pdf"
+    ],
+    "Complex Analysis I": [
+      "Complex_Analysis_Complete_Note.pdf",
+      "CA_UNIT_1.pdf",
+      "CA_UNIT_2.pdf",
+      "CA_UNIT_3.pdf",
+      "CA_UNIT_4.pdf"
+    ],
+    "Partial Differential Equations": [
+      "PDE_Complete_under_20MB.pdf",
+      "PDE_UNIT_I.pdf",
+      "PDE_UNIT_II.pdf",
+      "PDE_UNIT_III.pdf",
+      "PDE_UNIT_IV.pdf"
+    ],
+    "Topology": [
+      "Topology_Complete_Notes.pdf",
+      "Topology Unit-1.pdf",
+      "Topology Unit-2.pdf",
+      "Topology Unit-3.pdf",
+      "Topology Unit-4.pdf"
+    ]
+  },
 
-    try {
-        localStorage.setItem("mathavix-theme", theme);
-    } catch (error) {
-        // App still works if browser storage is unavailable.
-    }
-}
+  3: {
+    "Functional Analysis": ["Functional analysis notes.pdf"],
+    "Mathematical Statistics": ["Mathematical Statistics Notes.pdf"],
+    "Linear Algebra": [],
+    "Complex Analysis II": [],
+    "Operations Research": [],
+    "Discrete Mathematics": [],
+    "Indian Knowledge System": []
+  },
 
-themeToggle.addEventListener("click", () => {
-    const nextTheme =
-        document.body.classList.contains("light")
-            ? "dark"
-            : "light";
-
-    setTheme(nextTheme);
-});
-
-try {
-    const savedTheme = localStorage.getItem("mathavix-theme");
-    if (savedTheme === "light" || savedTheme === "dark") {
-        setTheme(savedTheme);
-    }
-} catch (error) {
-    setTheme("dark");
-}
-
-/* TOAST MESSAGE */
-
-function showToast(message) {
-    const toast = document.getElementById("appToast");
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(window.mathavixToastTimer);
-
-    window.mathavixToastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
-}
-
-/* KEYBOARD BACK BUTTON */
-
-window.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        if (MATHAVIX.currentPage !== "homePage") {
-            goBackPage();
-        }
-    }
-});
-
-/* INITIAL PAGE */
-
-showPage("homePage", false);
-
-</script>
-</div>
-</body>
-</html>
-
-<style>
-/* =========================================
-   MATHAVIX CODE 2 — MATERIALS & PYQ
-   ========================================= */
-
-.mx2-wrapper {
-  width: 100%;
-  color: var(--text, #f5f5f5);
-  font-family: inherit;
-}
-
-.mx2-heading {
-  font-size: 23px;
-  font-weight: 800;
-  margin: 8px 0 5px;
-}
-
-.mx2-subtitle {
-  color: var(--muted, #999);
-  font-size: 13px;
-  margin-bottom: 18px;
-}
-
-.mx2-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 15px;
-  border: 1px solid rgba(212,175,55,.45);
-  border-radius: 12px;
-  color: #d4af37;
-  background: rgba(212,175,55,.08);
-  font-weight: 700;
-  cursor: pointer;
-  margin: 5px 0 17px;
-}
-
-.mx2-card {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  padding: 16px;
-  margin: 10px 0;
-  border: 1px solid rgba(212,175,55,.18);
-  border-radius: 15px;
-  background: var(--card, #151922);
-  color: var(--text, #fff);
-  text-align: left;
-  cursor: pointer;
-  transition: .2s ease;
-  box-sizing: border-box;
-}
-
-.mx2-card:active {
-  transform: scale(.985);
-}
-
-.mx2-card:hover {
-  border-color: #d4af37;
-}
-
-.mx2-card-icon {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  background: rgba(212,175,55,.12);
-}
-
-.mx2-card-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.mx2-card-title {
-  font-size: 15px;
-  font-weight: 750;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.mx2-card-desc {
-  color: var(--muted, #aaa);
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.mx2-arrow {
-  color: #d4af37;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.mx2-pdf {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border-radius: 13px;
-  text-decoration: none;
-  color: var(--text, #fff);
-  box-sizing: border-box;
-  border: 1px solid rgba(255,255,255,.09);
-  transition: .2s;
-}
-
-.mx2-pdf:hover {
-  transform: translateX(3px);
-  filter: brightness(1.12);
-}
-
-.mx2-pdf-icon {
-  font-size: 23px;
-  min-width: 28px;
-}
-
-.mx2-pdf-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.mx2-pdf-name {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.mx2-pdf-type {
-  font-size: 11px;
-  opacity: .75;
-  margin-top: 4px;
-}
-
-.mx2-pdf-open {
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.mx2-color-1 { background: rgba(45,125,210,.17); border-left: 4px solid #3989e6; }
-.mx2-color-2 { background: rgba(25,160,120,.16); border-left: 4px solid #25b98d; }
-.mx2-color-3 { background: rgba(170,105,220,.17); border-left: 4px solid #b17be0; }
-.mx2-color-4 { background: rgba(220,145,45,.16); border-left: 4px solid #e3a33d; }
-.mx2-color-5 { background: rgba(220,75,95,.15); border-left: 4px solid #e46c7d; }
-.mx2-color-6 { background: rgba(35,165,190,.16); border-left: 4px solid #39b9d1; }
-
-.mx2-empty {
-  padding: 20px;
-  text-align: center;
-  border: 1px dashed rgba(212,175,55,.4);
-  border-radius: 14px;
-  color: var(--muted, #aaa);
-  margin-top: 15px;
-  font-size: 13px;
-}
-
-.mx2-coming {
-  display: inline-block;
-  color: #d4af37;
-  background: rgba(212,175,55,.1);
-  border-radius: 20px;
-  padding: 4px 9px;
-  font-size: 10px;
-  font-weight: 800;
-}
-
-.mx2-count {
-  color: #d4af37;
-  font-size: 12px;
-  font-weight: 700;
-  margin: 8px 0 13px;
-}
-
-.mx2-section-label {
-  font-size: 12px;
-  color: #d4af37;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin: 20px 0 9px;
-  text-transform: uppercase;
-}
-
-.mx2-note {
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted, #aaa);
-  padding: 12px;
-  border-radius: 10px;
-  background: rgba(212,175,55,.06);
-  margin: 12px 0;
-}
-
-@media (max-width: 420px) {
-  .mx2-heading { font-size: 20px; }
-  .mx2-card { padding: 13px; }
-  .mx2-card-title { font-size: 14px; }
-  .mx2-pdf { padding: 11px; }
-  .mx2-pdf-name { font-size: 12px; }
-}
-</style>
-
-<script>
-/* =========================================
-   1. EXACT REPOSITORY PDF FILENAMES
-   ========================================= */
-
-const MATHAVIX_MATERIALS_V2 = {
-
-  1: [
-    {
-      name: "Abstract Algebra",
-      icon: "📘",
-      files: [
-        "Abstract Algebra Unit 1.pdf",
-        "Abstract Algebra Unit 2.pdf",
-        "Abstract Algebra Unit 3.pdf",
-        "Abstract Algebra Unit 4.pdf",
-        "Abstract Algebra textBook.pdf",
-        "Abstract_Algebra_Complete_Notes.pdf",
-        "Osmania University Paper I Abstract Algebra Internal II.pdf"
-      ]
-    },
-    {
-      name: "Mathematical Analysis",
-      icon: "📐",
-      files: [
-        "Mathematical Analysis Complete Note.pdf",
-        "Mathematical_Analysis_Unit_1.pdf",
-        "Mathematical_Analysis_Unit_2.pdf",
-        "Mathematical_Analysis_Unit_3.pdf",
-        "Mathematical_Analysis_Unit_4.pdf",
-        "Walter_Rudin_Principles_of_mathematical_analysis_McGraw_Hill_1976.pdf",
-        "Osmania University Paper II Mathematical Analysis Internal II.pdf"
-      ]
-    },
-    {
-      name: "Ordinary Differential Equations",
-      icon: "📊",
-      files: [
-        "Ordinary Differential Equations Complete Note.pdf",
-        "ODE_Unit_1.pdf",
-        "ODE_Unit_2.pdf",
-        "ODE_Unit_3.pdf",
-        "ODE_Unit_4.pdf",
-        "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"
-      ]
-    },
-    {
-      name: "Numerical Analysis",
-      icon: "🧮",
-      files: [
-        "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
-        "NA UNIT 1.pdf",
-        "NA UNIT 2.pdf",
-        "NA UNIT 3.pdf",
-        "NA UNIT 4.pdf",
-        "Osmania University Paper IV Numerical Analysis Internal II.pdf"
-      ]
-    },
-    {
-      name: "Elementary Number Theory",
-      icon: "🔢",
-      files: [
-        "Elementary Number Theory Complete Notes.pdf",
-        "ENT_Unit_1.pdf",
-        "ENT_Unit_2.pdf",
-        "ENT_Unit_3.pdf",
-        "ENT_Unit_4.pdf",
-        "Osmania University Paper V Elementary Number Theory Internal II.pdf"
-      ]
-    }
-  ],
-
-  2: [
-    {
-      name: "Galois Theory",
-      icon: "📘",
-      files: [
-        "Galois_Theory_Notes.pdf",
-        "Galois theory unit 1.pdf",
-        "Galois theory unit 2.pdf",
-        "Galois theory unit 3.pdf",
-        "Galois theory unit 4.pdf"
-      ]
-    },
-    {
-      name: "Lebesgue Measure and Integration",
-      icon: "📐",
-      files: [
-        "LMI Unit-1.pdf",
-        "LMI Unit-2.pdf",
-        "LMI Unit-3.pdf",
-        "LMI Unit-4.pdf"
-      ]
-    },
-    {
-      name: "Complex Analysis I",
-      icon: "🌀",
-      files: [
-        "Complex_Analysis_Complete_Note.pdf",
-        "CA_UNIT_1.pdf",
-        "CA_UNIT_2.pdf",
-        "CA_UNIT_3.pdf",
-        "CA_UNIT_4.pdf"
-      ]
-    },
-    {
-      name: "Partial Differential Equations",
-      icon: "📈",
-      files: [
-        "PDE_Complete_under_20MB.pdf",
-        "PDE_UNIT_I.pdf",
-        "PDE_UNIT_II.pdf",
-        "PDE_UNIT_III.pdf",
-        "PDE_UNIT_IV.pdf"
-      ]
-    },
-    {
-      name: "Topology",
-      icon: "🔷",
-      files: [
-        "Topology_Complete_Notes.pdf",
-        "Topology Unit-1.pdf",
-        "Topology Unit-2.pdf",
-        "Topology Unit-3.pdf",
-        "Topology Unit-4.pdf"
-      ]
-    }
-  ],
-
-  3: [
-    {
-      name: "Functional Analysis",
-      icon: "📘",
-      files: [
-        "Functional analysis notes.pdf"
-      ]
-    },
-    {
-      name: "Linear Algebra",
-      icon: "📐",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Complex Analysis II",
-      icon: "🌀",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Mathematical Statistics",
-      icon: "📊",
-      files: [
-        "Mathematical Statistics Notes.pdf"
-      ]
-    },
-    {
-      name: "Operations Research",
-      icon: "📈",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Discrete Mathematics",
-      icon: "🔢",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Indian Knowledge System",
-      icon: "📚",
-      files: [],
-      coming: true
-    }
-  ],
-
-  4: [
-    {
-      name: "Integral Equations and Calculus of Variations",
-      icon: "📘",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Elementary Operator Theory",
-      icon: "📐",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Advanced Operations Research",
-      icon: "📊",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Analytic Number Theory",
-      icon: "🔢",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Cryptography",
-      icon: "🔐",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Graph Theory",
-      icon: "🔷",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Finite Difference Methods",
-      icon: "📈",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Advanced Functional Analysis and Applications",
-      icon: "📚",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Project / Internship",
-      icon: "🎓",
-      files: [],
-      coming: true
-    },
-    {
-      name: "Research Methodology",
-      icon: "📝",
-      files: [],
-      coming: true
-    }
-  ]
+  4: {
+    "Integral Equations and Calculus of Variations": [],
+    "Elementary Operator Theory": [],
+    "Advanced Operations Research": [],
+    "Analytic Number Theory": [],
+    "Cryptography": [],
+    "Graph Theory": [],
+    "Finite Difference Methods": [],
+    "Advanced Functional Analysis and Applications": [],
+    "Project / Internship": [],
+    "Research Methodology": []
+  }
 };
 
+function showMaterials(semester) {
+  const content = document.getElementById("materialsContent");
+  const subjects = materials[semester];
 
-/* =========================================
-   2. UNIVERSITY PYQ FILENAMES
-   ========================================= */
+  let html = `
+    <h3 class="subheading">Semester ${semester} Subjects</h3>
+    <div class="item-list">
+  `;
 
-const MATHAVIX_PYQ_V2 = {
+  Object.entries(subjects).forEach(([subject, files], index) => {
+    const id = `subject${semester}_${index}`;
 
+    html += `
+      <div>
+        <button class="item-button"
+          onclick="toggleSubject('${id}')">
+          <div>
+            <strong>${subject}</strong>
+            <small>${files.length ? files.length + " available files" : "Coming Soon"}</small>
+          </div>
+          <span>›</span>
+        </button>
+        <div id="${id}" class="hidden"
+          style="padding:10px 0 10px 12px">
+    `;
+
+    if (files.length) {
+      files.forEach(file => {
+        html += fileLink(file, file);
+      });
+    } else {
+      html += `<p class="empty-note">Coming Soon</p>`;
+    }
+
+    html += `</div></div>`;
+  });
+
+  html += "</div>";
+  content.innerHTML = html;
+}
+
+function toggleSubject(id) {
+  document.getElementById(id).classList.toggle("hidden");
+}
+
+/* =================================
+   PREVIOUS YEAR PAPERS
+================================= */
+
+const previousPapers = {
   1: [
     "PYQ's sem-1 pure math.pdf",
     "MSC. PURE MATH SEM I PYQ'S.pdf",
@@ -1263,2581 +808,63 @@ const MATHAVIX_PYQ_V2 = {
   ],
 
   3: [],
-
   4: []
 };
 
+function showPYQ(semester) {
+  const content = document.getElementById("pyqContent");
+  const papers = previousPapers[semester];
 
-/* =========================================
-   3. COMMON HELPERS
-   ========================================= */
+  let html = `<h3 class="subheading">Semester ${semester} Papers</h3>`;
 
-let MX2_SEMESTER = 1;
-let MX2_SUBJECT_INDEX = 0;
-let MX2_MATERIAL_LEVEL = "semesters";
+  if (papers.length) {
+    html += `<div class="item-list">`;
 
-let MX2_PYQ_SEMESTER = 1;
-let MX2_PYQ_LEVEL = "semesters";
-
-function mx2Escape(value) {
-  return String(value).replace(/[&<>"']/g, function(ch) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[ch];
-  });
-}
-
-/*
-  Files are expected in the same root folder
-  as index.html on GitHub Pages.
-*/
-function mx2FileURL(filename) {
-  return "./" + encodeURIComponent(filename);
-}
-
-function mx2GetMaterialsContainer() {
-  return document.getElementById("materialsContent");
-}
-
-function mx2GetPYQContainer() {
-  return document.getElementById("pyqContent");
-}
-
-function mx2ShowMissingContainer(message) {
-  if (typeof showToast === "function") {
-    showToast(message);
-  } else {
-    alert(message);
-  }
-}
-
-function mx2BackButton(action, label) {
-  return `
-    <button class="mx2-back" type="button"
-      onclick="${action}">
-      ← ${mx2Escape(label)}
-    </button>
-  `;
-}
-
-
-/* =========================================
-   4. SEMESTER SELECTION SCREEN
-   ========================================= */
-
-function renderSemesterScreen() {
-  const container = mx2GetMaterialsContainer();
-
-  if (!container) {
-    mx2ShowMissingContainer(
-      "Materials content container was not found in Code 1."
-    );
-    return;
-  }
-
-  MX2_MATERIAL_LEVEL = "semesters";
-
-  let html = `
-    <div class="mx2-wrapper">
-      <div class="mx2-heading">Study Materials</div>
-      <div class="mx2-subtitle">
-        Select your M.Sc Mathematics semester.
-      </div>
-  `;
-
-  for (let semester = 1; semester <= 4; semester++) {
-    const subjectCount =
-      MATHAVIX_MATERIALS_V2[semester].length;
-
-    html += `
-      <button class="mx2-card" type="button"
-        onclick="openMaterialSemesterV2(${semester})">
-        <div class="mx2-card-icon">🎓</div>
-        <div class="mx2-card-info">
-          <div class="mx2-card-title">
-            Semester ${semester}
-          </div>
-          <div class="mx2-card-desc">
-            ${subjectCount} subjects available
-          </div>
-        </div>
-        <div class="mx2-arrow">›</div>
-      </button>
-    `;
-  }
-
-  html += `
-      <div class="mx2-note">
-        Select a semester, then select a subject to view
-        only the PDFs belonging to that subject.
-      </div>
-    </div>
-  `;
-
-  container.innerHTML = html;
-}
-
-
-/* =========================================
-   5. SUBJECT LIST SCREEN
-   ========================================= */
-
-function openMaterialSemesterV2(semester) {
-  const container = mx2GetMaterialsContainer();
-
-  if (!container || !MATHAVIX_MATERIALS_V2[semester]) {
-    return;
-  }
-
-  MX2_SEMESTER = semester;
-  MX2_MATERIAL_LEVEL = "subjects";
-
-  const subjects = MATHAVIX_MATERIALS_V2[semester];
-
-  let html = `
-    <div class="mx2-wrapper">
-      ${mx2BackButton(
-        "renderSemesterScreen()",
-        "All Semesters"
-      )}
-
-      <div class="mx2-heading">
-        Semester ${semester}
-      </div>
-
-      <div class="mx2-subtitle">
-        Select a subject to view its PDF files.
-      </div>
-  `;
-
-  subjects.forEach(function(subject, index) {
-    const count = subject.files.length;
-
-    html += `
-      <button class="mx2-card" type="button"
-        onclick="openMaterialSubjectV2(${semester},${index})">
-
-        <div class="mx2-card-icon">
-          ${subject.icon}
-        </div>
-
-        <div class="mx2-card-info">
-          <div class="mx2-card-title">
-            ${mx2Escape(subject.name)}
-          </div>
-
-          <div class="mx2-card-desc">
-            ${
-              subject.coming
-                ? '<span class="mx2-coming">COMING SOON</span>'
-                : count + " PDF file(s)"
-            }
-          </div>
-        </div>
-
-        <div class="mx2-arrow">›</div>
-      </button>
-    `;
-  });
-
-  html += `</div>`;
-
-  container.innerHTML = html;
-}
-
-
-/* =========================================
-   6. SUBJECT PDF SCREEN
-   ========================================= */
-
-function openMaterialSubjectV2(semester, subjectIndex) {
-  const container = mx2GetMaterialsContainer();
-
-  if (!container) return;
-
-  const subjects = MATHAVIX_MATERIALS_V2[semester];
-
-  if (!subjects || !subjects[subjectIndex]) return;
-
-  const subject = subjects[subjectIndex];
-
-  MX2_SEMESTER = semester;
-  MX2_SUBJECT_INDEX = subjectIndex;
-  MX2_MATERIAL_LEVEL = "files";
-
-  let html = `
-    <div class="mx2-wrapper">
-
-      ${mx2BackButton(
-        `openMaterialSemesterV2(${semester})`,
-        "Back to Subjects"
-      )}
-
-      <div class="mx2-heading">
-        ${mx2Escape(subject.name)}
-      </div>
-
-      <div class="mx2-subtitle">
-        Semester ${semester} · Subject PDFs
-      </div>
-  `;
-
-  if (subject.coming) {
-    html += `
-      <div class="mx2-empty">
-        <div style="font-size:35px">📚</div>
-        <h3>Coming Soon</h3>
-        Study materials for this subject will be added here.
-      </div>
-    `;
-  } else if (subject.files.length === 0) {
-    html += `
-      <div class="mx2-empty">
-        No PDF files have been added for this subject yet.
-      </div>
-    `;
-  } else {
-    html += `
-      <div class="mx2-count">
-        ${subject.files.length} PDF file(s)
-      </div>
-    `;
-
-    subject.files.forEach(function(filename, index) {
-      const colour = (index % 6) + 1;
-
-      html += `
-        <a class="mx2-pdf mx2-color-${colour}"
-          href="${mx2Escape(mx2FileURL(filename))}"
-          target="_blank"
-          rel="noopener"
-          aria-label="Open ${mx2Escape(filename)}">
-
-          <div class="mx2-pdf-icon">📄</div>
-
-          <div class="mx2-pdf-info">
-            <div class="mx2-pdf-name">
-              ${mx2Escape(filename)}
-            </div>
-            <div class="mx2-pdf-type">
-              PDF document
-            </div>
-          </div>
-
-          <div class="mx2-pdf-open">OPEN ↗</div>
-        </a>
-      `;
+    papers.forEach(file => {
+      html += fileLink(file, file);
     });
-  }
 
-  html += `</div>`;
-
-  container.innerHTML = html;
-}
-
-
-/* =========================================
-   7. PYQ SEMESTER SCREEN
-   ========================================= */
-
-function renderPYQScreen() {
-  const container = mx2GetPYQContainer();
-
-  if (!container) {
-    mx2ShowMissingContainer(
-      "PYQ content container was not found in Code 1."
-    );
-    return;
-  }
-
-  MX2_PYQ_LEVEL = "semesters";
-
-  let html = `
-    <div class="mx2-wrapper">
-      <div class="mx2-heading">
-        Previous Year Question Papers
-      </div>
-
-      <div class="mx2-subtitle">
-        Osmania University M.Sc Mathematics PYQs.
-      </div>
-  `;
-
-  for (let semester = 1; semester <= 4; semester++) {
-    const count = MATHAVIX_PYQ_V2[semester].length;
-
-    html += `
-      <button class="mx2-card" type="button"
-        onclick="openPYQSemesterV2(${semester})">
-
-        <div class="mx2-card-icon">📝</div>
-
-        <div class="mx2-card-info">
-          <div class="mx2-card-title">
-            Semester ${semester} PYQs
-          </div>
-
-          <div class="mx2-card-desc">
-            ${
-              count
-                ? count + " question paper(s)"
-                : "Coming Soon"
-            }
-          </div>
-        </div>
-
-        <div class="mx2-arrow">›</div>
-      </button>
-    `;
-  }
-
-  html += `
-      <div class="mx2-note">
-        These are university examination papers.
-        CSIR NET papers are a separate category.
-      </div>
-    </div>
-  `;
-
-  container.innerHTML = html;
-}
-
-
-/* =========================================
-   8. PYQ PAPER LIST
-   ========================================= */
-
-function openPYQSemesterV2(semester) {
-  const container = mx2GetPYQContainer();
-
-  if (!container) return;
-
-  const files = MATHAVIX_PYQ_V2[semester];
-
-  if (!files) return;
-
-  MX2_PYQ_SEMESTER = semester;
-  MX2_PYQ_LEVEL = "papers";
-
-  let html = `
-    <div class="mx2-wrapper">
-
-      ${mx2BackButton(
-        "renderPYQScreen()",
-        "All PYQ Semesters"
-      )}
-
-      <div class="mx2-heading">
-        Semester ${semester} PYQs
-      </div>
-
-      <div class="mx2-subtitle">
-        Select a question paper to open it.
-      </div>
-  `;
-
-  if (files.length === 0) {
-    html += `
-      <div class="mx2-empty">
-        <div style="font-size:35px">📝</div>
-        <h3>Coming Soon</h3>
-        Papers for this semester have not been added yet.
-      </div>
-    `;
+    html += `</div>`;
   } else {
-    html += `
-      <div class="mx2-count">
-        ${files.length} paper(s) available
-      </div>
-    `;
-
-    files.forEach(function(filename, index) {
-      const colour = (index % 6) + 1;
-
-      html += `
-        <a class="mx2-pdf mx2-color-${colour}"
-          href="${mx2Escape(mx2FileURL(filename))}"
-          target="_blank"
-          rel="noopener">
-
-          <div class="mx2-pdf-icon">📑</div>
-
-          <div class="mx2-pdf-info">
-            <div class="mx2-pdf-name">
-              ${mx2Escape(filename)}
-            </div>
-            <div class="mx2-pdf-type">
-              University question paper · PDF
-            </div>
-          </div>
-
-          <div class="mx2-pdf-open">OPEN ↗</div>
-        </a>
-      `;
-    });
+    html += `<p class="empty-note">Semester ${semester} papers are coming soon.</p>`;
   }
 
-  html += `</div>`;
-
-  container.innerHTML = html;
+  content.innerHTML = html;
 }
 
-
-/* =========================================
-   9. CSIR NET PYQ INFORMATION
-   ========================================= */
-
-function renderCSIRPYQYears() {
-  const container = mx2GetPYQContainer();
-
-  if (!container) return;
-
-  let html = `
-    <div class="mx2-wrapper">
-
-      ${mx2BackButton(
-        "renderPYQScreen()",
-        "Back to University PYQs"
-      )}
-
-      <div class="mx2-heading">
-        CSIR NET Mathematical Sciences
-      </div>
-
-      <div class="mx2-subtitle">
-        Previous year question papers
-      </div>
-
-      <div class="mx2-empty">
-        <div style="font-size:35px">📚</div>
-        <h3>2023 and 2024 Papers</h3>
-        Official CSIR NET 2023 and 2024 PDF files
-        are not currently listed in this repository.
-        Upload the official papers to GitHub before
-        adding their open links here.
-      </div>
-
-      <div class="mx2-note">
-        No practice questions are being falsely labelled
-        as actual previous-year questions.
-      </div>
-    </div>
-  `;
-
-  container.innerHTML = html;
-}
-
-
-/* =========================================
-   10. INITIALIZE MATERIALS AND PYQ
-   ========================================= */
-
-function initializeMaterialsV2() {
-  if (mx2GetMaterialsContainer()) {
-    renderSemesterScreen();
-  }
-}
-
-function initializePYQV2() {
-  if (mx2GetPYQContainer()) {
-    renderPYQScreen();
-  }
-}
-
-
-/* =========================================
-   11. START
-   ========================================= */
-
-initializeMaterialsV2();
-initializePYQV2();
-
-</script>
-
-<style>
-/* =========================================
-   MATHAVIX CODE 3 — ONLINE TEST SERIES
-   ========================================= */
-
-.mx3-wrap {
-  width: 100%;
-  color: var(--text, #f5f5f5);
-  font-family: inherit;
-}
-
-.mx3-title {
-  font-size: 23px;
-  font-weight: 850;
-  margin: 8px 0;
-}
-
-.mx3-muted {
-  font-size: 12px;
-  color: var(--muted, #aaa);
-  line-height: 1.6;
-}
-
-.mx3-panel {
-  padding: 15px;
-  margin: 12px 0;
-  border: 1px solid rgba(212,175,55,.2);
-  border-radius: 15px;
-  background: var(--card, #151922);
-}
-
-.mx3-label {
-  font-size: 12px;
-  color: #d4af37;
-  font-weight: 800;
-  letter-spacing: .7px;
-  margin: 16px 0 9px;
-}
-
-.mx3-choice {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  text-align: left;
-  padding: 13px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.12);
-  background: var(--card, #151922);
-  color: var(--text, #fff);
-  margin: 8px 0;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.mx3-choice.active {
-  border-color: #d4af37;
-  background: rgba(212,175,55,.12);
-}
-
-.mx3-choice:disabled {
-  opacity: 1;
-  cursor: default;
-}
-
-.mx3-primary {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(120deg,#b58b22,#f0d77a);
-  color: #17130a;
-  font-weight: 850;
-  font-size: 14px;
-  margin: 8px 0;
-  cursor: pointer;
-}
-
-.mx3-secondary {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid rgba(212,175,55,.4);
-  border-radius: 12px;
-  background: transparent;
-  color: #d4af37;
-  font-weight: 750;
-  margin: 6px 0;
-  cursor: pointer;
-}
-
-.mx3-grid {
-  display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: 7px;
-  margin: 13px 0;
-}
-
-.mx3-number {
-  padding: 10px 2px;
-  border-radius: 9px;
-  border: 1px solid rgba(255,255,255,.15);
-  background: var(--card,#151922);
-  color: var(--text,#fff);
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.mx3-number.current {
-  border: 2px solid #d4af37;
-}
-
-.mx3-number.answered {
-  background: rgba(35,170,120,.2);
-  border-color: #25b98d;
-}
-
-.mx3-number.review {
-  background: rgba(190,120,220,.2);
-  border-color: #b17be0;
-}
-
-.mx3-progress {
-  height: 7px;
-  width: 100%;
-  background: rgba(255,255,255,.12);
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-
-.mx3-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #d4af37;
-  transition: width .2s;
-}
-
-.mx3-timer {
-  font-size: 19px;
-  font-weight: 850;
-  color: #d4af37;
-  font-variant-numeric: tabular-nums;
-}
-
-.mx3-question {
-  font-size: 16px;
-  line-height: 1.65;
-  font-weight: 700;
-  margin: 14px 0;
-}
-
-.mx3-option {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 13px;
-  margin: 9px 0;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 12px;
-  background: var(--card,#151922);
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.mx3-option input {
-  accent-color: #d4af37;
-  margin-top: 3px;
-}
-
-.mx3-option.selected {
-  border-color: #d4af37;
-  background: rgba(212,175,55,.1);
-}
-
-.mx3-result {
-  padding: 17px;
-  border-radius: 14px;
-  background: rgba(212,175,55,.08);
-  border: 1px solid rgba(212,175,55,.3);
-  margin: 12px 0;
-}
-
-.mx3-score {
-  font-size: 34px;
-  font-weight: 900;
-  color: #d4af37;
-}
-
-.mx3-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 9px;
-  margin: 12px 0;
-}
-
-.mx3-stat {
-  padding: 12px;
-  background: var(--card,#151922);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 11px;
-}
-
-.mx3-stat strong {
-  display: block;
-  font-size: 20px;
-}
-
-.mx3-stat span {
-  font-size: 11px;
-  color: var(--muted,#aaa);
-}
-
-.mx3-explanation {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted,#bbb);
-  margin-top: 10px;
-}
-
-.mx3-correct {
-  border-left: 4px solid #25b98d;
-}
-
-.mx3-wrong {
-  border-left: 4px solid #e46c7d;
-}
-
-.mx3-tag {
-  display: inline-block;
-  padding: 4px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 850;
-  color: #d4af37;
-  background: rgba(212,175,55,.12);
-}
-
-@media(max-width:420px) {
-  .mx3-title { font-size: 20px; }
-  .mx3-question { font-size: 15px; }
-}
-</style>
-
-<script>
-/* =========================================
-   MATHAVIX ORIGINAL PRACTICE QUESTION BANK
-   ========================================= */
-
-const MX3_QUESTIONS = [
-
-{
- id:"A001",part:"A",subject:"Numerical Ability",
- difficulty:"Easy",
- question:"If 20% of a number is 36, what is the number?",
- options:["120","150","180","200"],
- answer:[2],
- explanation:"Let the number be x. Then 0.20x = 36, so x = 36/0.20 = 180."
-},
-
-{
- id:"A002",part:"A",subject:"Logical Reasoning",
- difficulty:"Easy",
- question:"Find the next number in the sequence: 2, 6, 12, 20, 30, ...",
- options:["36","40","42","44"],
- answer:[2],
- explanation:"The terms are 1×2, 2×3, 3×4, 4×5, 5×6. The next term is 6×7 = 42."
-},
-
-{
- id:"B001",part:"B",subject:"Linear Algebra",
- difficulty:"Medium",
- question:"Let A be a 2 × 2 matrix satisfying A² = A. Which statement must be true?",
- options:[
-  "Every eigenvalue of A is 0 or 1",
-  "A must be invertible",
-  "A must be the zero matrix",
-  "The trace of A must be 2"
- ],
- answer:[0],
- explanation:"If Av = λv for a nonzero eigenvector, then A²v = λ²v and Av = λv. Thus λ² = λ, so λ is 0 or 1."
-},
-
-{
- id:"B002",part:"B",subject:"Abstract Algebra",
- difficulty:"Medium",
- question:"A group of order p², where p is prime, must be:",
- options:[
-  "Cyclic",
-  "Abelian",
-  "Simple",
-  "Non-abelian"
- ],
- answer:[1],
- explanation:"Every group of prime-square order has a nontrivial centre. Since the quotient by the centre is cyclic or the group is itself abelian, every group of order p² is abelian."
-},
-
-{
- id:"B003",part:"B",subject:"Real Analysis",
- difficulty:"Medium",
- question:"Which condition is sufficient for a sequence of continuous functions fn on [0,1] to have a continuous uniform limit?",
- options:[
-  "Pointwise convergence only",
-  "Uniform convergence",
-  "Boundedness of each fn only",
-  "Convergence at x = 0 only"
- ],
- answer:[1],
- explanation:"A uniform limit of continuous functions on a set is continuous. Pointwise convergence alone is not sufficient."
-},
-
-{
- id:"B004",part:"B",subject:"Complex Analysis",
- difficulty:"Medium",
- question:"Evaluate the contour integral of 1/z around the positively oriented unit circle.",
- options:[
-  "0",
-  "πi",
-  "2πi",
-  "−2πi"
- ],
- answer:[2],
- explanation:"By the standard contour integral formula, the integral of 1/z around a positively oriented circle enclosing zero is 2πi."
-},
-
-{
- id:"C001",part:"C",subject:"Functional Analysis",
- difficulty:"Hard",
- multi:true,
- question:"Let T be a compact self-adjoint operator on an infinite-dimensional Hilbert space. Which statements are true?",
- options:[
-  "Every nonzero spectral value is an eigenvalue",
-  "Every nonzero eigenvalue has finite multiplicity",
-  "The spectrum must be the whole real line",
-  "The only possible accumulation point of nonzero eigenvalues is 0"
- ],
- answer:[0,1,3],
- explanation:"The spectral theorem for compact self-adjoint operators implies that nonzero spectral values are real eigenvalues of finite multiplicity, and their only possible accumulation point is zero."
-},
-
-{
- id:"C002",part:"C",subject:"Real Analysis",
- difficulty:"Hard",
- multi:true,
- question:"Let fn be measurable functions on a measure space and suppose fn converges almost everywhere to f. Which additional condition is sufficient to apply the dominated convergence theorem?",
- options:[
-  "There exists an integrable g such that |fn| ≤ g almost everywhere for all n",
-  "The measure space has finite measure",
-  "Every fn is bounded individually",
-  "The functions are dominated by one integrable function"
- ],
- answer:[0,3],
- explanation:"Dominated convergence requires almost-everywhere convergence and domination by a single integrable function. Options A and D express this same condition."
-}
-
-];
-
-
-/* =========================================
-   TEST ENGINE STATE
-   ========================================= */
-
-let MX3_MODE = "A";
-let MX3_SUBJECT = "All";
-let MX3_ACTIVE = [];
-let MX3_INDEX = 0;
-let MX3_ANSWERS = {};
-let MX3_REVIEW = {};
-let MX3_SUBMITTED = false;
-let MX3_REMAINING = 0;
-let MX3_CLOCK = null;
-let MX3_TEST_START = 0;
-
-
-/* =========================================
-   MARKING CONFIGURATION
-   ========================================= */
-
-const MX3_MARKS = {
- A:{correct:2,wrong:-0.5,attempt:15},
- B:{correct:3,wrong:-0.75,attempt:25},
- C:{correct:4.75,wrong:0,attempt:20}
+/* =================================
+   SPEED MATHS SECTION
+================================= */
+
+const speedDescriptions = {
+  Easy: "Practise basic addition, subtraction, multiplication and division.",
+  Medium: "Build accuracy with fractions, percentages and number calculations.",
+  Hard: "Challenge yourself with advanced calculations and mixed problems.",
+  Expert: "Try advanced mathematical calculation challenges."
 };
 
-const MX3_DURATION = {
- A:60*60,
- B:90*60,
- C:90*60,
- FULL:180*60
-};
+function showSpeedLevel(level) {
+  const content = document.getElementById("speedContent");
 
-function mx3Container() {
- return document.getElementById("testContent");
-}
-
-function mx3Escape(value) {
- return String(value).replace(/[&<>"']/g,function(ch){
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#39;"
-  }[ch];
- });
-}
-
-function mx3Shuffle(array) {
- return array.slice();
-}
-
-function mx3FormatTime(seconds) {
- const h=Math.floor(seconds/3600);
- const m=Math.floor((seconds%3600)/60);
- const s=seconds%60;
- return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
-}
-
-
-/* =========================================
-   TEST HOME SCREEN
-   ========================================= */
-
-function renderTestHomeV3() {
- const box=mx3Container();
- if(!box) return;
-
- let subjects=[
-  "All",
-  ...new Set(MX3_QUESTIONS.map(q=>q.subject))
- ];
-
- let html=`
- <div class="mx3-wrap">
-  <div class="mx3-title">Online Test Series</div>
-  <div class="mx3-muted">
-   Practice Mathematics with timed tests, marking
-   and detailed solutions.
-  </div>
-
-  <div class="mx3-label">SELECT TEST TYPE</div>
-
-  <div class="mx3-panel">
-   <button class="mx3-choice" onclick="mx3Start('A')">
-    <span>🟢</span>
-    <span><b>Part A</b><br>
-    <small>General aptitude · +2 / −0.5</small></span>
-   </button>
-
-   <button class="mx3-choice" onclick="mx3Start('B')">
-    <span>🔵</span>
-    <span><b>Part B</b><br>
-    <small>Subject questions · +3 / −0.75</small></span>
-   </button>
-
-   <button class="mx3-choice" onclick="mx3Start('C')">
-    <span>🟣</span>
-    <span><b>Part C | Hard</b><br>
-    <small>Analytical questions · +4.75 / no negative</small></span>
-   </button>
-
-   <button class="mx3-choice" onclick="mx3Start('FULL')">
-    <span>🏆</span>
-    <span><b>Full Mock Test</b><br>
-    <small>Combined available practice questions</small></span>
-   </button>
-  </div>
-
-  <div class="mx3-label">SUBJECT-WISE PRACTICE</div>
-
-  <div class="mx3-panel">
-   <select id="mx3Subject"
-    style="width:100%;padding:13px;border-radius:10px;
-    background:var(--card,#151922);color:var(--text,#fff);
-    border:1px solid rgba(212,175,55,.4)">
-    ${subjects.map(s=>`<option value="${mx3Escape(s)}">${mx3Escape(s)}</option>`).join("")}
-   </select>
-   <button class="mx3-primary" onclick="mx3StartSubject()">
-    Start Subject Practice
-   </button>
-  </div>
-
-  <div class="mx3-label">QUESTION BANK STATUS</div>
-  <div class="mx3-panel">
-   <div class="mx3-stat-grid">
-    <div class="mx3-stat"><strong>${MX3_QUESTIONS.length}</strong><span>Practice questions</span></div>
-    <div class="mx3-stat"><strong>${subjects.length-1}</strong><span>Subjects</span></div>
-   </div>
-   <div class="mx3-muted">
-    This starter bank contains original practice questions.
-    It is not a complete 120-question CSIR NET mock test.
-   </div>
-  </div>
- </div>`;
-
- box.innerHTML=html;
-}
-
-
-/* =========================================
-   SUBJECT PRACTICE
-   ========================================= */
-
-function mx3StartSubject() {
- const select=document.getElementById("mx3Subject");
- if(!select) return;
- MX3_SUBJECT=select.value;
- mx3Start("SUBJECT");
-}
-
-
-/* =========================================
-   START TEST
-   ========================================= */
-
-function mx3Start(mode) {
- const box=mx3Container();
- if(!box) return;
-
- MX3_MODE=mode;
- MX3_INDEX=0;
- MX3_ANSWERS={};
- MX3_REVIEW={};
- MX3_SUBMITTED=false;
- MX3_SUBJECT="All";
-
- if(mode==="FULL") {
-  MX3_ACTIVE=mx3Shuffle(MX3_QUESTIONS);
- } else if(mode==="SUBJECT") {
-  MX3_ACTIVE=MX3_QUESTIONS.filter(q=>
-   MX3_SUBJECT==="All" || q.subject===MX3_SUBJECT
-  );
- } else {
-  MX3_ACTIVE=MX3_QUESTIONS.filter(q=>q.part===mode);
- }
-
- if(!MX3_ACTIVE.length) {
-  box.innerHTML=`
-   <div class="mx3-wrap">
-    <div class="mx3-panel">
-     No questions are currently available for this selection.
+  content.innerHTML = `
+    <h3 class="subheading">${level} Level</h3>
+    <div class="empty-note">
+      <strong style="color:var(--green)">${level} Practice</strong>
+      <p style="margin-top:9px">${speedDescriptions[level]}</p>
+      <p style="margin-top:9px">
+        Question sets for this level can be added here.
+      </p>
     </div>
-    <button class="mx3-primary" onclick="renderTestHomeV3()">
-     Back to Tests
-    </button>
-   </div>`;
-  return;
- }
-
- const seconds=mode==="FULL"
-  ? MX3_DURATION.FULL
-  : mode==="SUBJECT"
-   ? Math.max(300,MX3_ACTIVE.length*90)
-   : MX3_DURATION[mode];
-
- MX3_REMAINING=seconds;
- MX3_TEST_START=Date.now();
-
- if(MX3_CLOCK) clearInterval(MX3_CLOCK);
-
- renderMX3Question();
-
- MX3_CLOCK=setInterval(function(){
-  if(MX3_SUBMITTED) {
-   clearInterval(MX3_CLOCK);
-   return;
-  }
-
-  MX3_REMAINING--;
-
-  const timer=document.getElementById("mx3Timer");
-  if(timer) timer.textContent=mx3FormatTime(MX3_REMAINING);
-
-  if(MX3_REMAINING<=0) {
-   mx3Submit(true);
-  }
- },1000);
-}
-
-
-/* =========================================
-   QUESTION RENDERING
-   ========================================= */
-
-function renderMX3Question() {
- const box=mx3Container();
- if(!box) return;
-
- const q=MX3_ACTIVE[MX3_INDEX];
- const total=MX3_ACTIVE.length;
- const answered=Object.keys(MX3_ANSWERS).length;
- const progress=(answered/total)*100;
- const selected=MX3_ANSWERS[q.id]||[];
-
- let html=`
- <div class="mx3-wrap">
-
-  <button class="mx3-secondary" onclick="mx3Exit()">
-   ← Exit Test
-  </button>
-
-  <div class="mx3-panel">
-   <div style="display:flex;justify-content:space-between;gap:8px">
-    <span class="mx3-tag">
-     ${q.part==="C"?"Part C | Hard":"Part "+q.part}
-    </span>
-    <span class="mx3-timer" id="mx3Timer">
-     ${mx3FormatTime(MX3_REMAINING)}
-    </span>
-   </div>
-
-   <div class="mx3-progress">
-    <div class="mx3-progress-fill"
-     style="width:${progress}%"></div>
-   </div>
-
-   <div class="mx3-muted">
-    Question ${MX3_INDEX+1} of ${total}
-    · ${mx3Escape(q.subject)}
-   </div>
-
-   <div class="mx3-question">
-    ${mx3Escape(q.question)}
-   </div>
-
-   ${q.multi?`
-    <div class="mx3-muted">
-     Select all correct options.
-    </div>`:""}
-
-   <div>
-    ${q.options.map((option,index)=>`
-     <label class="mx3-option ${selected.includes(index)?"selected":""}">
-      <input type="${q.multi?"checkbox":"radio"}"
-       name="mx3Answer"
-       value="${index}"
-       ${selected.includes(index)?"checked":""}
-       onchange="mx3SelectAnswer(${index},${q.multi})">
-      <span><b>${String.fromCharCode(65+index)}.</b>
-       ${mx3Escape(option)}</span>
-     </label>
-    `).join("")}
-   </div>
-
-   <button class="mx3-secondary"
-    onclick="mx3ToggleReview()">
-    ${MX3_REVIEW[q.id]?"★ Marked for Review":"☆ Mark for Review"}
-   </button>
-  </div>
-
-  <div class="mx3-panel">
-   <div class="mx3-muted">
-    Answered: ${answered} / ${total}
-   </div>
-
-   <div class="mx3-grid">
-    ${MX3_ACTIVE.map((item,index)=>{
-     const classes=[
-      index===MX3_INDEX?"current":"",
-      MX3_ANSWERS[item.id]?"answered":"",
-      MX3_REVIEW[item.id]?"review":""
-     ].join(" ");
-
-     return `<button class="mx3-number ${classes}"
-      onclick="mx3GoTo(${index})">${index+1}</button>`;
-    }).join("")}
-   </div>
-
-   <div style="display:flex;gap:8px">
-    <button class="mx3-secondary"
-     onclick="mx3Previous()"
-     ${MX3_INDEX===0?"disabled":""}>
-     Previous
-    </button>
-    <button class="mx3-primary"
-     onclick="mx3Next()">
-     ${MX3_INDEX===total-1?"Last Question":"Next Question"}
-    </button>
-   </div>
-
-   <button class="mx3-primary"
-    onclick="mx3Submit(false)">
-    Submit Test
-   </button>
-  </div>
- </div>`;
-
- box.innerHTML=html;
-}
-
-
-/* =========================================
-   ANSWER SELECTION
-   ========================================= */
-
-function mx3SelectAnswer(option,multiple) {
- const q=MX3_ACTIVE[MX3_INDEX];
-
- if(multiple) {
-  let current=MX3_ANSWERS[q.id]||[];
-  current=current.includes(option)
-   ? current.filter(x=>x!==option)
-   : [...current,option];
-
-  if(current.length) {
-   MX3_ANSWERS[q.id]=current.sort((a,b)=>a-b);
-  } else {
-   delete MX3_ANSWERS[q.id];
-  }
- } else {
-  MX3_ANSWERS[q.id]=[option];
- }
-
- renderMX3Question();
-}
-
-
-/* =========================================
-   QUESTION NAVIGATION
-   ========================================= */
-
-function mx3GoTo(index) {
- if(index<0 || index>=MX3_ACTIVE.length) return;
- MX3_INDEX=index;
- renderMX3Question();
-}
-
-function mx3Next() {
- if(MX3_INDEX<MX3_ACTIVE.length-1) {
-  MX3_INDEX++;
-  renderMX3Question();
- }
-}
-
-function mx3Previous() {
- if(MX3_INDEX>0) {
-  MX3_INDEX--;
-  renderMX3Question();
- }
-}
-
-function mx3ToggleReview() {
- const id=MX3_ACTIVE[MX3_INDEX].id;
- MX3_REVIEW[id]=!MX3_REVIEW[id];
- renderMX3Question();
-}
-
-
-/* =========================================
-   TEST EXIT
-   ========================================= */
-
-function mx3Exit() {
- if(!confirm("Exit this test? Your current answers will be lost.")) {
-  return;
- }
-
- if(MX3_CLOCK) clearInterval(MX3_CLOCK);
- MX3_SUBMITTED=true;
- renderTestHomeV3();
-}
-
-
-/* =========================================
-   MARKING AND RESULT CALCULATION
-   ========================================= */
-
-function mx3SameAnswer(a,b) {
- if(!a || !b || a.length!==b.length) return false;
- return a.slice().sort().every((x,i)=>
-  x===b.slice().sort()[i]
- );
-}
-
-function mx3CalculateResult() {
- let correct=0;
- let wrong=0;
- let unattempted=0;
- let score=0;
- let maximum=0;
-
- MX3_ACTIVE.forEach(function(q){
-  const user=MX3_ANSWERS[q.id]||[];
-  const isCorrect=mx3SameAnswer(user,q.answer);
-
-  let marks;
-
-  if(MX3_MODE==="FULL" || MX3_MODE==="SUBJECT") {
-   marks=MX3_MARKS[q.part];
-  } else {
-   marks=MX3_MARKS[MX3_MODE];
-  }
-
-  maximum+=marks.correct;
-
-  if(!user.length) {
-   unattempted++;
-  } else if(isCorrect) {
-   correct++;
-   score+=marks.correct;
-  } else {
-   wrong++;
-   score+=marks.wrong;
-  }
- });
-
- return {
-  correct,
-  wrong,
-  unattempted,
-  score:Number(score.toFixed(2)),
-  maximum:Number(maximum.toFixed(2))
- };
-}
-
-
-/* =========================================
-   SUBMIT TEST
-   ========================================= */
-
-function mx3Submit(autoSubmit) {
- if(MX3_SUBMITTED) return;
-
- if(!autoSubmit) {
-  const ok=confirm("Are you sure you want to submit the test?");
-  if(!ok) return;
- }
-
- MX3_SUBMITTED=true;
-
- if(MX3_CLOCK) clearInterval(MX3_CLOCK);
-
- const result=mx3CalculateResult();
-
- renderMX3Result(result,autoSubmit);
-}
-
-
-/* =========================================
-   RESULT SCREEN
-   ========================================= */
-
-function renderMX3Result(result,autoSubmit) {
- const box=mx3Container();
- if(!box) return;
-
- let html=`
- <div class="mx3-wrap">
-
-  <div class="mx3-title">Test Result</div>
-
-  <div class="mx3-result">
-   <div class="mx3-muted">
-    ${autoSubmit?"Time expired":"Test submitted successfully"}
-   </div>
-   <div class="mx3-score">${result.score}</div>
-   <div class="mx3-muted">
-    Score out of ${result.maximum} available marks
-   </div>
-  </div>
-
-  <div class="mx3-stat-grid">
-   <div class="mx3-stat">
-    <strong>${result.correct}</strong>
-    <span>Correct</span>
-   </div>
-   <div class="mx3-stat">
-    <strong>${result.wrong}</strong>
-    <span>Incorrect</span>
-   </div>
-   <div class="mx3-stat">
-    <strong>${result.unattempted}</strong>
-    <span>Unattempted</span>
-   </div>
-   <div class="mx3-stat">
-    <strong>${MX3_ACTIVE.length}</strong>
-    <span>Total Questions</span>
-   </div>
-  </div>
-
-  <div class="mx3-label">DETAILED SOLUTIONS</div>
- `;
-
- MX3_ACTIVE.forEach(function(q,index){
-  const user=MX3_ANSWERS[q.id]||[];
-  const isCorrect=mx3SameAnswer(user,q.answer);
-
-  html+=`
-   <div class="mx3-panel ${isCorrect?"mx3-correct":"mx3-wrong"}">
-    <div class="mx3-muted">
-     Question ${index+1} · ${mx3Escape(q.subject)}
-    </div>
-
-    <div class="mx3-question">
-     ${mx3Escape(q.question)}
-    </div>
-
-    <div class="mx3-muted">
-     Your answer:
-     ${
-      user.length
-       ? user.map(x=>String.fromCharCode(65+x)).join(", ")
-       : "Not attempted"
-     }
-    </div>
-
-    <div class="mx3-muted">
-     Correct answer:
-     ${q.answer.map(x=>String.fromCharCode(65+x)).join(", ")}
-    </div>
-
-    <div class="mx3-explanation">
-     <b>Explanation:</b>
-     ${mx3Escape(q.explanation)}
-    </div>
-   </div>
   `;
- });
-
- html+=`
-  <button class="mx3-primary" onclick="renderTestHomeV3()">
-   Back to Test Series
-  </button>
-
- </div>`;
-
- box.innerHTML=html;
 }
 
+/* =================================
+   INITIAL PAGE SETUP
+================================= */
 
-/* =========================================
-   INITIALIZE CODE 3
-   ========================================= */
-
-function initializeTestSeriesV3() {
- if(mx3Container()) {
-  renderTestHomeV3();
- }
-}
-
-initializeTestSeriesV3();
-
+goHome();
 </script>
 
-<style>
-/* =========================================
-   MATHAVIX CODE 4 — SPEED MATHS
-   ========================================= */
+</body>
+</html>
 
-.mx4-wrap {
-  width: 100%;
-  color: var(--text,#f5f5f5);
-  font-family: inherit;
-}
-
-.mx4-title {
-  font-size: 23px;
-  font-weight: 850;
-  margin: 8px 0;
-}
-
-.mx4-muted {
-  color: var(--muted,#aaa);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.mx4-panel {
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 15px;
-  border: 1px solid rgba(212,175,55,.2);
-  background: var(--card,#151922);
-}
-
-.mx4-level {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px;
-  margin: 9px 0;
-  border-radius: 13px;
-  border: 1px solid rgba(255,255,255,.12);
-  background: var(--card,#151922);
-  color: var(--text,#fff);
-  text-align: left;
-  cursor: pointer;
-}
-
-.mx4-level:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-.mx4-level-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: rgba(212,175,55,.13);
-  font-size: 22px;
-}
-
-.mx4-level-info {
-  flex: 1;
-}
-
-.mx4-level-name {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.mx4-level-desc {
-  font-size: 11px;
-  color: var(--muted,#aaa);
-  margin-top: 4px;
-}
-
-.mx4-tag {
-  font-size: 10px;
-  color: #d4af37;
-  font-weight: 850;
-}
-
-.mx4-primary {
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-  padding: 14px;
-  margin: 7px 0;
-  background: linear-gradient(120deg,#b58b22,#f0d77a);
-  color: #17130a;
-  font-size: 14px;
-  font-weight: 850;
-  cursor: pointer;
-}
-
-.mx4-secondary {
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0;
-  border: 1px solid rgba(212,175,55,.4);
-  border-radius: 12px;
-  color: #d4af37;
-  background: transparent;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.mx4-select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 10px;
-  border: 1px solid rgba(212,175,55,.4);
-  background: var(--card,#151922);
-  color: var(--text,#fff);
-  margin: 8px 0;
-}
-
-.mx4-question {
-  font-size: 17px;
-  line-height: 1.6;
-  font-weight: 750;
-  margin: 18px 0;
-}
-
-.mx4-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 13px;
-  margin: 9px 0;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 12px;
-  background: var(--card,#151922);
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.mx4-option.selected {
-  border-color: #d4af37;
-  background: rgba(212,175,55,.1);
-}
-
-.mx4-option input {
-  accent-color: #d4af37;
-  margin-top: 3px;
-}
-
-.mx4-timer {
-  color: #d4af37;
-  font-size: 20px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
-
-.mx4-progress {
-  width: 100%;
-  height: 7px;
-  border-radius: 20px;
-  overflow: hidden;
-  background: rgba(255,255,255,.12);
-  margin: 12px 0;
-}
-
-.mx4-progress-fill {
-  height: 100%;
-  background: #d4af37;
-  transition: width .2s;
-}
-
-.mx4-stats {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 9px;
-}
-
-.mx4-stat {
-  padding: 13px;
-  border-radius: 11px;
-  background: var(--card,#151922);
-  border: 1px solid rgba(255,255,255,.1);
-}
-
-.mx4-stat strong {
-  display: block;
-  font-size: 22px;
-  color: #d4af37;
-}
-
-.mx4-stat span {
-  font-size: 11px;
-  color: var(--muted,#aaa);
-}
-
-.mx4-explanation {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted,#bbb);
-  margin-top: 9px;
-}
-
-.mx4-correct {
-  border-left: 4px solid #25b98d;
-}
-
-.mx4-wrong {
-  border-left: 4px solid #e46c7d;
-}
-
-.mx4-feedback {
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.mx4-good {
-  background: rgba(37,185,141,.12);
-  border: 1px solid #25b98d;
-}
-
-.mx4-bad {
-  background: rgba(228,108,125,.1);
-  border: 1px solid #e46c7d;
-}
-
-@media(max-width:420px) {
-  .mx4-title { font-size: 20px; }
-  .mx4-question { font-size: 15px; }
-}
-</style>
-
-<script>
-/* =========================================
-   1. SPEED MATHS QUESTION BANK
-   ========================================= */
-
-const MX4_QUESTIONS = [
-
-/* ========== EASY ========== */
-
-{
- id:"E001",level:"Easy",topic:"Percentages",
- q:"Find 25% of 240.",
- o:["40","50","60","80"],
- a:2,
- e:"25% = 1/4. Therefore 240 ÷ 4 = 60."
-},
-{
- id:"E002",level:"Easy",topic:"Ratio",
- q:"Divide 60 in the ratio 2:3. What is the smaller part?",
- o:["20","24","30","36"],
- a:1,
- e:"Total parts = 2+3 = 5. One part = 60/5 = 12. Smaller part = 2×12 = 24."
-},
-{
- id:"E003",level:"Easy",topic:"Average",
- q:"Find the average of 12, 18, 20 and 30.",
- o:["18","19","20","22"],
- a:2,
- e:"Average = (12+18+20+30)/4 = 80/4 = 20."
-},
-{
- id:"E004",level:"Easy",topic:"Number System",
- q:"Find the HCF of 24 and 36.",
- o:["6","8","12","18"],
- a:2,
- e:"The greatest common divisor of 24 and 36 is 12."
-},
-{
- id:"E005",level:"Easy",topic:"Simplification",
- q:"Evaluate 48 ÷ 6 × 2.",
- o:["4","8","16","24"],
- a:2,
- e:"Division and multiplication have equal precedence, so calculate left to right: 48/6 × 2 = 16."
-},
-{
- id:"E006",level:"Easy",topic:"Profit and Loss",
- q:"An article costs ₹500 and is sold for ₹600. Find the profit percentage.",
- o:["10%","15%","20%","25%"],
- a:2,
- e:"Profit = 600−500 = 100. Profit percentage = (100/500)×100 = 20%."
-},
-{
- id:"E007",level:"Easy",topic:"Algebra",
- q:"If 3x + 5 = 20, find x.",
- o:["3","4","5","6"],
- a:2,
- e:"3x = 15, so x = 5."
-},
-{
- id:"E008",level:"Easy",topic:"Time and Work",
- q:"A person completes a job in 10 days. What fraction of the job is completed in one day at a constant rate?",
- o:["1/5","1/10","1/15","1/20"],
- a:1,
- e:"One day's work = 1/10 of the total work."
-},
-
-/* ========== MEDIUM ========== */
-
-{
- id:"M001",level:"Medium",topic:"Percentages",
- q:"A price increases by 20% and then decreases by 20%. What is the net percentage change?",
- o:["No change","4% increase","4% decrease","8% decrease"],
- a:2,
- e:"Take 100 as the original price. After increase it is 120. After a 20% decrease it is 96. Net decrease = 4%."
-},
-{
- id:"M002",level:"Medium",topic:"Ratio",
- q:"If a:b = 3:4 and b:c = 2:5, find a:c.",
- o:["3:5","3:10","6:5","4:15"],
- a:1,
- e:"Make b equal: a:b = 3:4 = 3:4 and b:c = 2:5 = 4:10. Thus a:c = 3:10."
-},
-{
- id:"M003",level:"Medium",topic:"Average",
- q:"The average of 5 numbers is 24. If one number 30 is removed, find the average of the remaining 4 numbers.",
- o:["21.5","22","22.5","23"],
- a:2,
- e:"Total = 5×24 = 120. Remaining sum = 120−30 = 90. Average = 90/4 = 22.5."
-},
-{
- id:"M004",level:"Medium",topic:"Time and Work",
- q:"A can complete a job in 12 days and B in 18 days. How many days will they take together?",
- o:["6","7.2","8","9"],
- a:1,
- e:"Combined daily work = 1/12+1/18 = 5/36. Time = 36/5 = 7.2 days."
-},
-{
- id:"M005",level:"Medium",topic:"Speed and Distance",
- q:"A car travels 150 km in 2.5 hours. Find its average speed.",
- o:["50 km/h","55 km/h","60 km/h","65 km/h"],
- a:2,
- e:"Speed = distance/time = 150/2.5 = 60 km/h."
-},
-{
- id:"M006",level:"Medium",topic:"Algebra",
- q:"If x + 1/x = 5, find x² + 1/x².",
- o:["21","23","25","27"],
- a:1,
- e:"Squaring gives x²+2+1/x² = 25. Therefore the required value is 23."
-},
-{
- id:"M007",level:"Medium",topic:"Probability",
- q:"A fair die is thrown once. What is the probability of obtaining a prime number?",
- o:["1/3","1/2","2/3","5/6"],
- a:1,
- e:"Prime outcomes are 2, 3 and 5. Probability = 3/6 = 1/2."
-},
-{
- id:"M008",level:"Medium",topic:"Number System",
- q:"Find the least positive number divisible by 12, 15 and 20.",
- o:["30","45","60","120"],
- a:2,
- e:"LCM(12,15,20) = 60."
-},
-
-/* ========== HARD ========== */
-
-{
- id:"H001",level:"Hard",topic:"Percentages",
- q:"A number is increased by 25%. By what percentage must the new number be decreased to get the original number?",
- o:["15%","20%","25%","30%"],
- a:1,
- e:"Take original number as 100. New number = 125. Required decrease = 25/125 × 100 = 20%."
-},
-{
- id:"H002",level:"Hard",topic:"Time and Work",
- q:"A and B together complete a job in 8 days. A alone completes it in 12 days. How long does B alone take?",
- o:["18 days","20 days","24 days","30 days"],
- a:2,
- e:"B's daily work = 1/8−1/12 = 1/24. Therefore B takes 24 days."
-},
-{
- id:"H003",level:"Hard",topic:"Probability",
- q:"Two fair dice are thrown. What is the probability that their sum is 8?",
- o:["1/6","5/36","1/9","7/36"],
- a:1,
- e:"Favourable pairs are (2,6), (3,5), (4,4), (5,3), (6,2). Probability = 5/36."
-},
-{
- id:"H004",level:"Hard",topic:"Algebra",
- q:"If x−y = 3 and xy = 10, find x²+y².",
- o:["19","25","29","31"],
- a:2,
- e:"(x−y)² = x²+y²−2xy. Thus 9 = x²+y²−20, giving 29."
-},
-{
- id:"H005",level:"Hard",topic:"Matrices and Determinants",
- q:"Find the determinant of the matrix [[2,3],[1,4]].",
- o:["3","5","8","11"],
- a:1,
- e:"Determinant = 2×4−3×1 = 5."
-},
-{
- id:"H006",level:"Hard",topic:"Calculus",
- q:"Evaluate the derivative of x² sin x.",
- o:["2x cos x","2x sin x + x² cos x","x² cos x","2x sin x − x² cos x"],
- a:1,
- e:"Using the product rule, derivative = 2x sin x + x² cos x."
-},
-{
- id:"H007",level:"Hard",topic:"Series",
- q:"Find the sum of the first 20 positive integers.",
- o:["190","200","210","220"],
- a:2,
- e:"Sum = n(n+1)/2 = 20×21/2 = 210."
-},
-{
- id:"H008",level:"Hard",topic:"Numerical Methods",
- q:"Using one Newton-Raphson iteration with x₀ = 2 for f(x)=x²−2, find x₁.",
- o:["1.25","1.4","1.5","1.75"],
- a:2,
- e:"x₁ = x₀−f(x₀)/f'(x₀) = 2−2/4 = 1.5."
-},
-
-/* ========== EXPERT ========== */
-
-{
- id:"X001",level:"Expert",topic:"Probability",
- q:"A random variable X has mean 4 and variance 9. Find E[(X−4)²].",
- o:["4","9","13","16"],
- a:1,
- e:"Variance is E[(X−E(X))²]. Since E(X)=4, the required value is 9."
-},
-{
- id:"X002",level:"Expert",topic:"Linear Algebra",
- q:"A 3×3 matrix has eigenvalues 2, 2 and 5, counted with algebraic multiplicity. What is its determinant?",
- o:["9","15","20","25"],
- a:2,
- e:"The determinant equals the product of eigenvalues: 2×2×5 = 20."
-},
-{
- id:"X003",level:"Expert",topic:"Calculus",
- q:"Evaluate the integral from 0 to 1 of 2x dx.",
- o:["1/2","1","2","4"],
- a:1,
- e:"The antiderivative is x². Evaluating from 0 to 1 gives 1."
-},
-{
- id:"X004",level:"Expert",topic:"Number System",
- q:"What is the remainder when 7¹⁰⁰ is divided by 6?",
- o:["0","1","3","5"],
- a:1,
- e:"7 is congruent to 1 modulo 6. Therefore 7¹⁰⁰ is congruent to 1 modulo 6."
-},
-{
- id:"X005",level:"Expert",topic:"Matrices and Determinants",
- q:"If A is an invertible 2×2 matrix with det(A)=3, find det(2A).",
- o:["6","9","12","18"],
- a:2,
- e:"For a 2×2 matrix, det(kA)=k² det(A). Thus det(2A)=4×3=12."
-},
-{
- id:"X006",level:"Expert",topic:"Series",
- q:"An arithmetic progression has first term 5 and common difference 3. Find its 20th term.",
- o:["59","60","62","65"],
- a:2,
- e:"aₙ = a+(n−1)d = 5+19×3 = 62."
-}
-
-];
-
-
-/* =========================================
-   2. LEVEL CONFIGURATION
-   ========================================= */
-
-const MX4_LEVELS = {
- Easy:{
-  icon:"🟢",
-  description:"Foundation and basic calculations",
-  count:8,
-  seconds:300
- },
- Medium:{
-  icon:"🔵",
-  description:"Intermediate problem solving",
-  count:8,
-  seconds:600
- },
- Hard:{
-  icon:"🟣",
-  description:"Advanced calculations and reasoning",
-  count:8,
-  seconds:900
- },
- Expert:{
-  icon:"🏆",
-  description:"Challenging mathematical problems",
-  count:6,
-  seconds:1200
- }
-};
-
-const MX4_PASS_PERCENT = 80;
-
-let MX4_CURRENT_LEVEL="Easy";
-let MX4_CURRENT_QUESTIONS=[];
-let MX4_CURRENT_INDEX=0;
-let MX4_ANSWERS={};
-let MX4_TIME=0;
-let MX4_TIMER=null;
-let MX4_SUBMITTED=false;
-let MX4_TOPIC="All";
-
-
-/* =========================================
-   3. SAVED PROGRESS
-   ========================================= */
-
-const MX4_STORAGE_KEY="mathavix_speed_progress_v1";
-
-function mx4LoadProgress() {
- try {
-  const saved=localStorage.getItem(MX4_STORAGE_KEY);
-  const parsed=saved?JSON.parse(saved):null;
-
-  if(parsed && typeof parsed==="object") {
-   return parsed;
-  }
- } catch(error) {}
-
- return {
-  unlocked:["Easy"],
-  completed:{},
-  best:{}
- };
-}
-
-let MX4_PROGRESS=mx4LoadProgress();
-
-function mx4SaveProgress() {
- try {
-  localStorage.setItem(
-   MX4_STORAGE_KEY,
-   JSON.stringify(MX4_PROGRESS)
-  );
- } catch(error) {
-  console.warn("Could not save Speed Maths progress.");
- }
-}
-
-function mx4Unlocked(level) {
- return MX4_PROGRESS.unlocked.includes(level);
-}
-
-
-/* =========================================
-   4. COMMON HELPERS
-   ========================================= */
-
-function mx4Box() {
- return document.getElementById("speedContent");
-}
-
-function mx4Escape(value) {
- return String(value).replace(/[&<>"']/g,function(ch){
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#39;"
-  }[ch];
- });
-}
-
-function mx4FormatTime(seconds) {
- const m=Math.floor(seconds/60);
- const s=seconds%60;
- return String(m).padStart(2,"0")+":"+
-  String(s).padStart(2,"0");
-}
-
-function mx4Shuffle(array) {
- const result=array.slice();
-
- for(let i=result.length-1;i>0;i--) {
-  const j=Math.floor(Math.random()*(i+1));
-  [result[i],result[j]]=[result[j],result[i]];
- }
-
- return result;
-}
-
-
-/* =========================================
-   5. SPEED MATHS HOME
-   ========================================= */
-
-function renderSpeedHomeV4() {
- const box=mx4Box();
- if(!box) return;
-
- const levels=Object.keys(MX4_LEVELS);
-
- let html=`
- <div class="mx4-wrap">
-
-  <div class="mx4-title">⚡ Speed Maths</div>
-
-  <div class="mx4-muted">
-   Improve your calculation speed and mathematical
-   problem-solving skills.
-  </div>
-
-  <div class="mx4-panel">
-   <div class="mx4-tag">YOUR PROGRESS</div>
-   <div class="mx4-stats">
-    <div class="mx4-stat">
-     <strong>${MX4_PROGRESS.unlocked.length}/4</strong>
-     <span>Levels unlocked</span>
-    </div>
-    <div class="mx4-stat">
-     <strong>80%</strong>
-     <span>Required to pass</span>
-    </div>
-   </div>
-  </div>
-
-  <div class="mx4-title" style="font-size:17px">
-   Select Your Level
-  </div>
- `;
-
- levels.forEach(function(level) {
-  const config=MX4_LEVELS[level];
-  const unlocked=mx4Unlocked(level);
-  const best=MX4_PROGRESS.best[level];
-
-  html+=`
-   <button class="mx4-level"
-    ${unlocked?"":"disabled"}
-    onclick="mx4StartLevel('${level}')">
-
-    <div class="mx4-level-icon">
-     ${config.icon}
-    </div>
-
-    <div class="mx4-level-info">
-     <div class="mx4-level-name">${level}</div>
-     <div class="mx4-level-desc">
-      ${config.description}
-     </div>
-     <div class="mx4-tag">
-      ${
-       unlocked
-        ? (best!==undefined?"Best: "+best+"%":"UNLOCKED")
-        : "🔒 LOCKED"
-      }
-     </div>
-    </div>
-
-    <div>${unlocked?"›":"🔒"}</div>
-   </button>
-  `;
- });
-
- html+=`
-  <div class="mx4-panel">
-   <div class="mx4-tag">TOPIC-WISE PRACTICE</div>
-   <p class="mx4-muted">
-    Practise one topic at a time without level restrictions.
-   </p>
-
-   <select class="mx4-select" id="mx4Topic">
-    <option value="All">All Topics</option>
-    ${
-     [...new Set(MX4_QUESTIONS.map(q=>q.topic))]
-      .map(topic=>`
-       <option value="${mx4Escape(topic)}">
-        ${mx4Escape(topic)}
-       </option>
-      `).join("")
-    }
-   </select>
-
-   <button class="mx4-primary"
-    onclick="mx4StartTopic()">
-    Start Topic Practice
-   </button>
-  </div>
-
-  <div class="mx4-muted">
-   Level unlocking requires at least 80% accuracy.
-   Your progress is saved on this device and browser.
-  </div>
-
- </div>`;
-
- box.innerHTML=html;
-}
-
-
-/* =========================================
-   6. START LEVEL TEST
-   ========================================= */
-
-function mx4StartLevel(level) {
- if(!MX4_LEVELS[level] || !mx4Unlocked(level)) {
-  alert("Complete the previous level first.");
-  return;
- }
-
- MX4_CURRENT_LEVEL=level;
- MX4_TOPIC="All";
-
- const pool=MX4_QUESTIONS.filter(q=>
-  q.level===level
- );
-
- mx4BeginTest(pool,MX4_LEVELS[level].seconds);
-}
-
-
-/* =========================================
-   7. START TOPIC TEST
-   ========================================= */
-
-function mx4StartTopic() {
- const select=document.getElementById("mx4Topic");
- if(!select) return;
-
- MX4_TOPIC=select.value;
- MX4_CURRENT_LEVEL="Topic";
-
- const pool=MX4_QUESTIONS.filter(q=>
-  MX4_TOPIC==="All" || q.topic===MX4_TOPIC
- );
-
- if(!pool.length) {
-  alert("No questions available for this topic.");
-  return;
- }
-
- mx4BeginTest(pool,Math.max(300,pool.length*60));
-}
-
-
-/* =========================================
-   8. INITIALIZE TEST
-   ========================================= */
-
-function mx4BeginTest(pool,seconds) {
- if(MX4_TIMER) clearInterval(MX4_TIMER);
-
- MX4_CURRENT_QUESTIONS=mx4Shuffle(pool);
- MX4_CURRENT_INDEX=0;
- MX4_ANSWERS={};
- MX4_TIME=seconds;
- MX4_SUBMITTED=false;
-
- renderMX4Question();
-
- MX4_TIMER=setInterval(function(){
-  if(MX4_SUBMITTED) {
-   clearInterval(MX4_TIMER);
-   return;
-  }
-
-  MX4_TIME--;
-
-  const timer=document.getElementById("mx4Timer");
-
-  if(timer) {
-   timer.textContent=mx4FormatTime(MX4_TIME);
-  }
-
-  if(MX4_TIME<=0) {
-   mx4Submit(true);
-  }
- },1000);
-}
-
-
-/* =========================================
-   9. QUESTION SCREEN
-   ========================================= */
-
-function renderMX4Question() {
- const box=mx4Box();
- if(!box) return;
-
- const q=MX4_CURRENT_QUESTIONS[MX4_CURRENT_INDEX];
- const total=MX4_CURRENT_QUESTIONS.length;
- const selected=MX4_ANSWERS[q.id];
-
- const answered=Object.keys(MX4_ANSWERS).length;
- const progress=(answered/total)*100;
-
- let html=`
- <div class="mx4-wrap">
-
-  <button class="mx4-secondary"
-   onclick="mx4Exit()">
-   ← Exit Speed Maths
-  </button>
-
-  <div class="mx4-panel">
-
-   <div style="display:flex;justify-content:space-between;gap:10px">
-    <span class="mx4-tag">
-     ${mx4Escape(MX4_CURRENT_LEVEL)}
-    </span>
-    <span class="mx4-timer" id="mx4Timer">
-     ${mx4FormatTime(MX4_TIME)}
-    </span>
-   </div>
-
-   <div class="mx4-progress">
-    <div class="mx4-progress-fill"
-     style="width:${progress}%"></div>
-   </div>
-
-   <div class="mx4-muted">
-    Question ${MX4_CURRENT_INDEX+1} of ${total}
-    · ${mx4Escape(q.topic)}
-   </div>
-
-   <div class="mx4-question">
-    ${mx4Escape(q.q)}
-   </div>
-
-   ${q.o.map((option,index)=>`
-    <label class="mx4-option ${selected===index?"selected":""}">
-     <input type="radio"
-      name="mx4Answer"
-      value="${index}"
-      ${selected===index?"checked":""}
-      onchange="mx4Select(${index})">
-     <span>
-      <b>${String.fromCharCode(65+index)}.</b>
-      ${mx4Escape(option)}
-     </span>
-    </label>
-   `).join("")}
-
-  </div>
-
-  <div class="mx4-panel">
-   <div class="mx4-muted">
-    Answered: ${answered} / ${total}
-   </div>
-
-   <div style="display:flex;gap:8px">
-    <button class="mx4-secondary"
-     onclick="mx4Previous()"
-     ${MX4_CURRENT_INDEX===0?"disabled":""}>
-     Previous
-    </button>
-
-    <button class="mx4-primary"
-     onclick="mx4Next()">
-     ${MX4_CURRENT_INDEX===total-1?"Finish":"Next"}
-    </button>
-   </div>
-
-   <button class="mx4-primary"
-    onclick="mx4Submit(false)">
-    Submit Test
-   </button>
-  </div>
-
- </div>`;
-
- box.innerHTML=html;
-}
-
-
-/* =========================================
-   10. ANSWER SELECTION
-   ========================================= */
-
-function mx4Select(index) {
- const q=MX4_CURRENT_QUESTIONS[MX4_CURRENT_INDEX];
- MX4_ANSWERS[q.id]=index;
- renderMX4Question();
-}
-
-function mx4Next() {
- if(MX4_CURRENT_INDEX<MX4_CURRENT_QUESTIONS.length-1) {
-  MX4_CURRENT_INDEX++;
-  renderMX4Question();
- } else {
-  mx4Submit(false);
- }
-}
-
-function mx4Previous() {
- if(MX4_CURRENT_INDEX>0) {
-  MX4_CURRENT_INDEX--;
-  renderMX4Question();
- }
-}
-
-
-/* =========================================
-   11. EXIT TEST
-   ========================================= */
-
-function mx4Exit() {
- if(!confirm("Exit this test? Your current answers will be lost.")) {
-  return;
- }
-
- if(MX4_TIMER) clearInterval(MX4_TIMER);
-
- MX4_SUBMITTED=true;
- renderSpeedHomeV4();
-}
-
-
-/* =========================================
-   12. SCORE CALCULATION
-   ========================================= */
-
-function mx4Calculate() {
- let correct=0;
- let wrong=0;
- let unanswered=0;
-
- MX4_CURRENT_QUESTIONS.forEach(function(q){
-  const answer=MX4_ANSWERS[q.id];
-
-  if(answer===undefined) {
-   unanswered++;
-  } else if(answer===q.a) {
-   correct++;
-  } else {
-   wrong++;
-  }
- });
-
- const total=MX4_CURRENT_QUESTIONS.length;
- const accuracy=total
-  ? Math.round(correct/total*100)
-  : 0;
-
- return {
-  correct,
-  wrong,
-  unanswered,
-  total,
-  accuracy
- };
-}
-
-
-/* =========================================
-   13. SUBMIT TEST AND UNLOCK LEVEL
-   ========================================= */
-
-function mx4Submit(autoSubmit) {
- if(MX4_SUBMITTED) return;
-
- if(!autoSubmit) {
-  if(!confirm("Submit your Speed Maths test?")) return;
- }
-
- MX4_SUBMITTED=true;
-
- if(MX4_TIMER) clearInterval(MX4_TIMER);
-
- const result=mx4Calculate();
-
- if(MX4_CURRENT_LEVEL!=="Topic") {
-  const level=MX4_CURRENT_LEVEL;
-  const oldBest=MX4_PROGRESS.best[level]||0;
-
-  MX4_PROGRESS.best[level]=Math.max(
-   oldBest,
-   result.accuracy
-  );
-
-  if(result.accuracy>=MX4_PASS_PERCENT) {
-   const order=["Easy","Medium","Hard","Expert"];
-   const current=order.indexOf(level);
-   const next=order[current+1];
-
-   if(next && !MX4_PROGRESS.unlocked.includes(next)) {
-    MX4_PROGRESS.unlocked.push(next);
-   }
-
-   MX4_PROGRESS.completed[level]=true;
-  }
-
-  mx4SaveProgress();
- }
-
- renderMX4Result(result,autoSubmit);
-}
-
-
-/* =========================================
-   14. RESULT AND EXPLANATIONS
-   ========================================= */
-
-function renderMX4Result(result,autoSubmit) {
- const box=mx4Box();
- if(!box) return;
-
- let nextMessage="";
-
- if(MX4_CURRENT_LEVEL!=="Topic") {
-  const order=["Easy","Medium","Hard","Expert"];
-  const current=order.indexOf(MX4_CURRENT_LEVEL);
-  const next=order[current+1];
-
-  if(result.accuracy>=MX4_PASS_PERCENT && next) {
-   nextMessage=`
-    <div class="mx4-feedback mx4-good">
-     🎉 Congratulations! ${next} level is now unlocked.
-    </div>
-   `;
-  } else if(result.accuracy>=MX4_PASS_PERCENT) {
-   nextMessage=`
-    <div class="mx4-feedback mx4-good">
-     🏆 You have completed all four levels!
-    </div>
-   `;
-  } else {
-   nextMessage=`
-    <div class="mx4-feedback mx4-bad">
-     You need at least 80% accuracy to unlock
-     the next level. Practise and try again.
-    </div>
-   `;
-  }
- }
-
- let html=`
- <div class="mx4-wrap">
-
-  <div class="mx4-title">Your Result</div>
-
-  <div class="mx4-panel">
-   <div class="mx4-tag">
-    ${autoSubmit?"TIME COMPLETED":"TEST SUBMITTED"}
-   </div>
-
-   <div style="font-size:38px;font-weight:900;color:#d4af37">
-    ${result.accuracy}%
-   </div>
-
-   <div class="mx4-muted">
-    Accuracy
-   </div>
-  </div>
-
-  <div class="mx4-stats">
-   <div class="mx4-stat">
-    <strong>${result.correct}</strong>
-    <span>Correct</span>
-   </div>
-   <div class="mx4-stat">
-    <strong>${result.wrong}</strong>
-    <span>Incorrect</span>
-   </div>
-   <div class="mx4-stat">
-    <strong>${result.unanswered}</strong>
-    <span>Unanswered</span>
-   </div>
-   <div class="mx4-stat">
-    <strong>${result.total}</strong>
-    <span>Total questions</span>
-   </div>
-  </div>
-
-  ${nextMessage}
-
-  <div class="mx4-title" style="font-size:17px;margin-top:20px">
-   Answer Explanations
-  </div>
- `;
-
- MX4_CURRENT_QUESTIONS.forEach(function(q,index){
-  const user=MX4_ANSWERS[q.id];
-  const isCorrect=user===q.a;
-
-  html+=`
-   <div class="mx4-panel ${isCorrect?"mx4-correct":"mx4-wrong"}">
-
-    <div class="mx4-muted">
-     Question ${index+1} · ${mx4Escape(q.topic)}
-    </div>
-
-    <div class="mx4-question">
-     ${mx4Escape(q.q)}
-    </div>
-
-    <div class="mx4-muted">
-     Your answer:
-     ${
-      user===undefined
-       ?"Not answered"
-       :String.fromCharCode(65+user)+". "+mx4Escape(q.o[user])
-     }
-    </div>
-
-    <div class="mx4-muted">
-     Correct answer:
-     ${String.fromCharCode(65+q.a)}. ${mx4Escape(q.o[q.a])}
-    </div>
-
-    <div class="mx4-explanation">
-     <b>Explanation:</b>
-     ${mx4Escape(q.e)}
-    </div>
-
-   </div>
-  `;
- });
-
- html+=`
-  <button class="mx4-primary"
-   onclick="renderSpeedHomeV4()">
-   Back to Speed Maths
-  </button>
- </div>`;
-
- box.innerHTML=html;
-}
-
-
-/* =========================================
-   15. INITIALIZE
-   ========================================= */
-
-function initializeSpeedMathsV4() {
- if(mx4Box()) {
-  renderSpeedHomeV4();
- }
-}
-
-initializeSpeedMathsV4();
-
-</script>
