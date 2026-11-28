@@ -4,867 +4,3338 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>MATHAVIX | Mathematics Learning</title>
+<meta name="theme-color" content="#091426">
+<meta name="description" content="MATHAVIX Mathematics Learning Platform">
+<title>MATHAVIX - Mathematics Learning</title>
+<link rel="manifest" href="manifest.json">
 
 <style>
 :root {
-  --bg: #071426;
-  --panel: #102541;
-  --card: #132b49;
-  --gold: #d4af37;
-  --white: #f4f6fb;
-  --muted: #b9c5d6;
-  --border: #344b68;
-  --purple: #c59cff;
-  --blue: #68baff;
-  --green: #6cdda1;
-  --orange: #ffb36b;
+    --bg:#081426;
+    --panel:#10223a;
+    --panel2:#152b46;
+    --gold:#d4af37;
+    --gold2:#f3d779;
+    --text:#f5f6fa;
+    --muted:#a9b7ca;
+    --border:rgba(212,175,55,.22);
+    --shadow:0 8px 28px rgba(0,0,0,.23);
+
+    --internal:#bd8cff;
+    --materials:#63b8ff;
+    --speed:#35c98b;
+    --pyq:#ffad5c;
+}
+
+body.light {
+    --bg:#f1f4f9;
+    --panel:#ffffff;
+    --panel2:#e9eef6;
+    --text:#17243a;
+    --muted:#617087;
+    --border:rgba(150,120,30,.2);
+    --shadow:0 8px 25px rgba(20,35,60,.08);
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-  min-height: 100vh;
-  padding-bottom: 85px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+    transition:.2s;
 }
 
 button {
-  font: inherit;
+    font:inherit;
+    cursor:pointer;
 }
 
-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 16px;
-  border-bottom: 1px solid var(--border);
-  background: #091a30;
+.app-container {
+    max-width:1100px;
+    min-height:100vh;
+    margin:auto;
+    padding-bottom:90px;
 }
 
-.logo {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  background: var(--gold);
-  color: #071426;
-  font-size: 28px;
-  font-weight: 900;
-  border-radius: 12px;
+.header {
+    height:68px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 17px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
 }
 
-.brand h1 {
-  color: #f4d477;
-  font-size: 23px;
-  letter-spacing: 1.5px;
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
 }
 
-.brand p {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 3px;
+.brand-logo {
+    height:42px;
+    width:42px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:linear-gradient(140deg,var(--gold2),var(--gold));
+    color:#17243a;
+    font-size:23px;
+    font-weight:900;
 }
 
-.container {
-  width: min(100% - 28px, 900px);
-  margin: auto;
+.brand-name {
+    color:var(--gold2);
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.brand-caption {
+    font-size:9px;
+    color:var(--muted);
+    letter-spacing:1px;
+}
+
+.icon-button {
+    width:40px;
+    height:40px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--panel);
+    color:var(--gold2);
+    font-size:18px;
+}
+
+.main {
+    padding:18px;
 }
 
 .page {
-  display: none;
-  padding: 22px 0 30px;
-  animation: appear .25s ease;
+    display:none;
+    animation:appear .2s ease;
 }
 
 .page.active {
-  display: block;
+    display:block;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity:0;
+        transform:translateY(5px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
+/* HOME HERO */
+
 .hero {
-  background: linear-gradient(135deg,#102541,#172e4b);
-  border: 1px solid var(--border);
-  padding: 25px 20px;
-  border-radius: 20px;
-  margin-bottom: 24px;
+    padding:26px 21px;
+    border-radius:23px;
+    border:1px solid var(--border);
+    background:
+      radial-gradient(
+        circle at 90% 10%,
+        rgba(212,175,55,.22),
+        transparent 40%
+      ),
+      linear-gradient(135deg,#142f50,#0b192b);
+    box-shadow:var(--shadow);
+    margin-bottom:24px;
+}
+
+body.light .hero {
+    background:linear-gradient(135deg,#e5edf9,#fff);
 }
 
 .hero-label {
-  display: inline-block;
-  color: var(--gold);
-  border: 1px solid #806c32;
-  padding: 6px 10px;
-  border-radius: 30px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
+    display:inline-block;
+    color:var(--gold2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:5px 10px;
+    font-size:10px;
+    font-weight:bold;
 }
 
-.hero h2 {
-  color: #f4d477;
-  font-size: clamp(25px,6vw,36px);
-  line-height: 1.2;
-  margin-bottom: 12px;
+.hero h1 {
+    font-size:29px;
+    margin-top:15px;
+    line-height:1.3;
+}
+
+.hero h1 span {
+    color:var(--gold2);
 }
 
 .hero p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    margin-top:9px;
+    max-width:480px;
 }
+
+/* SECTION HEADINGS */
 
 .section-heading {
-  font-size: 19px;
-  margin-bottom: 15px;
-  color: var(--white);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:23px 0 14px;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 13px;
+.section-heading h2 {
+    font-size:17px;
+    font-weight:800;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 17px 14px;
-  min-height: 155px;
-  text-align: left;
-  color: var(--white);
-  cursor: pointer;
-  transition: transform .2s,border-color .2s;
+.section-heading small {
+    color:var(--muted);
+    font-size:10px;
 }
 
-.card:active {
-  transform: scale(.97);
+.gold-line {
+    width:35px;
+    height:3px;
+    background:var(--gold);
+    border-radius:5px;
+    margin-top:6px;
 }
 
-.card:hover {
-  border-color: var(--gold);
+/* FOUR HOME CARDS */
+
+.home-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
 }
 
-.card-icon {
-  font-size: 29px;
-  margin-bottom: 12px;
+.home-card {
+    min-height:155px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:16px;
+    cursor:pointer;
+    transition:.2s;
+    position:relative;
+    overflow:hidden;
 }
 
-.card h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
+.home-card:active {
+    transform:scale(.97);
 }
 
-.card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+.home-card:hover {
+    transform:translateY(-3px);
 }
 
-.purple h3, .purple .page-title { color: var(--purple); }
-.blue h3, .blue .page-title { color: var(--blue); }
-.green h3, .green .page-title { color: var(--green); }
-.orange h3, .orange .page-title { color: var(--orange); }
+.home-card .symbol {
+    width:45px;
+    height:45px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:var(--panel2);
+    font-size:23px;
+    margin-bottom:13px;
+}
+
+.home-card h3 {
+    font-size:13px;
+    font-weight:800;
+}
+
+.home-card p {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.5;
+    margin-top:6px;
+}
+
+.home-card .arrow {
+    position:absolute;
+    top:14px;
+    right:15px;
+    color:var(--gold2);
+}
+
+.home-card:focus-visible,
+.nav-button:focus-visible {
+    outline:2px solid var(--gold2);
+    outline-offset:3px;
+}
+
+/* INDIVIDUAL SECTION COLOURS */
+
+.home-card.internal-card {
+    border-top:3px solid var(--internal);
+}
+.internal-card .symbol {
+    color:var(--internal);
+    background:rgba(189,140,255,.12);
+}
+.internal-card h3 {
+    color:var(--internal);
+}
+
+.home-card.materials-card {
+    border-top:3px solid var(--materials);
+}
+.materials-card .symbol {
+    color:var(--materials);
+    background:rgba(99,184,255,.12);
+}
+.materials-card h3 {
+    color:var(--materials);
+}
+
+.home-card.speed-card {
+    border-top:3px solid var(--speed);
+}
+.speed-card .symbol {
+    color:var(--speed);
+    background:rgba(53,201,139,.12);
+}
+.speed-card h3 {
+    color:var(--speed);
+}
+
+.home-card.pyq-card {
+    border-top:3px solid var(--pyq);
+}
+.pyq-card .symbol {
+    color:var(--pyq);
+    background:rgba(255,173,92,.12);
+}
+.pyq-card h3 {
+    color:var(--pyq);
+}
+
+/* PAGE TITLES */
 
 .page-title {
-  font-size: 26px;
-  margin-bottom: 9px;
+    font-size:25px;
+    font-weight:850;
 }
 
-.page-description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 22px;
+.page-subtitle {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-top:6px;
+    margin-bottom:20px;
 }
 
-.back-button {
-  background: #1a3555;
-  color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 15px;
-  cursor: pointer;
-  margin-bottom: 20px;
+.page-internal .page-title {
+    color:var(--internal);
+}
+.page-materials .page-title {
+    color:var(--materials);
+}
+.page-speed .page-title {
+    color:var(--speed);
+}
+.page-pyq .page-title {
+    color:var(--pyq);
 }
 
-.item-list {
-  display: grid;
-  gap: 11px;
+.panel {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:17px;
+    margin-bottom:13px;
 }
 
-.item-button {
-  width: 100%;
-  padding: 16px;
-  border-radius: 13px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--white);
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+.panel h3 {
+    font-size:14px;
+    margin-bottom:7px;
 }
 
-.item-button strong {
-  display: block;
-  margin-bottom: 5px;
+.panel p {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
 }
 
-.item-button small {
-  color: var(--muted);
-  line-height: 1.4;
+.quick-row {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
 }
 
-.item-button span {
-  color: var(--gold);
-  font-size: 20px;
+.quick-row:last-child {
+    border-bottom:0;
 }
 
-.subheading {
-  color: var(--gold);
-  font-size: 16px;
-  margin: 22px 0 12px;
+.quick-icon {
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    background:var(--panel2);
+    display:grid;
+    place-items:center;
+    font-size:18px;
 }
 
-.empty-note {
-  color: var(--muted);
-  background: #102541;
-  border: 1px dashed var(--border);
-  padding: 18px;
-  border-radius: 12px;
-  line-height: 1.6;
+.quick-text {
+    flex:1;
 }
 
-footer {
-  text-align: center;
-  color: #8d9db3;
-  font-size: 11px;
-  padding: 22px 10px;
+.quick-text strong {
+    display:block;
+    font-size:12px;
 }
+
+.quick-text span {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
-  position: fixed;
-  z-index: 50;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  background: #0c1d32;
-  border-top: 1px solid var(--border);
-  padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:1100px;
+    height:72px;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:var(--panel);
+    border-top:1px solid var(--border);
+    z-index:200;
 }
 
 .nav-button {
-  border: 0;
-  background: transparent;
-  color: #aab8cb;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  cursor: pointer;
-  padding: 4px 0;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
 }
 
 .nav-button .nav-icon {
-  font-size: 20px;
+    font-size:19px;
+}
+
+.nav-button .nav-label {
+    font-size:9px;
+    font-weight:700;
 }
 
 .nav-button.active {
-  color: var(--gold);
+    color:var(--gold2);
 }
 
-.hidden {
-  display: none !important;
+/* BACK BUTTON */
+
+.back-button {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:11px;
+    padding:9px 13px;
+    margin-bottom:17px;
+    font-size:12px;
+    font-weight:bold;
 }
 
-@media (min-width:650px) {
-  .cards {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-  .card {
-    min-height: 175px;
-    padding: 22px;
-  }
+.back-button span {
+    color:var(--gold2);
+}
+
+/* PLACEHOLDER */
+
+.placeholder {
+    text-align:center;
+    padding:35px 18px;
+    background:var(--panel);
+    border:1px dashed var(--border);
+    border-radius:18px;
+}
+
+.placeholder .big-icon {
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.placeholder h3 {
+    font-size:15px;
+}
+
+.placeholder p {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+    line-height:1.6;
+}
+
+.btn {
+    border:0;
+    border-radius:11px;
+    padding:11px 16px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.btn-gold {
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    color:#142238;
+}
+
+.btn-outline {
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold2);
+}
+
+.form-control {
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--panel);
+    color:var(--text);
+    outline:none;
+}
+
+.form-control:focus {
+    border-color:var(--gold);
+}
+
+.status {
+    display:inline-block;
+    padding:4px 9px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+}
+
+.status-ready {
+    background:rgba(53,201,139,.13);
+    color:var(--speed);
+}
+
+.status-coming {
+    background:rgba(212,175,55,.13);
+    color:var(--gold2);
+}
+
+.toast {
+    position:fixed;
+    z-index:500;
+    bottom:88px;
+    left:50%;
+    transform:translateX(-50%);
+    max-width:90%;
+    padding:12px 17px;
+    border-radius:12px;
+    background:#263c55;
+    color:white;
+    font-size:12px;
+    box-shadow:var(--shadow);
+    display:none;
+    text-align:center;
+}
+
+.toast.show {
+    display:block;
+}
+
+.footer-note {
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    padding:22px 0;
+}
+
+@media(min-width:650px) {
+    .main {
+        padding:28px;
+    }
+    .home-grid {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+    .home-card {
+        min-height:175px;
+        padding:19px;
+    }
+    .hero {
+        padding:36px;
+    }
+    .hero h1 {
+        font-size:36px;
+    }
+}
+
+@media(max-width:360px) {
+    .main {
+        padding:12px;
+    }
+    .hero h1 {
+        font-size:24px;
+    }
+    .brand-name {
+        font-size:17px;
+    }
+    .nav-button .nav-label {
+        font-size:8px;
+    }
 }
 </style>
 </head>
-<body>
 
-<header>
-  <div class="logo">M</div>
-  <div class="brand">
-    <h1>MATHAVIX</h1>
-    <p>MATHEMATICS LEARNING</p>
-  </div>
+<body>
+<div class="app-container">
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+            <div class="brand-name">MATHAVIX</div>
+            <div class="brand-caption">MATHEMATICS LEARNING</div>
+        </div>
+    </div>
+
+    <button class="icon-button"
+            id="themeToggle"
+            aria-label="Toggle theme">☀</button>
 </header>
 
-<main class="container">
+<main class="main" id="mainContent">
 
-  <!-- HOME PAGE -->
-  <section id="homePage" class="page active">
+<!-- HOME PAGE -->
+<section class="page active" id="homePage">
+
     <div class="hero">
-      <div class="hero-label">M.SC MATHEMATICS</div>
-      <h2>Welcome to MATHAVIX</h2>
-      <p>
-        Your complete learning platform for M.Sc Mathematics,
-        CSIR-NET preparation, previous papers and mathematical
-        problem-solving practice.
-      </p>
-      <br>
-      <strong style="color:#f4d477">Explore MATHAVIX</strong>
+        <span class="hero-label">✦ M.SC MATHEMATICS</span>
+
+        <h1>
+            Welcome to <span>MATHAVIX</span>
+        </h1>
+
+        <p>
+            Your complete learning platform for M.Sc Mathematics,
+            CSIR-NET preparation, previous papers and mathematical
+            problem-solving practice.
+        </p>
     </div>
 
-    <h2 class="section-heading">Choose your section</h2>
-
-    <div class="cards">
-
-      <button class="card purple"
-        onclick="openPage('internalPage','Internal Exams')">
-        <div class="card-icon">📝</div>
-        <h3>Internal Exams</h3>
-        <p>Semester-wise internal examination papers.</p>
-      </button>
-
-      <button class="card blue"
-        onclick="openPage('materialsPage','Study Materials')">
-        <div class="card-icon">📚</div>
-        <h3>Study Materials</h3>
-        <p>Semester-wise subjects, notes and PDF files.</p>
-      </button>
-
-      <button class="card green"
-        onclick="openPage('speedPage','Speed Maths')">
-        <div class="card-icon">⚡</div>
-        <h3>Speed Maths</h3>
-        <p>Timed practice from Easy to Expert.</p>
-      </button>
-
-      <button class="card orange"
-        onclick="openPage('pyqPage','Previous Year Papers')">
-        <div class="card-icon">📂</div>
-        <h3>Previous Year Papers</h3>
-        <p>Previous examination papers and solutions.</p>
-      </button>
-
-    </div>
-  </section>
-
-  <!-- INTERNAL EXAMS -->
-  <section id="internalPage" class="page purple">
-    <button class="back-button" onclick="goHome()">← Home</button>
-    <h2 class="page-title">Internal Exams</h2>
-    <p class="page-description">
-      Select your semester and internal examination.
-    </p>
-
-    <div class="item-list">
-      <button class="item-button" onclick="showInternalOptions()">
+    <div class="section-heading">
         <div>
-          <strong>Semester 1</strong>
-          <small>M.Sc Mathematics – First Semester</small>
+            <h2>Explore MATHAVIX</h2>
+            <div class="gold-line"></div>
         </div>
-        <span>›</span>
-      </button>
+        <small>Choose your section</small>
     </div>
 
-    <div id="internalOptions" class="hidden">
-      <h3 class="subheading">Choose Internal Examination</h3>
+    <div class="home-grid">
 
-      <div class="item-list">
-        <button class="item-button"
-          onclick="showInternalPapers(1)">
-          <div>
-            <strong>Internal 1</strong>
-            <small>First internal examination papers</small>
-          </div>
-          <span>›</span>
-        </button>
+        <!-- INTERNAL EXAMS -->
+        <div class="home-card internal-card"
+             data-open="internalPage"
+             role="button"
+             tabindex="0">
+            <span class="arrow">↗</span>
+            <div class="symbol">📝</div>
+            <h3>Internal Exams</h3>
+            <p>
+                Semester-wise internal examination papers.
+            </p>
+        </div>
 
-        <button class="item-button"
-          onclick="showInternalPapers(2)">
-          <div>
-            <strong>Internal 2</strong>
-            <small>Second internal examination papers</small>
-          </div>
-          <span>›</span>
-        </button>
-      </div>
+        <!-- STUDY MATERIALS -->
+        <div class="home-card materials-card"
+             data-open="materialsPage"
+             role="button"
+             tabindex="0">
+            <span class="arrow">↗</span>
+            <div class="symbol">📚</div>
+            <h3>Study Materials</h3>
+            <p>
+                Semester-wise subjects, notes and PDF files.
+            </p>
+        </div>
+
+        <!-- SPEED MATHS -->
+        <div class="home-card speed-card"
+             data-open="speedPage"
+             role="button"
+             tabindex="0">
+            <span class="arrow">↗</span>
+            <div class="symbol">⚡</div>
+            <h3>Speed Maths</h3>
+            <p>
+                Timed practice from Easy to Expert.
+            </p>
+        </div>
+
+        <!-- PREVIOUS YEAR PAPERS -->
+        <div class="home-card pyq-card"
+             data-open="pyqPage"
+             role="button"
+             tabindex="0">
+            <span class="arrow">↗</span>
+            <div class="symbol">📄</div>
+            <h3>Previous Year Papers</h3>
+            <p>
+                Previous examination papers and solutions.
+            </p>
+        </div>
+
     </div>
 
-    <div id="internalPaperList"></div>
-  </section>
+    <div class="section-heading">
+        <div>
+            <h2>Your Learning Centre</h2>
+            <div class="gold-line"></div>
+        </div>
+    </div>
 
-  <!-- STUDY MATERIALS -->
-  <section id="materialsPage" class="page blue">
-    <button class="back-button" onclick="goHome()">← Home</button>
-    <h2 class="page-title">Study Materials</h2>
-    <p class="page-description">
-      Select a semester to explore subjects and available notes.
+    <div class="panel">
+
+        <div class="quick-row">
+            <div class="quick-icon">🎓</div>
+            <div class="quick-text">
+                <strong>M.Sc Mathematics</strong>
+                <span>Semester-wise academic resources</span>
+            </div>
+        </div>
+
+        <div class="quick-row">
+            <div class="quick-icon">🎯</div>
+            <div class="quick-text">
+                <strong>Examination Preparation</strong>
+                <span>Internal and university examination practice</span>
+            </div>
+        </div>
+
+        <div class="quick-row">
+            <div class="quick-icon">⚡</div>
+            <div class="quick-text">
+                <strong>Speed and Accuracy</strong>
+                <span>Build confidence with regular practice</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        MATHAVIX · Learn More. Think Better. Achieve More.
+    </div>
+
+</section>
+
+<!-- INTERNAL EXAMS PAGE -->
+<section class="page page-internal" id="internalPage">
+    <h1 class="page-title">Internal Exams</h1>
+    <p class="page-subtitle">
+        Access your M.Sc Mathematics internal examination papers.
     </p>
+    <div id="internalContent"></div>
+</section>
 
-    <div id="semesterList" class="item-list">
-      <button class="item-button" onclick="showMaterials(1)">
-        <div><strong>Semester 1</strong><small>Five subjects</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showMaterials(2)">
-        <div><strong>Semester 2</strong><small>Five subjects</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showMaterials(3)">
-        <div><strong>Semester 3</strong><small>Available notes and upcoming subjects</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showMaterials(4)">
-        <div><strong>Semester 4</strong><small>Subject information</small></div>
-        <span>›</span>
-      </button>
-    </div>
-
+<!-- STUDY MATERIALS PAGE -->
+<section class="page page-materials" id="materialsPage">
+    <h1 class="page-title">Study Materials</h1>
+    <p class="page-subtitle">
+        Select a semester, then choose a subject to view its PDF files.
+    </p>
     <div id="materialsContent"></div>
-  </section>
+</section>
 
-  <!-- SPEED MATHS -->
-  <section id="speedPage" class="page green">
-    <button class="back-button" onclick="goHome()">← Home</button>
-    <h2 class="page-title">Speed Maths</h2>
-    <p class="page-description">
-      Improve your calculation speed with different practice levels.
+<!-- SPEED MATHS PAGE -->
+<section class="page page-speed" id="speedPage">
+    <h1 class="page-title">Speed Maths</h1>
+    <p class="page-subtitle">
+        Improve your calculation speed and accuracy.
     </p>
-
-    <div class="item-list">
-      <button class="item-button" onclick="showSpeedLevel('Easy')">
-        <div><strong>Easy</strong><small>Start with basic calculations</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showSpeedLevel('Medium')">
-        <div><strong>Medium</strong><small>Build calculation accuracy</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showSpeedLevel('Hard')">
-        <div><strong>Hard</strong><small>Challenge your speed</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showSpeedLevel('Expert')">
-        <div><strong>Expert</strong><small>Advanced calculation practice</small></div>
-        <span>›</span>
-      </button>
-    </div>
-
     <div id="speedContent"></div>
-  </section>
+</section>
 
-  <!-- PREVIOUS YEAR PAPERS -->
-  <section id="pyqPage" class="page orange">
-    <button class="back-button" onclick="goHome()">← Home</button>
-    <h2 class="page-title">Previous Year Papers</h2>
-    <p class="page-description">
-      Choose a semester to view available university examination papers.
+<!-- PREVIOUS YEAR PAPERS PAGE -->
+<section class="page page-pyq" id="pyqPage">
+    <h1 class="page-title">Previous Year Papers</h1>
+    <p class="page-subtitle">
+        Select a semester to access available university papers.
     </p>
-
-    <div class="item-list">
-      <button class="item-button" onclick="showPYQ(1)">
-        <div><strong>Semester 1</strong><small>University question papers</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showPYQ(2)">
-        <div><strong>Semester 2</strong><small>University question papers</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showPYQ(3)">
-        <div><strong>Semester 3</strong><small>Coming soon</small></div>
-        <span>›</span>
-      </button>
-      <button class="item-button" onclick="showPYQ(4)">
-        <div><strong>Semester 4</strong><small>Coming soon</small></div>
-        <span>›</span>
-      </button>
-    </div>
-
     <div id="pyqContent"></div>
-  </section>
+</section>
 
 </main>
 
-<footer>
-  MATHAVIX · Mathematics Learning Platform
-</footer>
+<!-- BOTTOM NAVIGATION: ONLY FOUR ITEMS -->
+<nav class="bottom-nav" id="bottomNavigation">
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-  <button class="nav-button active" id="navHome"
-    onclick="goHome()">
-    <span class="nav-icon">⌂</span>
-    <span>Home</span>
-  </button>
+    <button class="nav-button active" data-open="homePage">
+        <span class="nav-icon">⌂</span>
+        <span class="nav-label">Home</span>
+    </button>
 
-  <button class="nav-button" id="navMaterials"
-    onclick="openPage('materialsPage','Study Materials')">
-    <span class="nav-icon">▤</span>
-    <span>Materials</span>
-  </button>
+    <button class="nav-button" data-open="materialsPage">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Materials</span>
+    </button>
 
-  <button class="nav-button" id="navSpeed"
-    onclick="openPage('speedPage','Speed Maths')">
-    <span class="nav-icon">ϟ</span>
-    <span>Speed</span>
-  </button>
+    <button class="nav-button" data-open="speedPage">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">Speed</span>
+    </button>
 
-  <button class="nav-button" id="navPYQ"
-    onclick="openPage('pyqPage','Previous Year Papers')">
-    <span class="nav-icon">▣</span>
-    <span>PYQ</span>
-  </button>
+    <button class="nav-button" data-open="pyqPage">
+        <span class="nav-icon">📄</span>
+        <span class="nav-label">PYQ</span>
+    </button>
+
 </nav>
 
+<div class="toast" id="appToast"></div>
+
+<!-- PART 1 ENDS HERE.
+     PART 2 CONTINUES INSIDE THE APP CONTAINER.
+     DO NOT ADD BODY OR HTML CLOSING TAGS YET. -->
+
+<!-- ==========================================
+     MATHAVIX PART 2
+     STUDY MATERIALS SECTION
+========================================== -->
+
+<style>
+/* STUDY MATERIALS DESIGN */
+
+.semester-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.semester-card {
+    background:var(--panel);
+    border:1px solid rgba(99,184,255,.25);
+    border-left:4px solid var(--materials);
+    border-radius:15px;
+    padding:16px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.semester-card:active {
+    transform:scale(.97);
+}
+
+.semester-card h3 {
+    color:var(--materials);
+    font-size:14px;
+}
+
+.semester-card p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:6px;
+}
+
+.subject-list {
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+.subject-card {
+    background:var(--panel);
+    border:1px solid rgba(99,184,255,.22);
+    border-radius:15px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.subject-card:hover {
+    border-color:var(--materials);
+    transform:translateY(-2px);
+}
+
+.subject-icon {
+    min-width:43px;
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:rgba(99,184,255,.12);
+    color:var(--materials);
+    display:grid;
+    place-items:center;
+    font-size:20px;
+}
+
+.subject-info {
+    flex:1;
+}
+
+.subject-info h3 {
+    font-size:12px;
+    color:var(--materials);
+    line-height:1.4;
+}
+
+.subject-info p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+}
+
+.subject-arrow {
+    color:var(--materials);
+    font-size:20px;
+}
+
+.material-file {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:13px;
+    margin-bottom:10px;
+}
+
+.file-icon {
+    width:39px;
+    height:39px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:rgba(99,184,255,.12);
+    color:var(--materials);
+    font-size:19px;
+}
+
+.file-info {
+    min-width:0;
+    flex:1;
+}
+
+.file-info strong {
+    font-size:11px;
+    display:block;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.file-info span {
+    color:var(--muted);
+    font-size:9px;
+    display:block;
+    margin-top:4px;
+}
+
+.file-open {
+    background:rgba(99,184,255,.12);
+    color:var(--materials);
+    border:1px solid rgba(99,184,255,.25);
+    border-radius:9px;
+    padding:8px 10px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.material-search {
+    margin-bottom:15px;
+}
+
+.material-search input {
+    width:100%;
+    padding:13px;
+    border-radius:12px;
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid rgba(99,184,255,.3);
+    font-size:12px;
+    outline:none;
+}
+
+.material-search input:focus {
+    border-color:var(--materials);
+}
+
+.material-count {
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:12px;
+}
+
+.material-empty {
+    padding:25px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:15px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.material-section-label {
+    color:var(--materials);
+    font-size:12px;
+    font-weight:800;
+    margin:19px 0 11px;
+}
+
+@media(min-width:600px) {
+    .semester-grid {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+}
+</style>
+
 <script>
-/* =================================
-   MATHAVIX PAGE NAVIGATION
-================================= */
+/* ==========================================
+   STUDY MATERIALS DATA
+========================================== */
 
-function openPage(pageId, navName) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
+const MATHAVIX_MATERIALS = {
 
-  document.getElementById(pageId).classList.add("active");
+    "Semester 1": {
 
-  document.querySelectorAll(".nav-button").forEach(button => {
-    button.classList.remove("active");
-  });
+        "Abstract Algebra": [
+            "Abstract Algebra Unit 1.pdf",
+            "Abstract Algebra Unit 2.pdf",
+            "Abstract Algebra Unit 3.pdf",
+            "Abstract Algebra Unit 4.pdf",
+            "Abstract Algebra textBook.pdf",
+            "Abstract_Algebra_Complete_Notes.pdf"
+        ],
 
-  const navMap = {
-    "Home": "navHome",
-    "Study Materials": "navMaterials",
-    "Speed Maths": "navSpeed",
-    "Previous Year Papers": "navPYQ"
-  };
+        "Mathematical Analysis": [
+            "Mathematical Analysis Complete Note.pdf",
+            "Mathematical_Analysis_Unit_1.pdf",
+            "Mathematical_Analysis_Unit_2.pdf",
+            "Mathematical_Analysis_Unit_3.pdf",
+            "Mathematical_Analysis_Unit_4.pdf",
+            "Walter_Rudin_Principles_of_mathematical_analysis_McGraw_Hill_1976.pdf"
+        ],
 
-  if (navMap[navName]) {
-    document.getElementById(navMap[navName]).classList.add("active");
-  }
+        "Ordinary Differential Equations": [
+            "Ordinary Differential Equations Complete Note.pdf",
+            "ODE_Unit_1.pdf",
+            "ODE_Unit_2.pdf",
+            "ODE_Unit_3.pdf",
+            "ODE_Unit_4.pdf"
+        ],
 
-  window.scrollTo(0, 0);
-}
+        "Numerical Analysis": [
+            "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+            "NA UNIT 1.pdf",
+            "NA UNIT 2.pdf",
+            "NA UNIT 3.pdf",
+            "NA UNIT 4.pdf"
+        ],
 
-function goHome() {
-  openPage("homePage", "Home");
-}
+        "Elementary Number Theory": [
+            "Elementary Number Theory Complete Notes.pdf",
+            "ENT_Unit_1.pdf",
+            "ENT_Unit_2.pdf",
+            "ENT_Unit_3.pdf",
+            "ENT_Unit_4.pdf"
+        ]
+    },
 
-/* =================================
-   FILE LINK HELPER
-   Files must be in the repository root.
-================================= */
+    "Semester 2": {
 
-function fileLink(filename, label) {
-  const url = encodeURIComponent(filename);
+        "Galois Theory": [
+            "Galois_Theory_Notes.pdf",
+            "Galois theory unit 1.pdf",
+            "Galois theory unit 2.pdf",
+            "Galois theory unit 3.pdf",
+            "Galois theory unit 4.pdf"
+        ],
 
-  return `
-    <a class="item-button"
-       href="${url}"
-       target="_blank"
-       rel="noopener"
-       style="text-decoration:none">
-      <div>
-        <strong>${label}</strong>
-        <small>${filename}</small>
-      </div>
-      <span>↗</span>
-    </a>
-  `;
-}
+        "Lebesgue Measure and Integration": [
+            "LMI Unit-1.pdf",
+            "LMI Unit-2.pdf",
+            "LMI Unit-3.pdf",
+            "LMI Unit-4.pdf"
+        ],
 
-/* =================================
-   INTERNAL EXAMINATION PAPERS
-================================= */
+        "Complex Analysis I": [
+            "Complex_Analysis_Complete_Note.pdf",
+            "CA_UNIT_1.pdf",
+            "CA_UNIT_2.pdf",
+            "CA_UNIT_3.pdf",
+            "CA_UNIT_4.pdf"
+        ],
 
-const internal1 = [
-  ["Abstract Algebra", "Abstract Algebra 1st Internal.png"],
-  ["Mathematical Analysis", "Mathematical Analysis 1st Internal.png"],
-  ["Ordinary Differential Equations", "ODE 1st Internal.jpg"],
-  ["Numerical Analysis", "NA 1st Internal.jpg"],
-  ["Elementary Number Theory", "ENT 1st Internal.jpg"]
-];
+        "Partial Differential Equations": [
+            "PDE_Complete_under_20MB.pdf",
+            "PDE_UNIT_I.pdf",
+            "PDE_UNIT_II.pdf",
+            "PDE_UNIT_III.pdf",
+            "PDE_UNIT_IV.pdf"
+        ],
 
-const internal2 = [
-  ["Abstract Algebra", "Osmania University Paper I Abstract Algebra Internal II.pdf"],
-  ["Mathematical Analysis", "Osmania University Paper II Mathematical Analysis Internal II.pdf"],
-  ["Ordinary Differential Equations", "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"],
-  ["Numerical Analysis", "Osmania University Paper IV Numerical Analysis Internal II.pdf"],
-  ["Elementary Number Theory", "Osmania University Paper V Elementary Number Theory Internal II.pdf"]
-];
+        "Topology": [
+            "Topology_Complete_Notes.pdf",
+            "Topology Unit-1.pdf",
+            "Topology Unit-2.pdf",
+            "Topology Unit-3.pdf",
+            "Topology Unit-4.pdf"
+        ]
+    },
 
-function showInternalOptions() {
-  document.getElementById("internalOptions").classList.remove("hidden");
-  document.getElementById("internalPaperList").innerHTML = "";
-}
+    "Semester 3": {
 
-function showInternalPapers(number) {
-  const papers = number === 1 ? internal1 : internal2;
+        "Functional Analysis": [
+            "Functional analysis notes.pdf"
+        ],
 
-  let html = `
-    <h3 class="subheading">Internal ${number} Papers</h3>
-    <div class="item-list">
-  `;
+        "Mathematical Statistics": [
+            "Mathematical Statistics Notes.pdf"
+        ],
 
-  papers.forEach(paper => {
-    html += fileLink(paper[1], paper[0]);
-  });
+        "Linear Algebra": [],
+        "Complex Analysis II": [],
+        "Operations Research": [],
+        "Discrete Mathematics": [],
+        "Indian Knowledge System": []
+    },
 
-  html += "</div>";
+    "Semester 4": {
 
-  document.getElementById("internalPaperList").innerHTML = html;
-}
-
-/* =================================
-   STUDY MATERIALS
-================================= */
-
-const materials = {
-  1: {
-    "Abstract Algebra": [
-      "Abstract Algebra Unit 1.pdf",
-      "Abstract Algebra Unit 2.pdf",
-      "Abstract Algebra Unit 3.pdf",
-      "Abstract Algebra Unit 4.pdf",
-      "Abstract Algebra textBook.pdf",
-      "Abstract_Algebra_Complete_Notes.pdf"
-    ],
-    "Mathematical Analysis": [
-      "Mathematical Analysis Complete Note.pdf",
-      "Mathematical_Analysis_Unit_1.pdf",
-      "Mathematical_Analysis_Unit_2.pdf",
-      "Mathematical_Analysis_Unit_3.pdf",
-      "Mathematical_Analysis_Unit_4.pdf",
-      "Walter_Rudin_Principles_of_mathematical_analysis_McGraw_Hill_1976.pdf"
-    ],
-    "Ordinary Differential Equations": [
-      "Ordinary Differential Equations Complete Note.pdf",
-      "ODE_Unit_1.pdf",
-      "ODE_Unit_2.pdf",
-      "ODE_Unit_3.pdf",
-      "ODE_Unit_4.pdf"
-    ],
-    "Numerical Analysis": [
-      "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
-      "NA UNIT 1.pdf",
-      "NA UNIT 2.pdf",
-      "NA UNIT 3.pdf",
-      "NA UNIT 4.pdf"
-    ],
-    "Elementary Number Theory": [
-      "Elementary Number Theory Complete Notes.pdf",
-      "ENT_Unit_1.pdf",
-      "ENT_Unit_2.pdf",
-      "ENT_Unit_3.pdf",
-      "ENT_Unit_4.pdf"
-    ]
-  },
-
-  2: {
-    "Galois Theory": [
-      "Galois_Theory_Notes.pdf",
-      "Galois theory unit 1.pdf",
-      "Galois theory unit 2.pdf",
-      "Galois theory unit 3.pdf",
-      "Galois theory unit 4.pdf"
-    ],
-    "Lebesgue Measure and Integration": [
-      "LMI Unit-1.pdf",
-      "LMI Unit-2.pdf",
-      "LMI Unit-3.pdf",
-      "LMI Unit-4.pdf"
-    ],
-    "Complex Analysis I": [
-      "Complex_Analysis_Complete_Note.pdf",
-      "CA_UNIT_1.pdf",
-      "CA_UNIT_2.pdf",
-      "CA_UNIT_3.pdf",
-      "CA_UNIT_4.pdf"
-    ],
-    "Partial Differential Equations": [
-      "PDE_Complete_under_20MB.pdf",
-      "PDE_UNIT_I.pdf",
-      "PDE_UNIT_II.pdf",
-      "PDE_UNIT_III.pdf",
-      "PDE_UNIT_IV.pdf"
-    ],
-    "Topology": [
-      "Topology_Complete_Notes.pdf",
-      "Topology Unit-1.pdf",
-      "Topology Unit-2.pdf",
-      "Topology Unit-3.pdf",
-      "Topology Unit-4.pdf"
-    ]
-  },
-
-  3: {
-    "Functional Analysis": ["Functional analysis notes.pdf"],
-    "Mathematical Statistics": ["Mathematical Statistics Notes.pdf"],
-    "Linear Algebra": [],
-    "Complex Analysis II": [],
-    "Operations Research": [],
-    "Discrete Mathematics": [],
-    "Indian Knowledge System": []
-  },
-
-  4: {
-    "Integral Equations and Calculus of Variations": [],
-    "Elementary Operator Theory": [],
-    "Advanced Operations Research": [],
-    "Analytic Number Theory": [],
-    "Cryptography": [],
-    "Graph Theory": [],
-    "Finite Difference Methods": [],
-    "Advanced Functional Analysis and Applications": [],
-    "Project / Internship": [],
-    "Research Methodology": []
-  }
-};
-
-function showMaterials(semester) {
-  const content = document.getElementById("materialsContent");
-  const subjects = materials[semester];
-
-  let html = `
-    <h3 class="subheading">Semester ${semester} Subjects</h3>
-    <div class="item-list">
-  `;
-
-  Object.entries(subjects).forEach(([subject, files], index) => {
-    const id = `subject${semester}_${index}`;
-
-    html += `
-      <div>
-        <button class="item-button"
-          onclick="toggleSubject('${id}')">
-          <div>
-            <strong>${subject}</strong>
-            <small>${files.length ? files.length + " available files" : "Coming Soon"}</small>
-          </div>
-          <span>›</span>
-        </button>
-        <div id="${id}" class="hidden"
-          style="padding:10px 0 10px 12px">
-    `;
-
-    if (files.length) {
-      files.forEach(file => {
-        html += fileLink(file, file);
-      });
-    } else {
-      html += `<p class="empty-note">Coming Soon</p>`;
+        "Integral Equations and Calculus of Variations": [],
+        "Elementary Operator Theory": [],
+        "Advanced Operations Research": [],
+        "Analytic Number Theory": [],
+        "Cryptography": [],
+        "Graph Theory": [],
+        "Finite Difference Methods": [],
+        "Advanced Functional Analysis and Applications": [],
+        "Project / Internship": [],
+        "Research Methodology": []
     }
 
-    html += `</div></div>`;
-  });
-
-  html += "</div>";
-  content.innerHTML = html;
-}
-
-function toggleSubject(id) {
-  document.getElementById(id).classList.toggle("hidden");
-}
-
-/* =================================
-   PREVIOUS YEAR PAPERS
-================================= */
-
-const previousPapers = {
-  1: [
-    "PYQ's sem-1 pure math.pdf",
-    "MSC. PURE MATH SEM I PYQ'S.pdf",
-    "MSC.MATH SEM I PYQ'S.pdf"
-  ],
-
-  2: [
-    "M.Sc.Mathematics II SEM PYQ's 2024.pdf",
-    "M.Sc.Mathematics II SEM PYQ's 2025.pdf",
-    "M.sc maths 2nd sem TOP PYQ.pdf",
-    "M.sc maths 2nd sem CA PYQ.pdf",
-    "M.sc maths 2nd sem GT PYQ.pdf",
-    "M.sc maths 2nd sem LMI PYQ.pdf",
-    "M.sc maths 2nd sem PDE PYQ.pdf"
-  ],
-
-  3: [],
-  4: []
 };
 
-function showPYQ(semester) {
-  const content = document.getElementById("pyqContent");
-  const papers = previousPapers[semester];
 
-  let html = `<h3 class="subheading">Semester ${semester} Papers</h3>`;
+/* ==========================================
+   MATERIALS STATE
+========================================== */
 
-  if (papers.length) {
-    html += `<div class="item-list">`;
+let materialSemester = "";
+let materialSubject = "";
 
-    papers.forEach(file => {
-      html += fileLink(file, file);
-    });
+
+/* ==========================================
+   SAFE FILE URL
+   All PDFs are expected in repository root.
+========================================== */
+
+function materialFileURL(filename) {
+    return encodeURI(filename);
+}
+
+
+/* ==========================================
+   OPEN MATERIAL PAGE
+========================================== */
+
+function renderMaterialsHome() {
+
+    const container =
+        document.getElementById("materialsContent");
+
+    if (!container) return;
+
+    materialSemester = "";
+    materialSubject = "";
+
+    let html = `
+        <div class="material-section-label">
+            SELECT YOUR SEMESTER
+        </div>
+
+        <div class="semester-grid">
+    `;
+
+    Object.keys(MATHAVIX_MATERIALS).forEach(
+        function(semester, index) {
+
+            const subjectCount =
+                Object.keys(
+                    MATHAVIX_MATERIALS[semester]
+                ).length;
+
+            html += `
+                <div class="semester-card"
+                     onclick="openMaterialSemester('${semester}')">
+
+                    <h3>${semester}</h3>
+
+                    <p>
+                        ${subjectCount} subjects
+                    </p>
+
+                    <p>View subjects →</p>
+
+                </div>
+            `;
+        }
+    );
+
+    html += `
+        </div>
+
+        <div class="panel">
+            <h3>📘 Study smarter with MATHAVIX</h3>
+
+            <p>
+                Select your semester to explore available
+                subjects, unit notes, complete notes
+                and reference books.
+            </p>
+        </div>
+    `;
+
+    container.innerHTML = html;
+}
+
+
+/* ==========================================
+   OPEN SELECTED SEMESTER
+========================================== */
+
+function openMaterialSemester(semester) {
+
+    const subjects =
+        MATHAVIX_MATERIALS[semester];
+
+    if (!subjects) return;
+
+    materialSemester = semester;
+    materialSubject = "";
+
+    const container =
+        document.getElementById("materialsContent");
+
+    let html = `
+        <button class="back-button"
+                onclick="renderMaterialsHome()">
+            <span>←</span> All Semesters
+        </button>
+
+        <div class="material-section-label">
+            ${semester.toUpperCase()} SUBJECTS
+        </div>
+
+        <div class="subject-list">
+    `;
+
+    Object.keys(subjects).forEach(
+        function(subject) {
+
+            const count = subjects[subject].length;
+
+            html += `
+                <div class="subject-card"
+                     onclick="openMaterialSubject('${subject.replace(/'/g,"\\'")}')">
+
+                    <div class="subject-icon">
+                        📘
+                    </div>
+
+                    <div class="subject-info">
+                        <h3>${escapeMaterialText(subject)}</h3>
+
+                        <p>
+                            ${
+                                count > 0
+                                ? count + " available files"
+                                : "Notes coming soon"
+                            }
+                        </p>
+                    </div>
+
+                    <div class="subject-arrow">›</div>
+
+                </div>
+            `;
+        }
+    );
 
     html += `</div>`;
-  } else {
-    html += `<p class="empty-note">Semester ${semester} papers are coming soon.</p>`;
-  }
 
-  content.innerHTML = html;
+    container.innerHTML = html;
 }
 
-/* =================================
-   SPEED MATHS SECTION
-================================= */
 
-const speedDescriptions = {
-  Easy: "Practise basic addition, subtraction, multiplication and division.",
-  Medium: "Build accuracy with fractions, percentages and number calculations.",
-  Hard: "Challenge yourself with advanced calculations and mixed problems.",
-  Expert: "Try advanced mathematical calculation challenges."
+/* ==========================================
+   OPEN SUBJECT FILE LIST
+========================================== */
+
+function openMaterialSubject(subject) {
+
+    const files =
+        MATHAVIX_MATERIALS[materialSemester][subject];
+
+    materialSubject = subject;
+
+    const container =
+        document.getElementById("materialsContent");
+
+    let html = `
+        <button class="back-button"
+                onclick="openMaterialSemester('${materialSemester}')">
+            <span>←</span> ${materialSemester}
+        </button>
+
+        <div class="material-section-label">
+            ${escapeMaterialText(subject)}
+        </div>
+    `;
+
+    if (!files || files.length === 0) {
+
+        html += `
+            <div class="placeholder">
+                <div class="big-icon">📚</div>
+
+                <h3>Materials Coming Soon</h3>
+
+                <p>
+                    Notes for this subject will be added
+                    when the files are available.
+                </p>
+
+                <span class="status status-coming">
+                    COMING SOON
+                </span>
+            </div>
+        `;
+
+        container.innerHTML = html;
+        return;
+    }
+
+    html += `
+        <div class="material-search">
+            <input
+                type="search"
+                id="materialSearchInput"
+                placeholder="Search unit or PDF name..."
+                oninput="filterMaterialFiles()">
+        </div>
+
+        <div class="material-count" id="materialFileCount">
+            ${files.length} files available
+        </div>
+
+        <div id="materialFilesList">
+    `;
+
+    files.forEach(function(filename, index) {
+
+        const fileType =
+            filename.toLowerCase().endsWith(".pdf")
+            ? "PDF DOCUMENT"
+            : "DOCUMENT";
+
+        html += `
+            <div class="material-file"
+                 data-filename="${escapeMaterialText(filename.toLowerCase())}">
+
+                <div class="file-icon">📄</div>
+
+                <div class="file-info">
+                    <strong>
+                        ${escapeMaterialText(filename)}
+                    </strong>
+
+                    <span>${fileType}</span>
+                </div>
+
+                <button class="file-open"
+                        onclick="openMaterialFile('${filename.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}')">
+                    OPEN
+                </button>
+
+            </div>
+        `;
+    });
+
+    html += `
+        </div>
+    `;
+
+    container.innerHTML = html;
+}
+
+
+/* ==========================================
+   OPEN PDF
+========================================== */
+
+function openMaterialFile(filename) {
+
+    const url = materialFileURL(filename);
+
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+
+/* ==========================================
+   SEARCH FILES
+========================================== */
+
+function filterMaterialFiles() {
+
+    const input =
+        document.getElementById("materialSearchInput");
+
+    const list =
+        document.getElementById("materialFilesList");
+
+    if (!input || !list) return;
+
+    const query =
+        input.value.toLowerCase().trim();
+
+    const files =
+        list.querySelectorAll(".material-file");
+
+    let visible = 0;
+
+    files.forEach(function(file) {
+
+        const filename =
+            file.getAttribute("data-filename") || "";
+
+        const match =
+            filename.includes(query);
+
+        file.style.display =
+            match ? "flex" : "none";
+
+        if (match) visible++;
+    });
+
+    const count =
+        document.getElementById("materialFileCount");
+
+    if (count) {
+        count.textContent =
+            visible + " matching files";
+    }
+}
+
+
+/* ==========================================
+   ESCAPE HTML TEXT
+========================================== */
+
+function escapeMaterialText(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* ==========================================
+   MATERIALS INITIALIZATION
+========================================== */
+
+function initializeMaterials() {
+
+    renderMaterialsHome();
+
+}
+
+
+/* ==========================================
+   END OF PART 2
+   PART 3 WILL ADD:
+   INTERNAL EXAMS
+   PREVIOUS YEAR PAPERS
+========================================== */
+</script>
+
+<!-- ==========================================
+     MATHAVIX PART 3
+     INTERNAL EXAMS AND PREVIOUS YEAR PAPERS
+========================================== -->
+
+<style>
+/* INTERNAL EXAMINATION DESIGN */
+
+.exam-option-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.exam-option {
+    background:var(--panel);
+    border:1px solid rgba(189,140,255,.3);
+    border-radius:16px;
+    padding:18px 13px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.exam-option:hover {
+    border-color:var(--internal);
+    transform:translateY(-2px);
+}
+
+.exam-option .exam-symbol {
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.exam-option h3 {
+    color:var(--internal);
+    font-size:14px;
+}
+
+.exam-option p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.exam-subject {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    background:var(--panel);
+    border:1px solid rgba(189,140,255,.23);
+    border-radius:14px;
+    margin-bottom:10px;
+}
+
+.exam-subject-icon {
+    height:42px;
+    width:42px;
+    flex-shrink:0;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:rgba(189,140,255,.12);
+    font-size:20px;
+}
+
+.exam-subject-info {
+    flex:1;
+    min-width:0;
+}
+
+.exam-subject-info strong {
+    display:block;
+    color:var(--internal);
+    font-size:11px;
+    line-height:1.5;
+}
+
+.exam-subject-info span {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+    margin-top:4px;
+}
+
+.exam-open {
+    border:1px solid rgba(189,140,255,.35);
+    background:rgba(189,140,255,.12);
+    color:var(--internal);
+    border-radius:9px;
+    padding:8px 10px;
+    font-size:10px;
+    font-weight:800;
+}
+
+/* PREVIOUS YEAR PAPERS DESIGN */
+
+.pyq-semester {
+    background:var(--panel);
+    border:1px solid rgba(255,173,92,.25);
+    border-left:4px solid var(--pyq);
+    border-radius:15px;
+    padding:17px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+
+.pyq-semester h3 {
+    color:var(--pyq);
+    font-size:14px;
+}
+
+.pyq-semester p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.pyq-file {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:13px;
+    background:var(--panel);
+    border:1px solid rgba(255,173,92,.2);
+    border-radius:13px;
+    margin-bottom:10px;
+}
+
+.pyq-file-icon {
+    height:40px;
+    width:40px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:rgba(255,173,92,.12);
+    color:var(--pyq);
+    font-size:19px;
+}
+
+.pyq-file-info {
+    flex:1;
+    min-width:0;
+}
+
+.pyq-file-info strong {
+    display:block;
+    color:var(--pyq);
+    font-size:11px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.pyq-file-info span {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+    margin-top:4px;
+}
+
+.pyq-open {
+    border:1px solid rgba(255,173,92,.3);
+    color:var(--pyq);
+    background:rgba(255,173,92,.12);
+    border-radius:9px;
+    padding:8px 10px;
+    font-size:10px;
+    font-weight:800;
+}
+
+@media(min-width:600px) {
+    .exam-option-grid {
+        grid-template-columns:repeat(2,minmax(0,200px));
+    }
+}
+</style>
+
+
+<script>
+/* ==========================================
+   INTERNAL EXAMINATION FILE DATA
+========================================== */
+
+const MATHAVIX_INTERNAL = {
+
+    "Internal 1": {
+
+        "Abstract Algebra":
+            "Abstract Algebra 1st Internal.png",
+
+        "Mathematical Analysis":
+            "Mathematical Analysis 1st Internal.png",
+
+        "Ordinary Differential Equations":
+            "ODE 1st Internal.jpg",
+
+        "Numerical Analysis":
+            "NA 1st Internal.jpg",
+
+        "Elementary Number Theory":
+            "ENT 1st Internal.jpg"
+    },
+
+    "Internal 2": {
+
+        "Abstract Algebra":
+            "Osmania University Paper I Abstract Algebra Internal II.pdf",
+
+        "Mathematical Analysis":
+            "Osmania University Paper II Mathematical Analysis Internal II.pdf",
+
+        "Ordinary Differential Equations":
+            "Osmania University Paper III Ordinary Differential Equations Internal II.pdf",
+
+        "Numerical Analysis":
+            "Osmania University Paper IV Numerical Analysis Internal II.pdf",
+
+        "Elementary Number Theory":
+            "Osmania University Paper V Elementary Number Theory Internal II.pdf"
+    }
+
 };
 
-function showSpeedLevel(level) {
-  const content = document.getElementById("speedContent");
 
-  content.innerHTML = `
-    <h3 class="subheading">${level} Level</h3>
-    <div class="empty-note">
-      <strong style="color:var(--green)">${level} Practice</strong>
-      <p style="margin-top:9px">${speedDescriptions[level]}</p>
-      <p style="margin-top:9px">
-        Question sets for this level can be added here.
-      </p>
-    </div>
-  `;
+/* ==========================================
+   INTERNAL EXAMINATION STATE
+========================================== */
+
+let currentInternalType = "";
+
+
+/* ==========================================
+   OPEN INTERNAL EXAM HOME
+========================================== */
+
+function renderInternalHome() {
+
+    const container =
+        document.getElementById("internalContent");
+
+    if (!container) return;
+
+    currentInternalType = "";
+
+    container.innerHTML = `
+
+        <div class="panel">
+
+            <h3>📚 M.Sc Mathematics</h3>
+
+            <p>
+                Select your semester to access internal
+                examination question papers.
+            </p>
+
+        </div>
+
+        <div class="material-section-label"
+             style="color:var(--internal)">
+            SELECT SEMESTER
+        </div>
+
+        <div class="exam-option-grid">
+
+            <div class="exam-option"
+                 onclick="openInternalSemester()">
+
+                <div class="exam-symbol">🎓</div>
+
+                <h3>Semester 1</h3>
+
+                <p>Internal examination papers</p>
+
+            </div>
+
+        </div>
+
+    `;
 }
 
-/* =================================
-   INITIAL PAGE SETUP
-================================= */
 
-goHome();
+/* ==========================================
+   OPEN SEMESTER 1 INTERNAL OPTIONS
+========================================== */
+
+function openInternalSemester() {
+
+    const container =
+        document.getElementById("internalContent");
+
+    if (!container) return;
+
+    container.innerHTML = `
+
+        <button class="back-button"
+                onclick="renderInternalHome()">
+            <span>←</span> Semesters
+        </button>
+
+        <div class="material-section-label"
+             style="color:var(--internal)">
+            SEMESTER 1
+        </div>
+
+        <div class="exam-option-grid">
+
+            <div class="exam-option"
+                 onclick="openInternalType('Internal 1')">
+
+                <div class="exam-symbol">📝</div>
+
+                <h3>Internal 1</h3>
+
+                <p>First internal examination</p>
+
+            </div>
+
+            <div class="exam-option"
+                 onclick="openInternalType('Internal 2')">
+
+                <div class="exam-symbol">📑</div>
+
+                <h3>Internal 2</h3>
+
+                <p>Second internal examination</p>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* ==========================================
+   OPEN INTERNAL 1 OR INTERNAL 2
+========================================== */
+
+function openInternalType(type) {
+
+    const subjects =
+        MATHAVIX_INTERNAL[type];
+
+    if (!subjects) return;
+
+    currentInternalType = type;
+
+    const container =
+        document.getElementById("internalContent");
+
+    let html = `
+
+        <button class="back-button"
+                onclick="openInternalSemester()">
+            <span>←</span> Semester 1
+        </button>
+
+        <div class="material-section-label"
+             style="color:var(--internal)">
+            ${type.toUpperCase()} PAPERS
+        </div>
+
+        <div class="panel">
+
+            <h3>${type} · Semester 1</h3>
+
+            <p>
+                Select a subject to open its examination
+                question paper.
+            </p>
+
+        </div>
+
+    `;
+
+    Object.entries(subjects).forEach(
+        function(entry) {
+
+            const subject = entry[0];
+            const filename = entry[1];
+
+            const extension =
+                filename.split(".").pop().toUpperCase();
+
+            html += `
+
+                <div class="exam-subject">
+
+                    <div class="exam-subject-icon">
+                        📄
+                    </div>
+
+                    <div class="exam-subject-info">
+
+                        <strong>
+                            ${escapeMaterialText(subject)}
+                        </strong>
+
+                        <span>
+                            ${extension} QUESTION PAPER
+                        </span>
+
+                    </div>
+
+                    <button class="exam-open"
+                            onclick="openInternalFile('${filename.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}')">
+                        OPEN
+                    </button>
+
+                </div>
+
+            `;
+        }
+    );
+
+    container.innerHTML = html;
+}
+
+
+/* ==========================================
+   OPEN INTERNAL PDF OR IMAGE
+========================================== */
+
+function openInternalFile(filename) {
+
+    const url = encodeURI(filename);
+
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+
+/* ==========================================
+   PREVIOUS YEAR PAPERS DATA
+========================================== */
+
+const MATHAVIX_PYQ = {
+
+    "Semester 1": [
+
+        "PYQ's sem-1 pure math.pdf",
+
+        "MSC. PURE MATH SEM I PYQ'S.pdf",
+
+        "MSC.MATH SEM I PYQ'S.pdf"
+
+    ],
+
+    "Semester 2": [
+
+        "M.Sc.Mathematics II SEM PYQ's 2024.pdf",
+
+        "M.Sc.Mathematics II SEM PYQ's 2025.pdf",
+
+        "M.sc maths 2nd sem TOP PYQ.pdf",
+
+        "M.sc maths 2nd sem CA PYQ.pdf",
+
+        "M.sc maths 2nd sem GT PYQ.pdf",
+
+        "M.sc maths 2nd sem LMI PYQ.pdf",
+
+        "M.sc maths 2nd sem PDE PYQ.pdf"
+
+    ],
+
+    "Semester 3": [],
+
+    "Semester 4": []
+
+};
+
+
+/* ==========================================
+   PYQ STATE
+========================================== */
+
+let currentPYQSemester = "";
+
+
+/* ==========================================
+   PYQ HOME PAGE
+========================================== */
+
+function renderPYQHome() {
+
+    const container =
+        document.getElementById("pyqContent");
+
+    if (!container) return;
+
+    currentPYQSemester = "";
+
+    let html = `
+
+        <div class="panel">
+
+            <h3>📄 University Previous Papers</h3>
+
+            <p>
+                Select a semester to view available
+                M.Sc Mathematics previous examination papers.
+            </p>
+
+        </div>
+
+        <div class="material-section-label"
+             style="color:var(--pyq)">
+            SELECT SEMESTER
+        </div>
+
+    `;
+
+    Object.entries(MATHAVIX_PYQ).forEach(
+        function(entry) {
+
+            const semester = entry[0];
+            const files = entry[1];
+
+            html += `
+
+                <div class="pyq-semester"
+                     onclick="openPYQSemester('${semester}')">
+
+                    <h3>${semester}</h3>
+
+                    <p>
+                        ${
+                            files.length > 0
+                            ? files.length + " papers available"
+                            : "Coming Soon"
+                        }
+                    </p>
+
+                    <p>View papers →</p>
+
+                </div>
+
+            `;
+        }
+    );
+
+    container.innerHTML = html;
+}
+
+
+/* ==========================================
+   OPEN PYQ SEMESTER
+========================================== */
+
+function openPYQSemester(semester) {
+
+    const files =
+        MATHAVIX_PYQ[semester];
+
+    if (!files) return;
+
+    currentPYQSemester = semester;
+
+    const container =
+        document.getElementById("pyqContent");
+
+    let html = `
+
+        <button class="back-button"
+                onclick="renderPYQHome()">
+            <span>←</span> All Semesters
+        </button>
+
+        <div class="material-section-label"
+             style="color:var(--pyq)">
+            ${semester.toUpperCase()} PAPERS
+        </div>
+
+    `;
+
+    if (files.length === 0) {
+
+        html += `
+
+            <div class="placeholder">
+
+                <div class="big-icon">📚</div>
+
+                <h3>Coming Soon</h3>
+
+                <p>
+                    Previous examination papers for
+                    ${semester} will be added later.
+                </p>
+
+                <span class="status status-coming">
+                    COMING SOON
+                </span>
+
+            </div>
+
+        `;
+
+        container.innerHTML = html;
+        return;
+    }
+
+    html += `
+
+        <div class="panel">
+
+            <h3>${semester} · M.Sc Mathematics</h3>
+
+            <p>
+                Choose a paper to open it.
+            </p>
+
+        </div>
+
+    `;
+
+    files.forEach(function(filename) {
+
+        html += `
+
+            <div class="pyq-file">
+
+                <div class="pyq-file-icon">
+                    📄
+                </div>
+
+                <div class="pyq-file-info">
+
+                    <strong>
+                        ${escapeMaterialText(filename)}
+                    </strong>
+
+                    <span>
+                        UNIVERSITY QUESTION PAPER · PDF
+                    </span>
+
+                </div>
+
+                <button class="pyq-open"
+                        onclick="openPYQFile('${filename.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}')">
+                    OPEN
+                </button>
+
+            </div>
+
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+
+/* ==========================================
+   OPEN PYQ FILE
+========================================== */
+
+function openPYQFile(filename) {
+
+    const url = encodeURI(filename);
+
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+
+/* ==========================================
+   INITIALIZE PART 3
+========================================== */
+
+function initializeInternalExams() {
+
+    renderInternalHome();
+
+}
+
+function initializePYQ() {
+
+    renderPYQHome();
+
+}
+
+
+/* ==========================================
+   PART 3 COMPLETE
+   PART 4 WILL ADD:
+   SPEED MATHS
+   NAVIGATION CONNECTIONS
+   THEME TOGGLE
+   FINAL INITIALIZATION
+   HTML CLOSING TAGS
+========================================== */
 </script>
+
+<!-- ==========================================
+     MATHAVIX PART 4 OF 4
+     SPEED MATHS + FINAL JAVASCRIPT
+     NAVIGATION + INITIALIZATION
+========================================== -->
+
+<style>
+
+/* ==========================================
+   SPEED MATHS DESIGN
+========================================== */
+
+.speed-level-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.speed-level-card {
+    background:var(--panel);
+    border:1px solid rgba(53,201,139,.3);
+    border-radius:15px;
+    padding:17px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.speed-level-card:hover {
+    border-color:var(--speed);
+    transform:translateY(-2px);
+}
+
+.speed-level-card h3 {
+    color:var(--speed);
+    font-size:14px;
+}
+
+.speed-level-card p {
+    color:var(--muted);
+    font-size:10px;
+    margin-top:6px;
+}
+
+.speed-level-card .level-icon {
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+.speed-game {
+    background:var(--panel);
+    border:1px solid rgba(53,201,139,.3);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.speed-game-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.speed-game-header strong {
+    color:var(--speed);
+    font-size:13px;
+}
+
+.speed-stat {
+    background:var(--panel2);
+    border-radius:10px;
+    padding:8px 11px;
+    text-align:center;
+}
+
+.speed-stat span {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.speed-stat b {
+    display:block;
+    font-size:15px;
+    margin-top:4px;
+    color:var(--speed);
+}
+
+.speed-question {
+    background:var(--panel2);
+    border-radius:15px;
+    padding:28px 12px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.speed-question small {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.speed-question h2 {
+    font-size:30px;
+    color:var(--speed);
+    margin-top:13px;
+}
+
+.speed-answer {
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(53,201,139,.35);
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+    font-size:18px;
+    text-align:center;
+}
+
+.speed-answer:focus {
+    border-color:var(--speed);
+}
+
+.speed-action {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:12px;
+}
+
+.speed-feedback {
+    min-height:25px;
+    text-align:center;
+    margin-top:13px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.speed-result {
+    background:var(--panel);
+    border:1px solid rgba(53,201,139,.3);
+    border-radius:18px;
+    padding:22px;
+    text-align:center;
+}
+
+.speed-result h2 {
+    color:var(--speed);
+    font-size:23px;
+}
+
+.speed-result .result-score {
+    font-size:42px;
+    font-weight:900;
+    color:var(--speed);
+    margin:16px 0;
+}
+
+.speed-result p {
+    color:var(--muted);
+    font-size:12px;
+    margin:8px 0;
+}
+
+.speed-progress {
+    height:7px;
+    background:var(--panel2);
+    border-radius:10px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.speed-progress div {
+    height:100%;
+    background:var(--speed);
+    width:0%;
+    transition:.2s;
+}
+
+.speed-level-note {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+@media(min-width:600px) {
+    .speed-level-grid {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+}
+
+</style>
+
+
+<script>
+
+/* ==========================================
+   SPEED MATHS CONFIGURATION
+========================================== */
+
+const MATHAVIX_SPEED_LEVELS = {
+
+    Easy: {
+        time:60,
+        questions:10,
+        min:1,
+        max:20,
+        operations:["addition","subtraction"]
+    },
+
+    Medium: {
+        time:90,
+        questions:10,
+        min:5,
+        max:50,
+        operations:["addition","subtraction","multiplication"]
+    },
+
+    Hard: {
+        time:120,
+        questions:10,
+        min:10,
+        max:100,
+        operations:["addition","subtraction","multiplication","division"]
+    },
+
+    Expert: {
+        time:150,
+        questions:10,
+        min:10,
+        max:150,
+        operations:["addition","subtraction","multiplication","division","square"]
+    }
+
+};
+
+
+/* ==========================================
+   SPEED MATHS STATE
+========================================== */
+
+let speedLevel = "Easy";
+let speedQuestionNumber = 0;
+let speedScore = 0;
+let speedCorrect = 0;
+let speedWrong = 0;
+let speedSeconds = 0;
+let speedTimer = null;
+let speedCurrentAnswer = 0;
+let speedGameActive = false;
+
+
+/* ==========================================
+   SPEED MATHS HOME
+========================================== */
+
+function renderSpeedHome() {
+
+    const container =
+        document.getElementById("speedContent");
+
+    if (!container) return;
+
+    stopSpeedTimer();
+
+    let html = `
+
+        <div class="panel">
+
+            <h3>⚡ Improve Your Calculation Speed</h3>
+
+            <p>
+                Choose a difficulty level, solve the questions
+                and improve your speed and accuracy.
+            </p>
+
+        </div>
+
+        <div class="material-section-label"
+             style="color:var(--speed)">
+            CHOOSE YOUR LEVEL
+        </div>
+
+        <div class="speed-level-grid">
+
+    `;
+
+    const levels = [
+        {
+            name:"Easy",
+            icon:"🌱",
+            detail:"Basic addition and subtraction"
+        },
+        {
+            name:"Medium",
+            icon:"⚡",
+            detail:"Mixed calculations"
+        },
+        {
+            name:"Hard",
+            icon:"🔥",
+            detail:"Advanced arithmetic"
+        },
+        {
+            name:"Expert",
+            icon:"🏆",
+            detail:"Challenging calculations"
+        }
+    ];
+
+    levels.forEach(function(level) {
+
+        html += `
+
+            <div class="speed-level-card"
+                 onclick="startSpeedGame('${level.name}')">
+
+                <div class="level-icon">
+                    ${level.icon}
+                </div>
+
+                <h3>${level.name}</h3>
+
+                <p>${level.detail}</p>
+
+                <p>Start Practice →</p>
+
+            </div>
+
+        `;
+    });
+
+    html += `
+
+        </div>
+
+        <div class="panel">
+
+            <h3>📊 Practice Instructions</h3>
+
+            <p>
+                Each practice round contains 10 questions.
+                Correct answers increase your score.
+                Complete the round before the timer ends.
+            </p>
+
+        </div>
+
+    `;
+
+    container.innerHTML = html;
+
+}
+
+
+/* ==========================================
+   RANDOM INTEGER
+========================================== */
+
+function speedRandom(min,max) {
+
+    return Math.floor(
+        Math.random() * (max-min+1)
+    ) + min;
+
+}
+
+
+/* ==========================================
+   GENERATE QUESTION
+========================================== */
+
+function generateSpeedQuestion() {
+
+    const config =
+        MATHAVIX_SPEED_LEVELS[speedLevel];
+
+    const operation =
+        config.operations[
+            speedRandom(0,config.operations.length-1)
+        ];
+
+    let a =
+        speedRandom(config.min,config.max);
+
+    let b =
+        speedRandom(config.min,config.max);
+
+    let question = "";
+    let answer = 0;
+
+    if (operation === "addition") {
+
+        answer = a+b;
+
+        question = a + " + " + b;
+
+    }
+
+    else if (operation === "subtraction") {
+
+        if (b>a) {
+            const temp = a;
+            a = b;
+            b = temp;
+        }
+
+        answer = a-b;
+
+        question = a + " − " + b;
+
+    }
+
+    else if (operation === "multiplication") {
+
+        a = speedRandom(2,20);
+        b = speedRandom(2,15);
+
+        answer = a*b;
+
+        question = a + " × " + b;
+
+    }
+
+    else if (operation === "division") {
+
+        b = speedRandom(2,12);
+
+        answer = speedRandom(2,15);
+
+        a = b*answer;
+
+        question = a + " ÷ " + b;
+
+    }
+
+    else if (operation === "square") {
+
+        a = speedRandom(2,20);
+
+        answer = a*a;
+
+        question = a + "²";
+
+    }
+
+    speedCurrentAnswer = answer;
+
+    return question;
+
+}
+
+
+/* ==========================================
+   START SPEED GAME
+========================================== */
+
+function startSpeedGame(level) {
+
+    if (!MATHAVIX_SPEED_LEVELS[level]) return;
+
+    stopSpeedTimer();
+
+    speedLevel = level;
+
+    speedQuestionNumber = 0;
+    speedScore = 0;
+    speedCorrect = 0;
+    speedWrong = 0;
+
+    speedSeconds =
+        MATHAVIX_SPEED_LEVELS[level].time;
+
+    speedGameActive = true;
+
+    renderSpeedQuestion();
+
+    speedTimer = setInterval(function() {
+
+        if (!speedGameActive) {
+            stopSpeedTimer();
+            return;
+        }
+
+        speedSeconds--;
+
+        updateSpeedStats();
+
+        if (speedSeconds <= 0) {
+            finishSpeedGame();
+        }
+
+    },1000);
+
+}
+
+
+/* ==========================================
+   RENDER SPEED QUESTION
+========================================== */
+
+function renderSpeedQuestion() {
+
+    const container =
+        document.getElementById("speedContent");
+
+    if (!container || !speedGameActive) return;
+
+    if (
+        speedQuestionNumber >=
+        MATHAVIX_SPEED_LEVELS[speedLevel].questions
+    ) {
+        finishSpeedGame();
+        return;
+    }
+
+    speedQuestionNumber++;
+
+    const question =
+        generateSpeedQuestion();
+
+    const total =
+        MATHAVIX_SPEED_LEVELS[speedLevel].questions;
+
+    const progress =
+        ((speedQuestionNumber-1)/total)*100;
+
+    container.innerHTML = `
+
+        <button class="back-button"
+                onclick="confirmExitSpeed()">
+            <span>←</span> Exit Practice
+        </button>
+
+        <div class="speed-game">
+
+            <div class="speed-game-header">
+
+                <strong>${speedLevel} Level</strong>
+
+                <div style="display:flex;gap:7px">
+
+                    <div class="speed-stat">
+                        <span>TIME</span>
+                        <b id="speedTime">
+                            ${speedSeconds}s
+                        </b>
+                    </div>
+
+                    <div class="speed-stat">
+                        <span>SCORE</span>
+                        <b id="speedScore">
+                            ${speedScore}
+                        </b>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="speed-progress">
+                <div style="width:${progress}%"></div>
+            </div>
+
+            <div class="speed-question">
+
+                <small>
+                    QUESTION ${speedQuestionNumber}
+                    OF ${total}
+                </small>
+
+                <h2>${question} = ?</h2>
+
+            </div>
+
+            <input
+                type="number"
+                id="speedAnswerInput"
+                class="speed-answer"
+                placeholder="Enter your answer"
+                autocomplete="off"
+                onkeydown="if(event.key==='Enter')checkSpeedAnswer()">
+
+            <div class="speed-action">
+
+                <button class="btn btn-gold"
+                        onclick="checkSpeedAnswer()">
+                    SUBMIT ANSWER
+                </button>
+
+                <button class="btn btn-outline"
+                        onclick="skipSpeedQuestion()">
+                    SKIP
+                </button>
+
+            </div>
+
+            <div class="speed-feedback"
+                 id="speedFeedback"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <p>
+                Correct: <strong id="speedCorrect">
+                    ${speedCorrect}
+                </strong>
+                &nbsp; | &nbsp;
+                Wrong: <strong id="speedWrong">
+                    ${speedWrong}
+                </strong>
+            </p>
+
+        </div>
+
+    `;
+
+    const input =
+        document.getElementById("speedAnswerInput");
+
+    if (input) input.focus();
+
+}
+
+
+/* ==========================================
+   CHECK SPEED ANSWER
+========================================== */
+
+function checkSpeedAnswer() {
+
+    if (!speedGameActive) return;
+
+    const input =
+        document.getElementById("speedAnswerInput");
+
+    if (!input || input.value.trim()==="") {
+
+        showAppToast("Please enter an answer.");
+        return;
+
+    }
+
+    const userAnswer =
+        Number(input.value);
+
+    if (!Number.isFinite(userAnswer)) {
+        showAppToast("Enter a valid number.");
+        return;
+    }
+
+    if (userAnswer === speedCurrentAnswer) {
+
+        speedCorrect++;
+
+        speedScore += 10;
+
+        showAppToast("Correct answer! +10 points");
+
+    } else {
+
+        speedWrong++;
+
+        showAppToast("Incorrect. Correct answer: "+speedCurrentAnswer);
+
+    }
+
+    updateSpeedStats();
+
+    renderSpeedQuestion();
+
+}
+
+
+/* ==========================================
+   SKIP QUESTION
+========================================== */
+
+function skipSpeedQuestion() {
+
+    if (!speedGameActive) return;
+
+    speedWrong++;
+
+    updateSpeedStats();
+
+    renderSpeedQuestion();
+
+}
+
+
+/* ==========================================
+   UPDATE SPEED STATS
+========================================== */
+
+function updateSpeedStats() {
+
+    const time =
+        document.getElementById("speedTime");
+
+    const score =
+        document.getElementById("speedScore");
+
+    const correct =
+        document.getElementById("speedCorrect");
+
+    const wrong =
+        document.getElementById("speedWrong");
+
+    if (time) time.textContent =
+        speedSeconds+"s";
+
+    if (score) score.textContent =
+        speedScore;
+
+    if (correct) correct.textContent =
+        speedCorrect;
+
+    if (wrong) wrong.textContent =
+        speedWrong;
+
+}
+
+
+/* ==========================================
+   STOP SPEED TIMER
+========================================== */
+
+function stopSpeedTimer() {
+
+    if (speedTimer !== null) {
+
+        clearInterval(speedTimer);
+
+        speedTimer = null;
+
+    }
+
+}
+
+
+/* ==========================================
+   FINISH SPEED GAME
+========================================== */
+
+function finishSpeedGame() {
+
+    if (!speedGameActive) return;
+
+    speedGameActive = false;
+
+    stopSpeedTimer();
+
+    const container =
+        document.getElementById("speedContent");
+
+    const total =
+        MATHAVIX_SPEED_LEVELS[speedLevel].questions;
+
+    const accuracy =
+        total > 0
+        ? Math.round((speedCorrect/total)*100)
+        : 0;
+
+    let message = "Keep practising!";
+
+    if (accuracy >= 80) {
+        message = "Excellent performance!";
+    }
+
+    else if (accuracy >= 60) {
+        message = "Good work! Keep improving.";
+    }
+
+    if (!container) return;
+
+    container.innerHTML = `
+
+        <div class="speed-result">
+
+            <div style="font-size:38px">🏆</div>
+
+            <h2>Practice Completed</h2>
+
+            <p>${message}</p>
+
+            <div class="result-score">
+                ${speedScore}
+            </div>
+
+            <p>Total Score</p>
+
+            <div class="panel"
+                 style="text-align:left;margin-top:18px">
+
+                <p>
+                    Level: <strong>${speedLevel}</strong>
+                </p>
+
+                <p>
+                    Correct Answers:
+                    <strong>${speedCorrect}</strong>
+                </p>
+
+                <p>
+                    Wrong / Skipped:
+                    <strong>${speedWrong}</strong>
+                </p>
+
+                <p>
+                    Accuracy:
+                    <strong>${accuracy}%</strong>
+                </p>
+
+            </div>
+
+            <button class="btn btn-gold"
+                    onclick="startSpeedGame('${speedLevel}')"
+                    style="width:100%;margin-top:10px">
+                PLAY AGAIN
+            </button>
+
+            <button class="btn btn-outline"
+                    onclick="renderSpeedHome()"
+                    style="width:100%;margin-top:10px">
+                CHOOSE ANOTHER LEVEL
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ==========================================
+   EXIT SPEED GAME
+========================================== */
+
+function confirmExitSpeed() {
+
+    const confirmed =
+        confirm("Exit this practice round? Your current progress will end.");
+
+    if (!confirmed) return;
+
+    speedGameActive = false;
+
+    stopSpeedTimer();
+
+    renderSpeedHome();
+
+}
+
+
+/* ==========================================
+   GLOBAL PAGE NAVIGATION
+========================================== */
+
+const MATHAVIX_PAGE_IDS = [
+
+    "homePage",
+    "internalPage",
+    "materialsPage",
+    "speedPage",
+    "pyqPage"
+
+];
+
+
+function showMathavixPage(pageId) {
+
+    if (!MATHAVIX_PAGE_IDS.includes(pageId)) {
+        return;
+    }
+
+    if (
+        speedGameActive &&
+        pageId !== "speedPage"
+    ) {
+        speedGameActive = false;
+        stopSpeedTimer();
+    }
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page) {
+
+            page.classList.remove("active");
+
+        });
+
+    const target =
+        document.getElementById(pageId);
+
+    if (!target) return;
+
+    target.classList.add("active");
+
+    document
+        .querySelectorAll(".nav-button")
+        .forEach(function(button) {
+
+            button.classList.remove("active");
+
+            if (
+                button.getAttribute("data-open")===pageId
+            ) {
+                button.classList.add("active");
+            }
+
+        });
+
+    if (pageId === "materialsPage") {
+        renderMaterialsHome();
+    }
+
+    if (pageId === "internalPage") {
+        renderInternalHome();
+    }
+
+    if (pageId === "speedPage") {
+        renderSpeedHome();
+    }
+
+    if (pageId === "pyqPage") {
+        renderPYQHome();
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* ==========================================
+   CLICKABLE HOME CARDS
+========================================== */
+
+document
+    .querySelectorAll("[data-open]")
+    .forEach(function(element) {
+
+        element.addEventListener(
+            "click",
+            function() {
+
+                const pageId =
+                    element.getAttribute("data-open");
+
+                showMathavixPage(pageId);
+
+            }
+        );
+
+        if (element.classList.contains("home-card")) {
+
+            element.addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key==="Enter" ||
+                        event.key===" "
+                    ) {
+
+                        event.preventDefault();
+
+                        showMathavixPage(
+                            element.getAttribute("data-open")
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+    });
+
+
+/* ==========================================
+   THEME SWITCHING
+========================================== */
+
+function initializeTheme() {
+
+    const button =
+        document.getElementById("themeToggle");
+
+    if (!button) return;
+
+    const savedTheme =
+        localStorage.getItem("mathavix-theme");
+
+    if (savedTheme === "light") {
+
+        document.body.classList.add("light");
+
+    }
+
+    updateThemeButton();
+
+    button.addEventListener(
+        "click",
+        function() {
+
+            document.body.classList.toggle("light");
+
+            const currentTheme =
+                document.body.classList.contains("light")
+                ? "light"
+                : "dark";
+
+            localStorage.setItem(
+                "mathavix-theme",
+                currentTheme
+            );
+
+            updateThemeButton();
+
+        }
+    );
+
+}
+
+
+function updateThemeButton() {
+
+    const button =
+        document.getElementById("themeToggle");
+
+    if (!button) return;
+
+    button.textContent =
+        document.body.classList.contains("light")
+        ? "☾"
+        : "☀";
+
+}
+
+
+/* ==========================================
+   TOAST MESSAGE
+========================================== */
+
+let toastTimeout = null;
+
+function showAppToast(message) {
+
+    const toast =
+        document.getElementById("appToast");
+
+    if (!toast) return;
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    if (toastTimeout) {
+        clearTimeout(toastTimeout);
+    }
+
+    toastTimeout = setTimeout(function() {
+
+        toast.classList.remove("show");
+
+    },1800);
+
+}
+
+
+/* ==========================================
+   BROWSER BACK BUTTON SUPPORT
+========================================== */
+
+window.addEventListener(
+    "popstate",
+    function() {
+
+        showMathavixPage("homePage");
+
+    }
+);
+
+
+/* ==========================================
+   FINAL INITIALIZATION
+========================================== */
+
+function initializeMathavix() {
+
+    initializeMaterials();
+
+    initializeInternalExams();
+
+    initializePYQ();
+
+    initializeTheme();
+
+    showMathavixPage("homePage");
+
+}
+
+
+/* ==========================================
+   START APPLICATION
+========================================== */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeMathavix
+    );
+
+} else {
+
+    initializeMathavix();
+
+}
+
+</script>
+
+</div>
 
 </body>
 </html>
-
