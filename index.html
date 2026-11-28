@@ -3785,3 +3785,329 @@ function initializeSpeedMathsV4() {
 initializeSpeedMathsV4();  
   
     </script>
+
+<!-- ================= INTERNAL EXAMINATION SECTION ================= -->
+
+<section id="internal-examination" class="internal-exam-section">
+
+  <style>
+    .internal-exam-section {
+      display: none;
+      padding: 20px;
+      color: #f5f5f5;
+      background: #080f20;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .internal-exam-section.active {
+      display: block;
+    }
+
+    .internal-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .internal-header h2 {
+      color: #d4af37;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .internal-header p {
+      color: #b9c2d0;
+      font-size: 14px;
+    }
+
+    .internal-back {
+      background: #172641;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .internal-card {
+      background: #111d33;
+      border: 1px solid #263a5b;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 15px;
+    }
+
+    .internal-card h3 {
+      color: #f5c84c;
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .internal-card p {
+      color: #bdc7d7;
+      font-size: 13px;
+    }
+
+    .internal-button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      margin-top: 12px;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      background: #182a48;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .internal-button:hover {
+      background: #d4af37;
+      color: #080f20;
+    }
+
+    .internal-subject {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .internal-hidden {
+      display: none !important;
+    }
+
+    .internal-note {
+      color: #9eabc0;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
+
+  <!-- MAIN INTERNAL EXAM PAGE -->
+
+  <div id="internalHome">
+
+    <button class="internal-back"
+      onclick="internalGoBackToMain()">
+      ← Back to Home
+    </button>
+
+    <div class="internal-header">
+      <h2>Internal Examination</h2>
+      <p>OU M.Sc Mathematics – Examination Papers</p>
+    </div>
+
+    <div class="internal-card">
+      <h3>Semester 1</h3>
+      <p>Select your internal examination.</p>
+
+      <button class="internal-button"
+        onclick="internalOpenExam('internal1')">
+        Internal 1
+      </button>
+
+      <button class="internal-button"
+        onclick="internalOpenExam('internal2')">
+        Internal 2
+      </button>
+    </div>
+
+    <p class="internal-note">
+      MATHAVIX • Study Smart, Achieve More
+    </p>
+
+  </div>
+
+  <!-- INTERNAL 1 PAGE -->
+
+  <div id="internal1Page" class="internal-hidden">
+
+    <button class="internal-back"
+      onclick="internalShowHome()">
+      ← Back
+    </button>
+
+    <div class="internal-header">
+      <h2>Internal 1</h2>
+      <p>Semester 1 – Question Papers</p>
+    </div>
+
+    <div id="internal1Subjects"></div>
+
+  </div>
+
+  <!-- INTERNAL 2 PAGE -->
+
+  <div id="internal2Page" class="internal-hidden">
+
+    <button class="internal-back"
+      onclick="internalShowHome()">
+      ← Back
+    </button>
+
+    <div class="internal-header">
+      <h2>Internal 2</h2>
+      <p>Semester 1 – Question Papers</p>
+    </div>
+
+    <div id="internal2Subjects"></div>
+
+  </div>
+
+  <script>
+    (function () {
+
+      const internal1Files = [
+        {
+          subject: "Abstract Algebra",
+          file: "Abstract Algebra 1st Internal.png"
+        },
+        {
+          subject: "Mathematical Analysis",
+          file: "Mathematical Analysis 1st Internal.png"
+        },
+        {
+          subject: "Ordinary Differential Equations",
+          file: "ODE 1st Internal.jpg"
+        },
+        {
+          subject: "Numerical Analysis",
+          file: "NA 1st Internal.jpg"
+        },
+        {
+          subject: "Elementary Number Theory",
+          file: "ENT 1st Internal.jpg"
+        }
+      ];
+
+      const internal2Files = [
+        {
+          subject: "Abstract Algebra",
+          file: "Osmania University Paper I Abstract Algebra Internal II.pdf"
+        },
+        {
+          subject: "Mathematical Analysis",
+          file: "Osmania University Paper II Mathematical Analysis Internal II.pdf"
+        },
+        {
+          subject: "Ordinary Differential Equations",
+          file: "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"
+        },
+        {
+          subject: "Numerical Analysis",
+          file: "Osmania University Paper IV Numerical Analysis Internal II.pdf"
+        },
+        {
+          subject: "Elementary Number Theory",
+          file: "Osmania University Paper V Elementary Number Theory Internal II.pdf"
+        }
+      ];
+
+      function renderInternalSubjects(containerId, files) {
+
+        const container = document.getElementById(containerId);
+
+        container.innerHTML = "";
+
+        files.forEach(function (item, index) {
+
+          const card = document.createElement("div");
+          card.className = "internal-card";
+
+          const heading = document.createElement("h3");
+          heading.textContent = (index + 1) + ". " + item.subject;
+
+          const description = document.createElement("p");
+          description.textContent = "Semester 1 question paper";
+
+          const link = document.createElement("a");
+          link.className = "internal-button";
+
+          link.href = encodeURIComponent(item.file)
+            .replace(/%2F/g, "/");
+
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "Open Question Paper";
+
+          card.appendChild(heading);
+          card.appendChild(description);
+          card.appendChild(link);
+
+          container.appendChild(card);
+
+        });
+      }
+
+      renderInternalSubjects(
+        "internal1Subjects",
+        internal1Files
+      );
+
+      renderInternalSubjects(
+        "internal2Subjects",
+        internal2Files
+      );
+
+      window.internalOpenExam = function (exam) {
+
+        document.getElementById("internalHome")
+          .classList.add("internal-hidden");
+
+        document.getElementById("internal1Page")
+          .classList.add("internal-hidden");
+
+        document.getElementById("internal2Page")
+          .classList.add("internal-hidden");
+
+        if (exam === "internal1") {
+          document.getElementById("internal1Page")
+            .classList.remove("internal-hidden");
+        }
+
+        if (exam === "internal2") {
+          document.getElementById("internal2Page")
+            .classList.remove("internal-hidden");
+        }
+
+      };
+
+      window.internalShowHome = function () {
+
+        document.getElementById("internalHome")
+          .classList.remove("internal-hidden");
+
+        document.getElementById("internal1Page")
+          .classList.add("internal-hidden");
+
+        document.getElementById("internal2Page")
+          .classList.add("internal-hidden");
+
+      };
+
+      window.internalGoBackToMain = function () {
+
+        // Return to the existing MATHAVIX home page.
+        if (typeof window.goHome === "function") {
+          window.goHome();
+        } else {
+          document.getElementById("internal-examination")
+            .classList.remove("active");
+          document.getElementById("internal-examination")
+            .style.display = "none";
+        }
+
+      };
+
+    })();
+  </script>
+
+</section>
+
+<!-- ================= END INTERNAL EXAMINATION ================= -->
