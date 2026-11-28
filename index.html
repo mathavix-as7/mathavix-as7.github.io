@@ -4029,31 +4029,21 @@ initializeSpeedMathsV4();
         "internal2Subjects",  
         internal2Files  
       );  
-  
-      window.internalOpenExam = function (exam) {  
-  
-        document.getElementById("internalHome")  
-          .classList.add("internal-hidden");  
-  
-        document.getElementById("internal1Page")  
-          .classList.add("internal-hidden");  
-  
-        document.getElementById("internal2Page")  
-          .classList.add("internal-hidden");  
-  
-        if (exam === "internal1") {  
-          document.getElementById("internal1Page")  
-            .classList.remove("internal-hidden");  
-        }  
-  
-        if (exam === "internal2") {  
-          document.getElementById("internal2Page")  
-            .classList.remove("internal-hidden");  
-        }  
-  
-      };  
-  
-      window.internalShowHome = function () {
+  window.internalOpenExam = function (exam) {
+  document.getElementById("internalHome").classList.add("internal-hidden");
+  document.getElementById("internal1Page").classList.add("internal-hidden");
+  document.getElementById("internal2Page").classList.add("internal-hidden");
+
+  if (exam === "internal1") {
+    document.getElementById("internal1Page").classList.remove("internal-hidden");
+  }
+
+  if (exam === "internal2") {
+    document.getElementById("internal2Page").classList.remove("internal-hidden");
+  }
+};
+
+window.internalShowHome = function () {
   document.getElementById("internalHome").classList.remove("internal-hidden");
   document.getElementById("internal1Page").classList.add("internal-hidden");
   document.getElementById("internal2Page").classList.add("internal-hidden");
@@ -4067,8 +4057,14 @@ window.internalGoBackToMain = function () {
   }
 };
 
-})();
+window.openInternalExamination = function () {
+  if (typeof window.openPage === "function") {
+    window.openPage("internal-examination");
+  }
+  window.internalShowHome();
+};
 
+})();
 </script>
 </section>
 
