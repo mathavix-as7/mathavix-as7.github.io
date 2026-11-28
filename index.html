@@ -1394,512 +1394,557 @@ button:disabled {
 </body>
 </html>
 
-<!-- =====================================================
-     MATHAVIX PART 2
-     SEMESTER MATERIALS + OU PREVIOUS YEAR PAPERS
-===================================================== -->
-
 <script>
+/* ==========================================
+   MATHAVIX - PART 2
+   STUDY MATERIALS + PREVIOUS YEAR PAPERS
+   ========================================== */
 
-/* =====================================================
-   SEMESTER 1 AND 2 MATERIALS
-===================================================== */
+/* ---------- SEMESTER MATERIALS ---------- */
 
 const semesterData = {
 
-    1: [
-        {
-            name: "Abstract Algebra",
-            files: [
-                "Abstract Algebra Unit 1.pdf",
-                "Abstract Algebra Unit 2.pdf",
-                "Abstract Algebra Unit 3.pdf",
-                "Abstract Algebra Unit 4.pdf",
-                "Abstract Algebra textBook.pdf",
-                "Abstract_Algebra_Complete_Notes.pdf"
-            ]
-        },
-        {
-            name: "Mathematical Analysis",
-            files: [
-                "Mathematical Analysis Complete Note.pdf",
-                "Mathematical_Analysis_Unit_1.pdf",
-                "Mathematical_Analysis_Unit_2.pdf",
-                "Mathematical_Analysis_Unit_3.pdf",
-                "Mathematical_Analysis_Unit_4.pdf"
-            ]
-        },
-        {
-            name: "Ordinary Differential Equations",
-            files: [
-                "Ordinary Differential Equations Complete Note.pdf",
-                "ODE_Unit_1.pdf",
-                "ODE_Unit_2.pdf",
-                "ODE_Unit_3.pdf",
-                "ODE_Unit_4.pdf"
-            ]
-        },
-        {
-            name: "Numerical Analysis",
-            files: [
-                "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
-                "NA UNIT 1.pdf",
-                "NA UNIT 2.pdf",
-                "NA UNIT 3.pdf",
-                "NA UNIT 4.pdf"
-            ]
-        },
-        {
-            name: "Elementary Number Theory",
-            files: [
-                "Elementary Number Theory Complete Notes.pdf",
-                "ENT_Unit_1.pdf",
-                "ENT_Unit_2.pdf",
-                "ENT_Unit_3.pdf",
-                "ENT_Unit_4.pdf"
-            ]
-        }
-    ],
+  1: [
+    {
+      name: "Abstract Algebra",
+      files: [
+        "Abstract Algebra Unit 1.pdf",
+        "Abstract Algebra Unit 2.pdf",
+        "Abstract Algebra Unit 3.pdf",
+        "Abstract Algebra Unit 4.pdf",
+        "Abstract Algebra textBook.pdf",
+        "Abstract_Algebra_Complete_Notes.pdf"
+      ]
+    },
+    {
+      name: "Mathematical Analysis",
+      files: [
+        "Mathematical Analysis Complete Note.pdf",
+        "Mathematical_Analysis_Unit_1.pdf",
+        "Mathematical_Analysis_Unit_2.pdf",
+        "Mathematical_Analysis_Unit_3.pdf",
+        "Mathematical_Analysis_Unit_4.pdf"
+      ]
+    },
+    {
+      name: "Ordinary Differential Equations",
+      files: [
+        "Ordinary Differential Equations Complete Note.pdf",
+        "ODE_Unit_1.pdf",
+        "ODE_Unit_2.pdf",
+        "ODE_Unit_3.pdf",
+        "ODE_Unit_4.pdf"
+      ]
+    },
+    {
+      name: "Numerical Analysis",
+      files: [
+        "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+        "NA UNIT 1.pdf",
+        "NA UNIT 2.pdf",
+        "NA UNIT 3.pdf",
+        "NA UNIT 4.pdf"
+      ]
+    },
+    {
+      name: "Elementary Number Theory",
+      files: [
+        "Elementary Number Theory Complete Notes.pdf",
+        "ENT_Unit_1.pdf",
+        "ENT_Unit_2.pdf",
+        "ENT_Unit_3.pdf",
+        "ENT_Unit_4.pdf"
+      ]
+    }
+  ],
 
-    2: [
-        {
-            name: "Galois Theory",
-            files: [
-                "Galois_Theory_Notes",
-                "Galois theory unit 1",
-                "Galois theory unit 2",
-                "Galois theory unit 3",
-                "Galois theory unit 4"
-            ]
-        },
-        {
-            name: "Lebesgue Measure and Integration",
-            files: [
-                "LMI Unit-1",
-                "LMI Unit-2",
-                "LMI Unit-3",
-                "LMI Unit-4"
-            ]
-        },
-        {
-            name: "Complex Analysis I",
-            files: [
-                "Complex_Analysis_Complete_Note.pdf",
-                "CA_UNIT_1",
-                "CA_UNIT_2",
-                "CA_UNIT_3",
-                "CA_UNIT_4"
-            ]
-        },
-        {
-            name: "Partial Differential Equations",
-            files: [
-                "PDE_UNIT_I",
-                "PDE_UNIT_II",
-                "PDE_UNIT_III",
-                "PDE_UNIT_IV",
-                "PDE_Complete_under_20MB.pdf"
-            ]
-        },
-        {
-            name: "Topology",
-            files: [
-                "Topology Unit-1",
-                "Topology Unit-2",
-                "Topology Unit-3",
-                "Topology Unit-4",
-                "Topology_Complete_Notes"
-            ]
-        }
-    ],
+  2: [
+    {
+      name: "Galois Theory",
+      files: [
+        "Galois_Theory_Notes",
+        "Galois theory unit 1",
+        "Galois theory unit 2",
+        "Galois theory unit 3",
+        "Galois theory unit 4"
+      ]
+    },
+    {
+      name: "Lebesgue Measure and Integration",
+      files: [
+        "LMI Unit-1",
+        "LMI Unit-2",
+        "LMI Unit-3",
+        "LMI Unit-4"
+      ]
+    },
+    {
+      name: "Complex Analysis I",
+      files: [
+        "Complex_Analysis_Complete_Note.pdf",
+        "CA_UNIT_1",
+        "CA_UNIT_2",
+        "CA_UNIT_3",
+        "CA_UNIT_4"
+      ]
+    },
+    {
+      name: "Partial Differential Equations",
+      files: [
+        "PDE_UNIT_I",
+        "PDE_UNIT_II",
+        "PDE_UNIT_III",
+        "PDE_UNIT_IV",
+        "PDE_Complete_under_20MB.pdf"
+      ]
+    },
+    {
+      name: "Topology",
+      files: [
+        "Topology Unit-1",
+        "Topology Unit-2",
+        "Topology Unit-3",
+        "Topology Unit-4",
+        "Topology_Complete_Notes"
+      ]
+    }
+  ],
 
-    3: [
-        {
-            name: "Core Subjects",
-            files: [
-                "Functional Analysis notes"
-            ],
-            coming: [
-                "Linear Algebra"
-            ]
-        },
-        {
-            name: "Elective 1",
-            files: [
-                "Mathematical Statistics Notes"
-            ],
-            coming: [
-                "Complex Analysis II"
-            ]
-        },
-        {
-            name: "Elective 2",
-            files: [],
-            coming: [
-                "Operations Research",
-                "Discrete Mathematics"
-            ]
-        },
-        {
-            name: "Other",
-            files: [],
-            coming: [
-                "Indian Knowledge System (IKS)"
-            ]
-        }
-    ],
+  3: [
+    {
+      name: "Core Subjects",
+      files: [
+        "Functional analysis notes"
+      ]
+    },
+    {
+      name: "Linear Algebra",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Elective 1 - Complex Analysis II",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Elective 1 - Mathematical Statistics",
+      files: [
+        "Mathematical Statistics Notes"
+      ]
+    },
+    {
+      name: "Elective 2 - Operations Research",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Elective 2 - Discrete Mathematics",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Indian Knowledge System",
+      files: [],
+      comingSoon: true
+    }
+  ],
 
-    4: [
-        {
-            name: "Integral Equations and Calculus of Variations",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Elementary Operator Theory",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Advanced Operations Research",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Analytic Number Theory",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Cryptography",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Graph Theory",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Finite Difference Methods",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Advanced Functional Analysis and Applications",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Project / Internship",
-            files: [],
-            comingSoon: true
-        },
-        {
-            name: "Research Methodology",
-            files: [],
-            comingSoon: true
-        }
-    ]
+  4: [
+    {
+      name: "Integral Equations and Calculus of Variations",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Elementary Operator Theory",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Advanced Operations Research",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Analytic Number Theory",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Cryptography",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Graph Theory",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Finite Difference Methods",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Advanced Functional Analysis and Applications",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Project / Internship",
+      files: [],
+      comingSoon: true
+    },
+    {
+      name: "Research Methodology",
+      files: [],
+      comingSoon: true
+    }
+  ]
 
 };
 
 
-/* =====================================================
-   SEMESTER DISPLAY FUNCTION
-===================================================== */
-
-function showSemester(semesterNumber) {
-
-    const container = document.getElementById("semesterContent");
-
-    if (!container) return;
-
-    const subjects = semesterData[semesterNumber];
-
-    if (!subjects) {
-        container.textContent = "Semester not available.";
-        return;
-    }
-
-    container.replaceChildren();
-
-    const heading = document.createElement("div");
-    heading.className = "section-heading";
-
-    const titleArea = document.createElement("div");
-
-    const title = document.createElement("h3");
-    title.className = "section-title";
-    title.textContent = "Semester " + semesterNumber;
-
-    const description = document.createElement("p");
-    description.className = "section-description";
-    description.textContent = "Subjects and available resources";
-
-    titleArea.append(title, description);
-    heading.append(titleArea);
-    container.append(heading);
-
-    subjects.forEach((subject, index) => {
-
-        const card = document.createElement("div");
-        card.className = "subject-card";
-
-        const subjectTitle = document.createElement("h3");
-        subjectTitle.className = "subject-name";
-        subjectTitle.textContent = (index + 1) + ". " + subject.name;
-
-        card.append(subjectTitle);
-
-        if (subject.comingSoon) {
-
-            const message = document.createElement("p");
-            message.className = "subject-meta";
-            message.textContent = "Coming Soon";
-
-            card.append(message);
-
-        } else {
-
-            if (subject.files && subject.files.length > 0) {
-
-                const fileHeading = document.createElement("p");
-                fileHeading.className = "subject-meta";
-                fileHeading.textContent =
-                    "Available resource filenames:";
-
-                card.append(fileHeading);
-
-                const fileList = document.createElement("ul");
-
-                fileList.style.paddingLeft = "20px";
-                fileList.style.marginTop = "10px";
-
-                subject.files.forEach(filename => {
-
-                    const item = document.createElement("li");
-
-                    item.textContent = filename;
-                    item.style.fontSize = "12px";
-                    item.style.marginBottom = "7px";
-                    item.style.color = "var(--muted)";
-                    item.style.overflowWrap = "anywhere";
-
-                    fileList.append(item);
-
-                });
-
-                card.append(fileList);
-
-            }
-
-            if (subject.coming && subject.coming.length > 0) {
-
-                const comingHeading = document.createElement("p");
-                comingHeading.className = "subject-meta";
-                comingHeading.style.marginTop = "12px";
-                comingHeading.textContent = "Coming Soon:";
-
-                card.append(comingHeading);
-
-                subject.coming.forEach(name => {
-
-                    const comingItem = document.createElement("p");
-                    comingItem.className = "subject-meta";
-                    comingItem.textContent = "• " + name;
-
-                    card.append(comingItem);
-
-                });
-
-            }
-
-        }
-
-        container.append(card);
-
-    });
-
-    const note = document.createElement("div");
-    note.className = "info-strip";
-
-    const noteTitle = document.createElement("div");
-    noteTitle.className = "info-strip-title";
-    noteTitle.textContent = "Resource information";
-
-    const noteText = document.createElement("p");
-    noteText.className = "info-strip-text";
-    noteText.textContent =
-        "The names above are the study-resource filenames. " +
-        "They become downloadable only after their actual GitHub " +
-        "file paths are connected.";
-
-    note.append(noteTitle, noteText);
-    container.append(note);
-
-}
-
-
-/* =====================================================
-   OSmania UNIVERSITY PREVIOUS YEAR PAPERS
-===================================================== */
+/* ---------- PREVIOUS YEAR PAPERS ---------- */
 
 const ouPYQData = {
 
-    1: [
-        {
-            name: "PYQ's sem-1 pure math",
-            description: "Semester 1 Pure Mathematics paper collection"
-        },
-        {
-            name: "MSC. PURE MATH SEM I PYQ'S",
-            description: "M.Sc Pure Mathematics Semester 1"
-        },
-        {
-            name: "MSC.MATH SEM I PYQ'S",
-            description: "M.Sc Mathematics Semester 1"
-        }
-    ],
+  1: [
+    {
+      name: "M.Sc. Pure Mathematics Semester 1",
+      files: [
+        "PYQ's sem-1 pure math",
+        "MSC. PURE MATH SEM I PYQ'S",
+        "MSC.MATH SEM I PYQ'S"
+      ]
+    }
+  ],
 
-    2: [
-        {
-            name: "M.Sc.Mathematics II SEM PYQ's 2024",
-            description: "Second semester examination papers - 2024"
-        },
-        {
-            name: "M.Sc.Mathematics II SEM PYQ's 2025",
-            description: "Second semester examination papers - 2025"
-        },
-        {
-            name: "M.sc maths 2nd sem TOP PYQ",
-            description: "Important second semester questions"
-        },
-        {
-            name: "M.sc maths 2nd sem PDE PYQ",
-            description: "Partial Differential Equations"
-        },
-        {
-            name: "M.sc maths 2nd sem CA PYQ",
-            description: "Complex Analysis"
-        },
-        {
-            name: "M.sc maths 2nd sem LMI PYQ",
-            description: "Lebesgue Measure and Integration"
-        },
-        {
-            name: "M.sc maths 2nd sem GT PYQ",
-            description: "Galois Theory"
-        }
-    ],
+  2: [
+    {
+      name: "M.Sc. Mathematics Semester 2",
+      files: [
+        "M.Sc.Mathematics II SEM PYQ's 2024",
+        "M.Sc.Mathematics II SEM PYQ's 2025",
+        "M.sc maths 2nd sem TOP PYQ",
+        "M.sc maths 2nd sem PDE PYQ",
+        "M.sc maths 2nd sem CA PYQ",
+        "M.sc maths 2nd sem LMI PYQ",
+        "M.sc maths 2nd sem GT PYQ"
+      ]
+    }
+  ],
 
-    3: [],
+  3: [
+    {
+      name: "Semester 3 Question Papers",
+      files: [],
+      comingSoon: true
+    }
+  ],
 
-    4: []
+  4: [
+    {
+      name: "Semester 4 Question Papers",
+      files: [],
+      comingSoon: true
+    }
+  ]
 
 };
 
 
-/* =====================================================
-   PYQ SEMESTER DISPLAY
-===================================================== */
+/* ---------- HELPER FUNCTIONS ---------- */
 
-function showPYQSemester(semesterNumber) {
+function mathavixEscapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+    return entities[char];
+  });
+}
 
-    const container = document.getElementById("pyqContent");
 
-    if (!container) return;
+/* ---------- PDF LINK GENERATOR ---------- */
 
-    container.replaceChildren();
+function mathavixFileLink(filename) {
 
-    const heading = document.createElement("div");
-    heading.className = "section-heading";
+  const safeName = String(filename);
 
-    const headingText = document.createElement("h3");
-    headingText.className = "section-title";
-    headingText.textContent =
-        "Semester " + semesterNumber + " Papers";
+  // Files are expected in the same folder as index.html.
+  const fileURL = "./" + safeName
+    .split("/")
+    .map(part => encodeURIComponent(part))
+    .join("/");
 
-    heading.append(headingText);
-    container.append(heading);
+  return `
+    <a
+      class="mathavix-pdf-link"
+      href="${fileURL}"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open ${mathavixEscapeHTML(safeName)}"
+    >
+      <span class="mathavix-pdf-icon">📄</span>
+      <span class="mathavix-pdf-name">
+        ${mathavixEscapeHTML(safeName)}
+      </span>
+      <span class="mathavix-pdf-open">OPEN ↗</span>
+    </a>
+  `;
+}
 
-    const papers = ouPYQData[semesterNumber];
 
-    if (!papers || papers.length === 0) {
+/* ---------- MATERIALS DISPLAY ---------- */
 
-        const message = document.createElement("div");
-        message.className = "panel";
+function showSemester(semester) {
 
-        const title = document.createElement("h3");
-        title.className = "panel-title";
-        title.textContent = "Coming Soon";
+  const container =
+    document.getElementById("semesterContent");
 
-        const description = document.createElement("p");
-        description.className = "muted-text";
-        description.textContent =
-            "Previous-year paper resources for this semester " +
-            "will be added when available.";
+  if (!container) {
+    console.error("semesterContent element not found");
+    return;
+  }
 
-        message.append(title, description);
-        container.append(message);
+  const subjects = semesterData[semester];
 
-        return;
+  if (!subjects) {
+    container.innerHTML =
+      "<p>Semester materials are not available.</p>";
+    return;
+  }
+
+  let output = "";
+
+  subjects.forEach(subject => {
+
+    output += `
+      <div class="mathavix-subject-card">
+
+        <h3 class="mathavix-subject-title">
+          ${mathavixEscapeHTML(subject.name)}
+        </h3>
+    `;
+
+    if (subject.comingSoon) {
+
+      output += `
+        <div class="mathavix-coming-soon">
+          Coming Soon
+        </div>
+      `;
+
+    } else if (subject.files && subject.files.length > 0) {
+
+      output += `
+        <div class="mathavix-resource-list">
+          ${subject.files.map(mathavixFileLink).join("")}
+        </div>
+      `;
+
+    } else {
+
+      output += `
+        <p class="mathavix-empty">
+          Resources will be added soon.
+        </p>
+      `;
+
     }
 
-    const panel = document.createElement("div");
-    panel.className = "panel";
+    output += `</div>`;
 
-    papers.forEach((paper, index) => {
+  });
 
-        const item = document.createElement("div");
-        item.className = "pyq-item";
-
-        const number = document.createElement("span");
-        number.className = "pyq-year";
-        number.textContent = "PAPER " + (index + 1);
-
-        const name = document.createElement("div");
-        name.className = "pyq-name";
-        name.textContent = paper.name;
-
-        const description = document.createElement("p");
-        description.className = "pyq-detail";
-        description.textContent = paper.description;
-
-        item.append(number, name, description);
-        panel.append(item);
-
-    });
-
-    container.append(panel);
-
-    const note = document.createElement("div");
-    note.className = "info-strip";
-
-    note.textContent =
-        "These are catalogue entries. Connect the actual " +
-        "GitHub PDF files to enable opening and downloading.";
-
-    container.append(note);
+  container.innerHTML = output;
 
 }
 
 
-/* =====================================================
-   MATERIALS AND PYQ INITIALIZATION
-===================================================== */
+/* ---------- PYQ DISPLAY ---------- */
 
-document.addEventListener("DOMContentLoaded", function () {
+function showPYQSemester(semester) {
 
-    const materials = document.getElementById("semesterContent");
+  const container =
+    document.getElementById("pyqContent") ||
+    document.getElementById("pyqSemesterContent");
 
-    if (materials && materials.children.length === 0) {
-        showSemester(1);
+  if (!container) {
+    console.error(
+      "PYQ content container not found. Check the Part 1 HTML ID."
+    );
+    return;
+  }
+
+  const subjects = ouPYQData[semester];
+
+  if (!subjects) {
+    container.innerHTML =
+      "<p>Question papers are not available.</p>";
+    return;
+  }
+
+  let output = "";
+
+  subjects.forEach(subject => {
+
+    output += `
+      <div class="mathavix-subject-card">
+
+        <h3 class="mathavix-subject-title">
+          ${mathavixEscapeHTML(subject.name)}
+        </h3>
+    `;
+
+    if (subject.comingSoon) {
+
+      output += `
+        <div class="mathavix-coming-soon">
+          Coming Soon
+        </div>
+      `;
+
+    } else if (subject.files && subject.files.length > 0) {
+
+      output += `
+        <div class="mathavix-resource-list">
+          ${subject.files.map(mathavixFileLink).join("")}
+        </div>
+      `;
+
+    } else {
+
+      output += `
+        <p class="mathavix-empty">
+          Question papers coming soon.
+        </p>
+      `;
+
     }
+
+    output += `</div>`;
+
+  });
+
+  container.innerHTML = output;
+
+}
+
+
+/* ---------- MATERIALS DESIGN ---------- */
+
+(function addMathavixResourceStyles() {
+
+  if (document.getElementById("mathavix-resource-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+
+  style.id = "mathavix-resource-styles";
+
+  style.textContent = `
+
+    .mathavix-subject-card {
+      background: var(--card-bg, #111b30);
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .mathavix-subject-title {
+      color: var(--gold, #D4AF37);
+      font-size: 17px;
+      margin: 0 0 14px;
+    }
+
+    .mathavix-resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mathavix-pdf-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-color, #ffffff);
+      background: rgba(128,128,128,0.10);
+      border: 1px solid rgba(212,175,55,0.18);
+      transition: 0.2s ease;
+    }
+
+    .mathavix-pdf-link:hover {
+      border-color: #D4AF37;
+      background: rgba(212,175,55,0.12);
+    }
+
+    .mathavix-pdf-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .mathavix-pdf-name {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+
+    .mathavix-pdf-open {
+      color: #D4AF37;
+      font-size: 10px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .mathavix-coming-soon {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #D4AF37;
+      background: rgba(212,175,55,0.12);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .mathavix-empty {
+      opacity: 0.7;
+      font-size: 13px;
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
+
+
+/* ---------- INITIALIZE MATERIALS ---------- */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  if (document.getElementById("semesterContent")) {
+    showSemester(1);
+  }
 
 });
 
 
+/* ---------- PART 2 COMPLETE ---------- */
 </script>
 
 <!-- =====================================================
