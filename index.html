@@ -4,12 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172554">
-<title>MATHAVIX | Mathematics Learning</title>
+<meta name="theme-color" content="#0B1428">
 
-<link rel="manifest" href="./manifest.json">
+<title>MATHAVIX | Semester 01</title>
+
+<link rel="manifest" href="manifest.json">
 
 <style>
+:root {
+  --bg: #0B1428;
+  --card: #172746;
+  --gold: #E8C66A;
+  --white: #FFFFFF;
+  --muted: #B8C5D9;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,161 +27,309 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f3f6fc;
-  color: #172554;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
 }
 
 header {
-  background: linear-gradient(135deg, #172554, #1e40af);
-  color: white;
-  padding: 25px 18px;
+  padding: 22px 16px;
+  text-align: center;
+  border-bottom: 1px solid #34435E;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hero {
+  margin: 20px 14px;
+  padding: 38px 15px;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #172746, #243C63);
+  border: 1px solid #52668B;
+}
+
+.university {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.semester {
+  color: #F7D77E;
+  font-size: clamp(38px, 9vw, 58px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 10px 0;
+  text-shadow: 0 3px 15px #0008;
+}
+
+.hero h2 {
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 14px 25px;
+}
+
+.stat {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px 5px;
   text-align: center;
 }
 
-header h1 {
-  color: #facc15;
-  font-size: 30px;
-  letter-spacing: 2px;
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 23px;
 }
 
-header p {
-  margin-top: 8px;
-  font-size: 14px;
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.container {
-  max-width: 850px;
+main {
+  padding: 0 14px 30px;
+  max-width: 900px;
   margin: auto;
-  padding: 18px;
-}
-
-.welcome {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin: 15px 0;
-  box-shadow: 0 3px 12px #00000010;
-}
-
-.welcome h2 {
-  margin-bottom: 8px;
-  color: #1e40af;
 }
 
 .section-title {
-  margin: 24px 0 12px;
-  font-size: 20px;
-  color: #172554;
+  font-size: 21px;
+  margin: 27px 0 13px;
+  color: var(--gold);
 }
 
-.grid {
+.section-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin: -8px 0 15px;
+}
+
+.subject-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-.card {
-  background: white;
-  padding: 17px;
+.subject {
+  padding: 17px 13px;
+  border-radius: 15px;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.subject h3 {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.subject p {
+  font-size: 11px;
+  margin-top: 7px;
+  color: #FFFFFFD9;
+}
+
+.subject .emoji {
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+
+.aa { background: #244C83; }
+.ma { background: #176B60; }
+.ode { background: #65418C; }
+.na { background: #985522; }
+.ent { background: #245D91; }
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.exam-card {
+  padding: 19px;
+  border-radius: 15px;
+  margin: 12px 0;
+}
+
+.exam-card h3 {
+  font-size: 17px;
+}
+
+.exam-card p {
+  font-size: 12px;
+  color: #FFFFFFD9;
+  margin-top: 4px;
+}
+
+.internal-one { background: #8B3548; }
+.internal-two { background: #386B48; }
+.external { background: #344C75; }
+
+.exam-count {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #FFFFFF25;
+  font-size: 11px;
+}
+
+details {
+  background: #172746;
+  border: 1px solid #344968;
   border-radius: 13px;
-  box-shadow: 0 3px 12px #00000010;
-  border: 1px solid #e5e7eb;
+  margin: 12px 0;
+  overflow: hidden;
 }
 
-.card h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
-  color: #1e40af;
-}
-
-.card p {
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.5;
-}
-
-button, .pdf-link {
-  display: block;
-  width: 100%;
-  border: none;
-  background: #1e40af;
-  color: white;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 9px;
-  font-size: 14px;
-  text-align: center;
-  text-decoration: none;
+summary {
   cursor: pointer;
+  list-style: none;
+  padding: 16px;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-button:active, .pdf-link:active {
-  opacity: 0.8;
+summary::-webkit-details-marker {
+  display: none;
 }
 
-.gold {
-  color: #d4a017;
+summary::after {
+  content: "+";
+  color: var(--gold);
+  font-size: 22px;
 }
 
-.back-button {
-  background: #64748b;
-  margin-bottom: 15px;
+details[open] summary::after {
+  content: "−";
 }
 
-.item {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 11px;
+.file-list {
+  padding: 0 12px 12px;
+}
+
+.file-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #223653;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 8px;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.file-link:hover {
+  background: #304A70;
+}
+
+.file-icon {
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.file-link .arrow {
+  color: var(--gold);
+  margin-left: auto;
+  font-size: 17px;
+}
+
+.search-box {
+  width: 100%;
+  background: #172746;
+  color: white;
+  border: 1px solid #52668B;
+  border-radius: 12px;
   padding: 15px;
   margin: 12px 0;
-  box-shadow: 0 2px 8px #00000008;
+  font-size: 14px;
+  outline: none;
 }
 
-.item h3 {
-  color: #1e40af;
-  font-size: 16px;
-  margin-bottom: 5px;
+.search-box:focus {
+  border-color: var(--gold);
 }
 
-.item p {
-  color: #64748b;
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.practice-item {
+  padding: 16px 12px;
+  background: #343B52;
+  border-radius: 12px;
+}
+
+.practice-item strong {
+  display: block;
   font-size: 13px;
-  line-height: 1.5;
 }
 
-.pdf-link {
-  background: #172554;
+.practice-item span {
+  color: var(--gold);
+  font-size: 11px;
 }
 
-.pdf-link::before {
-  content: "📄 ";
-}
-
-.notice {
-  background: #eff6ff;
-  border-left: 4px solid #2563eb;
-  padding: 13px;
-  border-radius: 7px;
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 14px 0;
-}
-
-.hidden {
-  display: none;
+.coming {
+  color: #D9B85F;
+  font-size: 10px;
+  margin-top: 7px;
+  display: block;
 }
 
 footer {
   text-align: center;
-  color: #64748b;
+  padding: 25px 15px;
+  border-top: 1px solid #34435E;
+  color: var(--muted);
   font-size: 12px;
-  padding: 25px 10px;
-  margin-top: 25px;
 }
 
-@media (max-width: 480px) {
-  .grid {
+footer strong {
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 380px) {
+  .subject-grid {
     grid-template-columns: 1fr;
+  }
+  .full-width {
+    grid-column: auto;
   }
 }
 </style>
@@ -181,388 +338,337 @@ footer {
 <body>
 
 <header>
-  <h1>MATHAVIX</h1>
-  <p>Master Mathematics. Build Your Future.</p>
-  <p class="gold">Osmania University | M.Sc Mathematics | Semester 1</p>
+  <div class="logo">MATHAVIX</div>
+  <div class="tagline">Master Mathematics. Build Your Future.</div>
 </header>
 
-<main class="container">
+<section class="hero">
+  <div class="university">OSMANIA UNIVERSITY</div>
+  <div class="semester">SEMESTER 01</div>
+  <h2>M.Sc. MATHEMATICS</h2>
+  <p>Learn • Practice • Achieve</p>
+</section>
 
-<!-- HOME PAGE -->
-<section id="homePage">
+<div class="stats">
+  <div class="stat">
+    <strong>05</strong>
+    <span>Subjects</span>
+  </div>
+  <div class="stat">
+    <strong>26</strong>
+    <span>Notes PDFs</span>
+  </div>
+  <div class="stat">
+    <strong>10</strong>
+    <span>Internal Papers</span>
+  </div>
+</div>
 
-  <div class="welcome">
-    <h2>Welcome to MATHAVIX</h2>
-    <p>Your Mathematics learning platform. Study subjects, prepare for internal examinations and practise for your final external examination.</p>
+<main>
+
+<h2 class="section-title">📚 Study Materials</h2>
+<p class="section-description">
+Choose your subject to access complete notes, textbooks and unit-wise materials.
+</p>
+
+<input
+  type="search"
+  class="search-box"
+  id="searchBox"
+  placeholder="🔍 Search notes or question papers..."
+>
+
+<div class="subject-grid">
+
+<div class="subject aa">
+  <div>
+    <div class="emoji">📘</div>
+    <h3>Abstract Algebra</h3>
+    <p>4 Units • Complete Notes • Textbook</p>
+  </div>
+</div>
+
+<div class="subject ma">
+  <div>
+    <div class="emoji">📗</div>
+    <h3>Mathematical Analysis</h3>
+    <p>4 Units • Complete Notes</p>
+  </div>
+</div>
+
+<div class="subject ode">
+  <div>
+    <div class="emoji">📙</div>
+    <h3>Ordinary Differential Equations</h3>
+    <p>4 Units • Complete Notes</p>
+  </div>
+</div>
+
+<div class="subject na">
+  <div>
+    <div class="emoji">📕</div>
+    <h3>Numerical Analysis</h3>
+    <p>4 Units • Reference Textbook</p>
+  </div>
+</div>
+
+<div class="subject ent full-width">
+  <div>
+    <div class="emoji">📚</div>
+    <h3>Elementary Number Theory</h3>
+    <p>4 Units • Complete Notes</p>
+  </div>
+</div>
+
+</div>
+
+<h2 class="section-title">📖 Subject-wise Notes</h2>
+<p class="section-description">
+Tap a subject to view and open its PDF files.
+</p>
+
+<div id="notesContainer"></div>
+
+<h2 class="section-title">📝 Examination Preparation</h2>
+
+<div class="exam-card internal-one">
+  <h3>INTERNAL EXAMINATION 1</h3>
+  <p>First internal examination question papers for all five subjects.</p>
+  <span class="exam-count">5 Question Papers</span>
+</div>
+
+<div id="internalOne"></div>
+
+<div class="exam-card internal-two">
+  <h3>INTERNAL EXAMINATION 2</h3>
+  <p>Second internal examination question papers for all five subjects.</p>
+  <span class="exam-count">5 Question Papers</span>
+</div>
+
+<div id="internalTwo"></div>
+
+<div class="exam-card external">
+  <h3>EXTERNAL EXAMINATION</h3>
+  <p>Final examination preparation for all five subjects.</p>
+  <span class="coming">Preparation materials coming soon</span>
+</div>
+
+<h2 class="section-title">🎯 Practice & Revision</h2>
+
+<div class="practice-grid">
+  <div class="practice-item">
+    <strong>🎯 Practice Sets</strong>
+    <span>Subject-wise practice</span>
+    <small class="coming">Coming soon</small>
   </div>
 
-  <h2 class="section-title">Semester 1 Subjects</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Abstract Algebra</h3>
-      <p>Notes, units and textbook PDFs.</p>
-      <button onclick="openPage('abstractAlgebra')">Open Subject</button>
-    </div>
-
-    <div class="card">
-      <h3>Mathematical Analysis</h3>
-      <p>Study materials and exam preparation.</p>
-      <button onclick="openPage('mathematicalAnalysis')">Open Subject</button>
-    </div>
-
-    <div class="card">
-      <h3>Ordinary Differential Equations</h3>
-      <p>Concepts, solved problems and practice.</p>
-      <button onclick="openPage('ode')">Open Subject</button>
-    </div>
-
-    <div class="card">
-      <h3>Numerical Analysis</h3>
-      <p>Methods, formulas and solved examples.</p>
-      <button onclick="openPage('numericalAnalysis')">Open Subject</button>
-    </div>
-
-    <div class="card">
-      <h3>Elementary Number Theory</h3>
-      <p>Definitions, theorems and exercises.</p>
-      <button onclick="openPage('numberTheory')">Open Subject</button>
-    </div>
+  <div class="practice-item">
+    <strong>⭐ Important Questions</strong>
+    <span>Exam preparation</span>
+    <small class="coming">Coming soon</small>
   </div>
 
-  <h2 class="section-title">Examination Preparation</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Internal Examination 1</h3>
-      <p>Objective questions, fill in the blanks and one-mark questions.</p>
-      <button onclick="openPage('internal1')">Prepare Now</button>
-    </div>
-
-    <div class="card">
-      <h3>Internal Examination 2</h3>
-      <p>Two-mark questions and short answers.</p>
-      <button onclick="openPage('internal2')">Prepare Now</button>
-    </div>
-
-    <div class="card">
-      <h3>Final External Examination</h3>
-      <p>Long answers, short answers and revision.</p>
-      <button onclick="openPage('external')">Prepare Now</button>
-    </div>
+  <div class="practice-item">
+    <strong>📄 Previous Papers</strong>
+    <span>Previous 3 years</span>
+    <small class="coming">Coming soon</small>
   </div>
 
-  <h2 class="section-title">Learning Resources</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>PDF Notes</h3>
-      <p>Access subject notes and textbooks.</p>
-      <button onclick="openPage('pdfNotes')">Open PDF Notes</button>
-    </div>
-
-    <div class="card">
-      <h3>Previous Question Papers</h3>
-      <p>Previous examination papers.</p>
-      <button onclick="openPage('previousPapers')">Open Papers</button>
-    </div>
-
-    <div class="card">
-      <h3>Important Questions & Answers</h3>
-      <p>Important questions for revision.</p>
-      <button onclick="openPage('importantQA')">Open Questions</button>
-    </div>
-
-    <div class="card">
-      <h3>Practice Tests</h3>
-      <p>Test your mathematical knowledge.</p>
-      <button onclick="openPage('practiceTests')">Start Practice</button>
-    </div>
-
-    <div class="card">
-      <h3>Formula Sheets</h3>
-      <p>Useful formulas for quick revision.</p>
-      <button onclick="openPage('formulaSheets')">Open Formulas</button>
-    </div>
-
-    <div class="card">
-      <h3>Unit-wise Study Materials</h3>
-      <p>Study each unit separately.</p>
-      <button onclick="openPage('unitMaterials')">Open Materials</button>
-    </div>
+  <div class="practice-item">
+    <strong>📐 Formula Sheets</strong>
+    <span>Quick revision</span>
+    <small class="coming">Coming soon</small>
   </div>
 
-</section>
-
-
-<!-- ABSTRACT ALGEBRA -->
-<section id="abstractAlgebra" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-
-  <h2 class="section-title">Abstract Algebra</h2>
-
-  <div class="welcome">
-    <h3>OU M.Sc Mathematics - Semester 1</h3>
-    <p>Choose a unit PDF or open the complete textbook.</p>
+  <div class="practice-item full-width">
+    <strong>🧠 Practice Tests</strong>
+    <span>Test your mathematics knowledge</span>
+    <small class="coming">Coming soon</small>
   </div>
-
-  <div id="abstractPDFList"></div>
-</section>
-
-
-<!-- OTHER SUBJECT PAGES -->
-<section id="mathematicalAnalysis" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Mathematical Analysis</h2>
-  <div class="notice">Study materials and PDF notes for this subject will be added here.</div>
-</section>
-
-<section id="ode" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Ordinary Differential Equations</h2>
-  <div class="notice">Study materials and PDF notes for this subject will be added here.</div>
-</section>
-
-<section id="numericalAnalysis" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Numerical Analysis</h2>
-  <div class="notice">Study materials and PDF notes for this subject will be added here.</div>
-</section>
-
-<section id="numberTheory" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Elementary Number Theory</h2>
-  <div class="notice">Study materials and PDF notes for this subject will be added here.</div>
-</section>
-
-
-<!-- INTERNAL 1 -->
-<section id="internal1" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Internal Examination 1</h2>
-
-  <div class="item">
-    <h3>Examination Pattern</h3>
-    <p>10 MCQs × ½ mark = 5 marks</p>
-    <p>10 Fill in the blanks × ½ mark = 5 marks</p>
-    <p>5 One-mark questions × 1 mark = 5 marks</p>
-    <p><strong>Total: 25 questions | 15 marks</strong></p>
-  </div>
-
-  <div class="notice">Practice questions will be added subject-wise. Confirm the current pattern with your department.</div>
-</section>
-
-
-<!-- INTERNAL 2 -->
-<section id="internal2" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Internal Examination 2</h2>
-
-  <div class="item">
-    <h3>Examination Pattern</h3>
-    <p>5 questions × 2 marks = 10 marks</p>
-    <p><strong>Total: 10 marks</strong></p>
-  </div>
-
-  <div class="notice">Subject-wise two-mark questions and answers will be added here.</div>
-</section>
-
-
-<!-- EXTERNAL -->
-<section id="external" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Final External Examination</h2>
-
-  <div class="item">
-    <h3>External Examination</h3>
-    <p>Planned examination preparation for 70 marks.</p>
-    <p>Long-answer questions, short-answer questions, solved problems and revision materials.</p>
-  </div>
-
-  <div class="notice">Check the latest official OU examination scheme for the confirmed pattern.</div>
-</section>
-
-
-<!-- PDF NOTES -->
-<section id="pdfNotes" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">PDF Notes</h2>
-  <p>Available Abstract Algebra PDFs:</p>
-  <div id="pdfNotesList"></div>
-</section>
-
-
-<!-- PREVIOUS PAPERS -->
-<section id="previousPapers" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Previous Question Papers</h2>
-  <div class="notice">Authentic previous-year question papers will be uploaded here. Model papers should be labelled separately.</div>
-</section>
-
-
-<!-- IMPORTANT QUESTIONS -->
-<section id="importantQA" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Important Questions & Answers</h2>
-  <div class="notice">Subject-wise important questions and exam-ready answers will be added here.</div>
-</section>
-
-
-<!-- PRACTICE TESTS -->
-<section id="practiceTests" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Practice Tests</h2>
-  <div class="notice">MCQs, fill-in-the-blanks, short-answer and long-answer practice tests will be added here.</div>
-</section>
-
-
-<!-- FORMULA SHEETS -->
-<section id="formulaSheets" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Formula Sheets</h2>
-  <div class="notice">Subject-wise formula sheets will be added here.</div>
-</section>
-
-
-<!-- UNIT MATERIALS -->
-<section id="unitMaterials" class="hidden">
-  <button class="back-button" onclick="goHome()">← Back to Home</button>
-  <h2 class="section-title">Unit-wise Study Materials</h2>
-  <p>Abstract Algebra - Semester 1</p>
-  <div id="unitMaterialsList"></div>
-</section>
+</div>
 
 </main>
 
 <footer>
-  <p><strong class="gold">MATHAVIX</strong></p>
+  <strong>MATHAVIX</strong>
   <p>Master Mathematics. Build Your Future.</p>
-  <p>Learning platform for Mathematics students.</p>
+  <p>Osmania University • M.Sc. Mathematics</p>
+  <p>Semester 01</p>
 </footer>
-
 
 <script>
 
-/* ABSTRACT ALGEBRA PDF FILES
-   Keep the filenames exactly the same as GitHub. */
+// All files are in the main GitHub repository folder.
+// Do not move or upload them again.
 
-const abstractAlgebraPDFs = [
+const subjects = [
   {
-    title: "Abstract Algebra - Unit 1",
-    file: "./Abstract%20Algebra%20Unit%201.pdf",
-    description: "Unit 1 study material"
+    name: "Abstract Algebra",
+    color: "aa",
+    files: [
+      "Abstract Algebra Unit 1.pdf",
+      "Abstract Algebra Unit 2.pdf",
+      "Abstract Algebra Unit 3.pdf",
+      "Abstract Algebra Unit 4.pdf",
+      "Abstract Algebra textBook.pdf",
+      "Abstract_Algebra_Complete_Notes.pdf"
+    ]
   },
   {
-    title: "Abstract Algebra - Unit 2",
-    file: "./Abstract%20Algebra%20Unit%202.pdf",
-    description: "Unit 2 study material"
+    name: "Mathematical Analysis",
+    color: "ma",
+    files: [
+      "Mathematical Analysis Complete Note.pdf",
+      "Mathematical_Analysis_Unit_1.pdf",
+      "Mathematical_Analysis_Unit_2.pdf",
+      "Mathematical_Analysis_Unit_3.pdf",
+      "Mathematical_Analysis_Unit_4.pdf"
+    ]
   },
   {
-    title: "Abstract Algebra - Unit 3",
-    file: "./Abstract%20Algebra%20Unit%203.pdf",
-    description: "Unit 3 study material"
+    name: "Ordinary Differential Equations",
+    color: "ode",
+    files: [
+      "Ordinary Differential Equations Complete Note.pdf",
+      "ODE_Unit_1.pdf",
+      "ODE_Unit_2.pdf",
+      "ODE_Unit_3.pdf",
+      "ODE_Unit_4.pdf"
+    ]
   },
   {
-    title: "Abstract Algebra - Unit 4",
-    file: "./Abstract%20Algebra%20Unit%204.pdf",
-    description: "Unit 4 study material"
+    name: "Numerical Analysis",
+    color: "na",
+    files: [
+      "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+      "NA UNIT 1.pdf",
+      "NA UNIT 2.pdf",
+      "NA UNIT 3.pdf",
+      "NA UNIT 4.pdf"
+    ]
   },
   {
-    title: "Abstract Algebra - Complete Textbook",
-    file: "./Abstract%20Algebra%20textBook.pdf",
-    description: "Complete Abstract Algebra textbook"
+    name: "Elementary Number Theory",
+    color: "ent",
+    files: [
+      "Elementary Number Theory Complete Notes.pdf",
+      "ENT_Unit_1.pdf",
+      "ENT_Unit_2.pdf",
+      "ENT_Unit_3.pdf",
+      "ENT_Unit_4.pdf"
+    ]
   }
 ];
 
-
-/* CREATE PDF LINKS */
-
-function createPDFLinks(containerId, files) {
-  const container = document.getElementById(containerId);
-
-  container.innerHTML = "";
-
-  files.forEach(pdf => {
-    const item = document.createElement("div");
-    item.className = "item";
-
-    const heading = document.createElement("h3");
-    heading.textContent = pdf.title;
-
-    const description = document.createElement("p");
-    description.textContent = pdf.description;
-
-    const link = document.createElement("a");
-    link.className = "pdf-link";
-    link.href = pdf.file;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Open PDF";
-
-    item.appendChild(heading);
-    item.appendChild(description);
-    item.appendChild(link);
-
-    container.appendChild(item);
-  });
-}
-
-
-/* NAVIGATION */
-
-const pageIds = [
-  "homePage",
-  "abstractAlgebra",
-  "mathematicalAnalysis",
-  "ode",
-  "numericalAnalysis",
-  "numberTheory",
-  "internal1",
-  "internal2",
-  "external",
-  "pdfNotes",
-  "previousPapers",
-  "importantQA",
-  "practiceTests",
-  "formulaSheets",
-  "unitMaterials"
+const internalOne = [
+  "Abstract Algebra 1st Internal.png",
+  "Mathematical Analysis 1st Internal.png",
+  "ODE 1st Internal.jpg",
+  "NA 1st Internal.jpg",
+  "ENT 1st Internal.jpg"
 ];
 
-function openPage(pageId) {
-  pageIds.forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
+const internalTwo = [
+  "Osmania University Paper I Abstract Algebra Internal II.pdf",
+  "Osmania University Paper II Mathematical Analysis Internal II.pdf",
+  "Osmania University Paper III Ordinary Differential Equations Internal II.pdf",
+  "Osmania University Paper IV Numerical Analysis Internal II.pdf",
+  "Osmania University Paper V Elementary Number Theory Internal II.pdf"
+];
 
-  const selectedPage = document.getElementById(pageId);
+// Create a link to a file in the repository root.
 
-  if (selectedPage) {
-    selectedPage.classList.remove("hidden");
-    window.scrollTo(0, 0);
+function createFileLink(filename) {
+  const link = document.createElement("a");
+
+  link.className = "file-link";
+  link.href = encodeURIComponent(filename);
+  link.target = "_blank";
+  link.rel = "noopener";
+
+  const icon = document.createElement("span");
+  icon.className = "file-icon";
+  icon.textContent = filename.endsWith(".pdf") ? "📄" : "🖼️";
+
+  const name = document.createElement("span");
+  name.textContent = filename;
+
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.textContent = "↗";
+
+  link.append(icon, name, arrow);
+
+  return link;
+}
+
+// Display all subject notes.
+
+const notesContainer = document.getElementById("notesContainer");
+
+subjects.forEach((subject, index) => {
+  const details = document.createElement("details");
+
+  if (index === 0) {
+    details.open = true;
   }
-}
 
-function goHome() {
-  openPage("homePage");
-}
+  details.dataset.search = (
+    subject.name + " " + subject.files.join(" ")
+  ).toLowerCase();
 
+  const summary = document.createElement("summary");
+  summary.textContent = subject.name + " (" + subject.files.length + " files)";
 
-/* LOAD PDF LISTS */
+  const list = document.createElement("div");
+  list.className = "file-list";
 
-createPDFLinks("abstractPDFList", abstractAlgebraPDFs);
-createPDFLinks("pdfNotesList", abstractAlgebraPDFs);
-createPDFLinks("unitMaterialsList", abstractAlgebraPDFs);
-
-
-/* SERVICE WORKER */
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => {
-        console.log("Service worker registration failed:", error);
-      });
+  subject.files.forEach(filename => {
+    list.appendChild(createFileLink(filename));
   });
-}
+
+  details.append(summary, list);
+  notesContainer.appendChild(details);
+});
+
+// Display Internal Examination 1.
+
+const internalOneContainer = document.getElementById("internalOne");
+
+internalOne.forEach(filename => {
+  internalOneContainer.appendChild(createFileLink(filename));
+});
+
+// Display Internal Examination 2.
+
+const internalTwoContainer = document.getElementById("internalTwo");
+
+internalTwo.forEach(filename => {
+  internalTwoContainer.appendChild(createFileLink(filename));
+});
+
+// Search across notes and internal examination files.
+
+document.getElementById("searchBox").addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll("details").forEach(section => {
+    const matches = section.dataset.search.includes(query);
+
+    section.style.display = matches ? "" : "none";
+
+    if (query && matches) {
+      section.open = true;
+    }
+  });
+
+  document.querySelectorAll(
+    "#internalOne .file-link, #internalTwo .file-link"
+  ).forEach(link => {
+    link.style.display =
+      link.textContent.toLowerCase().includes(query) ? "" : "none";
+  });
+});
 
 </script>
 
