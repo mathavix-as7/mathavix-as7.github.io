@@ -5,249 +5,379 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1428">
-
-<title>MATHAVIX | Semester 01</title>
+<meta name="description" content="MATHAVIX - Osmania University M.Sc Mathematics Semester 1 Learning Portal">
+<title>MATHAVIX | M.Sc Mathematics Semester 01</title>
 
 <link rel="manifest" href="manifest.json">
 
 <style>
+/* ==========================================
+   1. GLOBAL DESIGN
+========================================== */
+
 :root {
-  --bg: #0B1428;
+  --background: #0B1428;
+  --background-light: #13213A;
   --card: #172746;
   --gold: #E8C66A;
+  --gold-light: #F7D77E;
   --white: #FFFFFF;
   --muted: #B8C5D9;
+  --border: #344968;
+  --success: #54C58B;
+  --danger: #FF8292;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
   color: var(--white);
   line-height: 1.6;
+  min-height: 100vh;
 }
 
-header {
-  padding: 22px 16px;
-  text-align: center;
-  border-bottom: 1px solid #34435E;
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 15px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+.header {
+  background: #0B1428;
+  border-bottom: 1px solid var(--border);
+  padding: 17px 15px;
+  position: relative;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .logo {
   color: var(--gold);
-  font-size: 30px;
+  font-size: 29px;
   font-weight: 900;
   letter-spacing: 4px;
 }
 
-.tagline {
+.header-label {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  text-align: right;
 }
 
+/* ==========================================
+   3. HERO / SEMESTER HEADING
+========================================== */
+
 .hero {
-  margin: 20px 14px;
+  margin: 22px auto;
+  max-width: 970px;
   padding: 38px 15px;
   text-align: center;
-  border-radius: 22px;
-  background: linear-gradient(140deg, #172746, #243C63);
+  border-radius: 23px;
+  background: linear-gradient(
+    140deg,
+    #172746,
+    #243C63,
+    #172746
+  );
   border: 1px solid #52668B;
+  box-shadow: 0 12px 35px #0004;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #E8C66A12;
+  top: -90px;
+  right: -60px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #E8C66A10;
+  bottom: -90px;
+  left: -50px;
 }
 
 .university {
   color: var(--gold);
   font-size: 12px;
-  letter-spacing: 3px;
   font-weight: bold;
+  letter-spacing: 4px;
 }
 
-.semester {
-  color: #F7D77E;
-  font-size: clamp(38px, 9vw, 58px);
+.semester-title {
+  color: var(--gold-light);
+  font-size: clamp(38px, 9vw, 64px);
   font-weight: 900;
   letter-spacing: 2px;
-  margin: 10px 0;
-  text-shadow: 0 3px 15px #0008;
+  line-height: 1.2;
+  margin: 12px 0;
+  text-shadow: 0 4px 15px #0007;
 }
 
 .hero h2 {
-  font-size: 21px;
-  letter-spacing: 1px;
+  font-size: clamp(17px, 4vw, 24px);
+  letter-spacing: 2px;
+  margin-top: 8px;
 }
 
-.hero p {
+.hero-description {
   color: var(--muted);
-  margin-top: 8px;
   font-size: 13px;
+  margin-top: 12px;
 }
+
+/* ==========================================
+   4. STATISTICS
+========================================== */
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 16px 14px 25px;
+  max-width: 970px;
+  margin: 18px auto 28px;
 }
 
-.stat {
+.stat-card {
   background: var(--card);
-  border-radius: 12px;
-  padding: 14px 5px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px 5px;
   text-align: center;
 }
 
-.stat strong {
+.stat-card strong {
   display: block;
+  font-size: 25px;
   color: var(--gold);
-  font-size: 23px;
 }
 
-.stat span {
+.stat-card span {
   color: var(--muted);
   font-size: 11px;
 }
 
-main {
-  padding: 0 14px 30px;
-  max-width: 900px;
-  margin: auto;
+/* ==========================================
+   5. SECTION HEADINGS
+========================================== */
+
+.section {
+  margin: 30px 0;
 }
 
-.section-title {
-  font-size: 21px;
-  margin: 27px 0 13px;
+.section-heading {
+  font-size: 22px;
   color: var(--gold);
+  margin-bottom: 5px;
 }
 
-.section-description {
+.section-subtitle {
   color: var(--muted);
   font-size: 12px;
-  margin: -8px 0 15px;
+  margin-bottom: 16px;
 }
+
+/* ==========================================
+   6. SEARCH
+========================================== */
+
+.search-wrapper {
+  margin: 15px 0 20px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px 16px;
+  background: #172746;
+  border: 1px solid #52668B;
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #AAB8CC;
+}
+
+.search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px #E8C66A20;
+}
+
+.search-message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+/* ==========================================
+   7. SUBJECT CARDS
+========================================== */
 
 .subject-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 13px;
 }
 
-.subject {
-  padding: 17px 13px;
+.subject-card {
   border-radius: 15px;
-  min-height: 125px;
+  border: 1px solid #FFFFFF20;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #0004;
+}
+
+.subject-card summary {
+  padding: 19px 15px;
+  list-style: none;
+  cursor: pointer;
+  min-height: 140px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  position: relative;
 }
 
-.subject h3 {
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.subject p {
-  font-size: 11px;
-  margin-top: 7px;
-  color: #FFFFFFD9;
-}
-
-.subject .emoji {
-  font-size: 24px;
-  margin-bottom: 7px;
-}
-
-.aa { background: #244C83; }
-.ma { background: #176B60; }
-.ode { background: #65418C; }
-.na { background: #985522; }
-.ent { background: #245D91; }
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-.exam-card {
-  padding: 19px;
-  border-radius: 15px;
-  margin: 12px 0;
-}
-
-.exam-card h3 {
-  font-size: 17px;
-}
-
-.exam-card p {
-  font-size: 12px;
-  color: #FFFFFFD9;
-  margin-top: 4px;
-}
-
-.internal-one { background: #8B3548; }
-.internal-two { background: #386B48; }
-.external { background: #344C75; }
-
-.exam-count {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 5px 11px;
-  border-radius: 20px;
-  background: #FFFFFF25;
-  font-size: 11px;
-}
-
-details {
-  background: #172746;
-  border: 1px solid #344968;
-  border-radius: 13px;
-  margin: 12px 0;
-  overflow: hidden;
-}
-
-summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 16px;
-  font-weight: bold;
-  font-size: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-summary::-webkit-details-marker {
+.subject-card summary::-webkit-details-marker {
   display: none;
 }
 
-summary::after {
+.subject-card summary::after {
   content: "+";
-  color: var(--gold);
-  font-size: 22px;
+  position: absolute;
+  right: 15px;
+  top: 14px;
+  font-size: 25px;
+  color: white;
 }
 
-details[open] summary::after {
+.subject-card[open] summary::after {
   content: "−";
 }
 
-.file-list {
-  padding: 0 12px 12px;
+.subject-icon {
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.subject-card h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  padding-right: 15px;
+}
+
+.subject-card p {
+  font-size: 11px;
+  margin-top: 6px;
+  color: #FFFFFFD9;
+}
+
+.subject-card.aa {
+  background: #244C83;
+}
+
+.subject-card.ma {
+  background: #176B60;
+}
+
+.subject-card.ode {
+  background: #65418C;
+}
+
+.subject-card.na {
+  background: #985522;
+}
+
+.subject-card.ent {
+  background: #245D91;
+}
+
+/* ==========================================
+   8. PDF FILE LIST
+========================================== */
+
+.file-panel {
+  padding: 10px;
+  background: #101D34;
+}
+
+.file-heading {
+  color: var(--gold);
+  font-size: 12px;
+  padding: 5px 3px 9px;
+  font-weight: bold;
 }
 
 .file-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #223653;
-  border-radius: 9px;
-  padding: 12px;
-  margin-top: 8px;
   text-decoration: none;
   color: white;
+  background: #223653;
+  padding: 13px 11px;
+  margin: 8px 0;
+  border: 1px solid #FFFFFF12;
+  border-radius: 10px;
   font-size: 12px;
   overflow-wrap: anywhere;
+  transition: background 0.2s;
 }
 
 .file-link:hover {
@@ -259,77 +389,314 @@ details[open] summary::after {
   flex-shrink: 0;
 }
 
-.file-link .arrow {
+.file-name {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.file-arrow {
   color: var(--gold);
-  margin-left: auto;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.file-count {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 5px;
+}
+
+/* ==========================================
+   9. EXAMINATION CARDS
+========================================== */
+
+.exam-details {
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 14px 0;
+  border: 1px solid #FFFFFF20;
+}
+
+.exam-details > summary {
+  padding: 21px 17px;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.exam-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.exam-details > summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 19px;
+  font-size: 25px;
+}
+
+.exam-details[open] > summary::after {
+  content: "−";
+}
+
+.exam-details h3 {
   font-size: 17px;
+  padding-right: 25px;
 }
 
-.search-box {
-  width: 100%;
-  background: #172746;
-  color: white;
-  border: 1px solid #52668B;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 12px 0;
-  font-size: 14px;
-  outline: none;
+.exam-details p {
+  font-size: 12px;
+  color: #FFFFFFD9;
+  margin-top: 5px;
 }
 
-.search-box:focus {
-  border-color: var(--gold);
-}
-
-.practice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.practice-item {
-  padding: 16px 12px;
-  background: #343B52;
-  border-radius: 12px;
-}
-
-.practice-item strong {
-  display: block;
-  font-size: 13px;
-}
-
-.practice-item span {
-  color: var(--gold);
+.exam-count {
+  display: inline-block;
+  margin-top: 10px;
+  background: #FFFFFF25;
+  padding: 5px 12px;
+  border-radius: 20px;
   font-size: 11px;
 }
 
-.coming {
-  color: #D9B85F;
-  font-size: 10px;
-  margin-top: 7px;
-  display: block;
+.internal-one {
+  background: #8B3548;
 }
 
-footer {
-  text-align: center;
-  padding: 25px 15px;
-  border-top: 1px solid #34435E;
-  color: var(--muted);
-  font-size: 12px;
+.internal-two {
+  background: #386B48;
 }
 
-footer strong {
+.external {
+  background: #344C75;
+}
+
+/* ==========================================
+   10. SUBJECT NAMES INSIDE EXAM SECTIONS
+========================================== */
+
+.exam-subjects {
+  padding: 12px;
+  background: #101D34;
+}
+
+.exam-subject {
+  border-radius: 10px;
+  background: #223653;
+  margin: 9px 0;
+  overflow: hidden;
+}
+
+.exam-subject summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exam-subject summary::-webkit-details-marker {
+  display: none;
+}
+
+.exam-subject summary::after {
+  content: "＋";
   color: var(--gold);
   font-size: 18px;
-  letter-spacing: 3px;
 }
 
-@media(max-width: 380px) {
+.exam-subject[open] summary::after {
+  content: "−";
+}
+
+.exam-paper {
+  padding: 0 10px 10px;
+}
+
+.exam-paper .file-link {
+  margin: 0;
+}
+
+/* ==========================================
+   11. COMING SOON SECTIONS
+========================================== */
+
+.coming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.coming-card {
+  background: #202D46;
+  border: 1px solid #3A4C69;
+  border-radius: 14px;
+  padding: 17px 13px;
+  min-height: 125px;
+}
+
+.coming-card .coming-icon {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.coming-card h3 {
+  font-size: 14px;
+}
+
+.coming-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.coming-badge {
+  display: inline-block;
+  color: var(--gold);
+  background: #E8C66A18;
+  padding: 4px 9px;
+  font-size: 10px;
+  border-radius: 20px;
+  margin-top: 9px;
+}
+
+/* ==========================================
+   12. NO SEARCH RESULTS
+========================================== */
+
+.no-results {
+  text-align: center;
+  padding: 25px 15px;
+  background: #172746;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.no-results strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+/* ==========================================
+   13. FOOTER
+========================================== */
+
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+.footer-logo {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+/* ==========================================
+   14. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .header {
+    padding: 14px 12px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .hero {
+    margin: 16px 12px;
+    padding: 32px 10px;
+  }
+
+  .semester-title {
+    letter-spacing: 1px;
+  }
+
   .subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .subject-card summary {
+    min-height: 150px;
+    padding: 14px 10px;
+  }
+
+  .subject-card h3 {
+    font-size: 14px;
+  }
+
+  .subject-card p {
+    font-size: 10px;
+  }
+
+  .stats {
+    margin-left: 12px;
+    margin-right: 12px;
+    gap: 7px;
+  }
+
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  .section-heading {
+    font-size: 20px;
+  }
+
+  .coming-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 330px) {
+  .subject-grid,
+  .coming-grid {
     grid-template-columns: 1fr;
   }
-  .full-width {
-    grid-column: auto;
+}
+
+/* ==========================================
+   15. ACCESSIBILITY
+========================================== */
+
+summary:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }
 </style>
@@ -337,338 +704,840 @@ footer strong {
 
 <body>
 
-<header>
-  <div class="logo">MATHAVIX</div>
-  <div class="tagline">Master Mathematics. Build Your Future.</div>
+<!-- ========================================
+     HEADER
+======================================== -->
+
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <div class="logo">MATHAVIX</div>
+      <div class="tagline">Mathematics Learning Portal</div>
+    </div>
+
+    <div class="header-label">
+      OSMANIA UNIVERSITY<br>
+      <strong>2026–27</strong>
+    </div>
+  </div>
 </header>
+
+<!-- ========================================
+     SEMESTER HERO
+======================================== -->
+
+<div class="container">
 
 <section class="hero">
   <div class="university">OSMANIA UNIVERSITY</div>
-  <div class="semester">SEMESTER 01</div>
+
+  <h1 class="semester-title">SEMESTER 01</h1>
+
   <h2>M.Sc. MATHEMATICS</h2>
-  <p>Learn • Practice • Achieve</p>
+
+  <p class="hero-description">
+    Master Mathematics. Build Your Future.
+  </p>
 </section>
 
+<!-- ========================================
+     STATISTICS
+======================================== -->
+
 <div class="stats">
-  <div class="stat">
+
+  <div class="stat-card">
     <strong>05</strong>
     <span>Subjects</span>
   </div>
-  <div class="stat">
+
+  <div class="stat-card">
     <strong>26</strong>
-    <span>Notes PDFs</span>
+    <span>Notes Files</span>
   </div>
-  <div class="stat">
+
+  <div class="stat-card">
     <strong>10</strong>
     <span>Internal Papers</span>
   </div>
+
 </div>
 
 <main>
 
-<h2 class="section-title">📚 Study Materials</h2>
-<p class="section-description">
-Choose your subject to access complete notes, textbooks and unit-wise materials.
-</p>
+<!-- ========================================
+     STUDY MATERIALS
+======================================== -->
 
-<input
-  type="search"
-  class="search-box"
-  id="searchBox"
-  placeholder="🔍 Search notes or question papers..."
->
+<section class="section" id="study-materials">
 
-<div class="subject-grid">
+  <h2 class="section-heading">📚 Study Materials</h2>
 
-<div class="subject aa">
-  <div>
-    <div class="emoji">📘</div>
-    <h3>Abstract Algebra</h3>
-    <p>4 Units • Complete Notes • Textbook</p>
-  </div>
-</div>
+  <p class="section-subtitle">
+    Choose your subject to access complete notes,
+    textbooks and unit-wise materials.
+  </p>
 
-<div class="subject ma">
-  <div>
-    <div class="emoji">📗</div>
-    <h3>Mathematical Analysis</h3>
-    <p>4 Units • Complete Notes</p>
-  </div>
-</div>
+  <div class="search-wrapper">
 
-<div class="subject ode">
-  <div>
-    <div class="emoji">📙</div>
-    <h3>Ordinary Differential Equations</h3>
-    <p>4 Units • Complete Notes</p>
-  </div>
-</div>
+    <input
+      type="search"
+      id="searchInput"
+      class="search-input"
+      placeholder="🔍 Search notes or question papers..."
+      autocomplete="off"
+      aria-label="Search notes and examination papers"
+    >
 
-<div class="subject na">
-  <div>
-    <div class="emoji">📕</div>
-    <h3>Numerical Analysis</h3>
-    <p>4 Units • Reference Textbook</p>
-  </div>
-</div>
+    <div
+      id="searchMessage"
+      class="search-message"
+      aria-live="polite"
+    ></div>
 
-<div class="subject ent full-width">
-  <div>
-    <div class="emoji">📚</div>
-    <h3>Elementary Number Theory</h3>
-    <p>4 Units • Complete Notes</p>
-  </div>
-</div>
-
-</div>
-
-<h2 class="section-title">📖 Subject-wise Notes</h2>
-<p class="section-description">
-Tap a subject to view and open its PDF files.
-</p>
-
-<div id="notesContainer"></div>
-
-<h2 class="section-title">📝 Examination Preparation</h2>
-
-<div class="exam-card internal-one">
-  <h3>INTERNAL EXAMINATION 1</h3>
-  <p>First internal examination question papers for all five subjects.</p>
-  <span class="exam-count">5 Question Papers</span>
-</div>
-
-<div id="internalOne"></div>
-
-<div class="exam-card internal-two">
-  <h3>INTERNAL EXAMINATION 2</h3>
-  <p>Second internal examination question papers for all five subjects.</p>
-  <span class="exam-count">5 Question Papers</span>
-</div>
-
-<div id="internalTwo"></div>
-
-<div class="exam-card external">
-  <h3>EXTERNAL EXAMINATION</h3>
-  <p>Final examination preparation for all five subjects.</p>
-  <span class="coming">Preparation materials coming soon</span>
-</div>
-
-<h2 class="section-title">🎯 Practice & Revision</h2>
-
-<div class="practice-grid">
-  <div class="practice-item">
-    <strong>🎯 Practice Sets</strong>
-    <span>Subject-wise practice</span>
-    <small class="coming">Coming soon</small>
   </div>
 
-  <div class="practice-item">
-    <strong>⭐ Important Questions</strong>
-    <span>Exam preparation</span>
-    <small class="coming">Coming soon</small>
+  <div class="subject-grid" id="subjectGrid"></div>
+
+</section>
+
+<!-- ========================================
+     INTERNAL EXAMINATIONS
+======================================== -->
+
+<section class="section" id="examinations">
+
+  <h2 class="section-heading">📝 Examination Preparation</h2>
+
+  <p class="section-subtitle">
+    Select an examination, then select a subject
+    to open its question paper.
+  </p>
+
+  <!-- INTERNAL 1 -->
+
+  <details
+    class="exam-details internal-one filter-item"
+    id="internalOneDetails"
+  >
+
+    <summary>
+      <h3>INTERNAL EXAMINATION 1</h3>
+
+      <p>
+        First internal examination question papers
+        for all five subjects.
+      </p>
+
+      <span class="exam-count">05 Question Papers</span>
+    </summary>
+
+    <div class="exam-subjects" id="internalOneList"></div>
+
+  </details>
+
+  <!-- INTERNAL 2 -->
+
+  <details
+    class="exam-details internal-two filter-item"
+    id="internalTwoDetails"
+  >
+
+    <summary>
+      <h3>INTERNAL EXAMINATION 2</h3>
+
+      <p>
+        Second internal examination question papers
+        for all five subjects.
+      </p>
+
+      <span class="exam-count">05 Question Papers</span>
+    </summary>
+
+    <div class="exam-subjects" id="internalTwoList"></div>
+
+  </details>
+
+  <!-- EXTERNAL -->
+
+  <details class="exam-details external">
+
+    <summary>
+      <h3>🎓 EXTERNAL EXAMINATION</h3>
+
+      <p>
+        Final examination preparation for all five subjects.
+      </p>
+
+      <span class="exam-count">Preparation Materials</span>
+    </summary>
+
+    <div class="file-panel">
+
+      <div class="no-results">
+        <strong>Coming Soon</strong>
+        External examination materials will be
+        available here soon.
+      </div>
+
+    </div>
+
+  </details>
+
+</section>
+
+<!-- ========================================
+     PRACTICE AND REVISION
+======================================== -->
+
+<section class="section" id="practice">
+
+  <h2 class="section-heading">🎯 Practice & Revision</h2>
+
+  <p class="section-subtitle">
+    Improve your knowledge and prepare for examinations.
+  </p>
+
+  <div class="coming-grid">
+
+    <div class="coming-card">
+      <div class="coming-icon">🎯</div>
+      <h3>Practice Sets</h3>
+      <p>Subject-wise practice questions.</p>
+      <span class="coming-badge">Coming Soon</span>
+    </div>
+
+    <div class="coming-card">
+      <div class="coming-icon">⭐</div>
+      <h3>Important Questions</h3>
+      <p>Important questions for all subjects.</p>
+      <span class="coming-badge">Coming Soon</span>
+    </div>
+
+    <div class="coming-card">
+      <div class="coming-icon">📄</div>
+      <h3>Previous Papers</h3>
+      <p>Previous three years' question papers.</p>
+      <span class="coming-badge">Coming Soon</span>
+    </div>
+
+    <div class="coming-card">
+      <div class="coming-icon">📐</div>
+      <h3>Formula Sheets</h3>
+      <p>Important formulas for quick revision.</p>
+      <span class="coming-badge">Coming Soon</span>
+    </div>
+
+    <div class="coming-card">
+      <div class="coming-icon">🧠</div>
+      <h3>Practice Tests</h3>
+      <p>Test your mathematics knowledge.</p>
+      <span class="coming-badge">Coming Soon</span>
+    </div>
+
   </div>
 
-  <div class="practice-item">
-    <strong>📄 Previous Papers</strong>
-    <span>Previous 3 years</span>
-    <small class="coming">Coming soon</small>
-  </div>
-
-  <div class="practice-item">
-    <strong>📐 Formula Sheets</strong>
-    <span>Quick revision</span>
-    <small class="coming">Coming soon</small>
-  </div>
-
-  <div class="practice-item full-width">
-    <strong>🧠 Practice Tests</strong>
-    <span>Test your mathematics knowledge</span>
-    <small class="coming">Coming soon</small>
-  </div>
-</div>
+</section>
 
 </main>
+</div>
 
-<footer>
-  <strong>MATHAVIX</strong>
+<!-- ========================================
+     FOOTER
+======================================== -->
+
+<footer class="footer">
+
+  <div class="footer-logo">MATHAVIX</div>
+
   <p>Master Mathematics. Build Your Future.</p>
+
   <p>Osmania University • M.Sc. Mathematics</p>
+
   <p>Semester 01</p>
+
+  <p>Learn • Practice • Achieve</p>
+
 </footer>
+
+<!-- ========================================
+     JAVASCRIPT
+     FILE DATA AND INTERACTIONS
+======================================== -->
 
 <script>
 
-// All files are in the main GitHub repository folder.
-// Do not move or upload them again.
+/* ==========================================
+   1. SUBJECT NOTES DATA
+========================================== */
 
 const subjects = [
+
   {
+    id: "abstract-algebra",
     name: "Abstract Algebra",
+    icon: "📘",
     color: "aa",
+    description: "4 Units • Complete Notes • Textbook",
+
     files: [
+
       "Abstract Algebra Unit 1.pdf",
+
       "Abstract Algebra Unit 2.pdf",
+
       "Abstract Algebra Unit 3.pdf",
+
       "Abstract Algebra Unit 4.pdf",
+
       "Abstract Algebra textBook.pdf",
+
       "Abstract_Algebra_Complete_Notes.pdf"
+
     ]
   },
+
   {
+    id: "mathematical-analysis",
     name: "Mathematical Analysis",
+    icon: "📗",
     color: "ma",
+    description: "4 Units • Complete Notes",
+
     files: [
+
       "Mathematical Analysis Complete Note.pdf",
+
       "Mathematical_Analysis_Unit_1.pdf",
+
       "Mathematical_Analysis_Unit_2.pdf",
+
       "Mathematical_Analysis_Unit_3.pdf",
+
       "Mathematical_Analysis_Unit_4.pdf"
+
     ]
   },
+
   {
+    id: "ordinary-differential-equations",
     name: "Ordinary Differential Equations",
+    icon: "📙",
     color: "ode",
+    description: "4 Units • Complete Notes",
+
     files: [
+
       "Ordinary Differential Equations Complete Note.pdf",
+
       "ODE_Unit_1.pdf",
+
       "ODE_Unit_2.pdf",
+
       "ODE_Unit_3.pdf",
+
       "ODE_Unit_4.pdf"
+
     ]
   },
+
   {
+    id: "numerical-analysis",
     name: "Numerical Analysis",
+    icon: "📕",
     color: "na",
+    description: "4 Units • Reference Textbook",
+
     files: [
+
       "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+
       "NA UNIT 1.pdf",
+
       "NA UNIT 2.pdf",
+
       "NA UNIT 3.pdf",
+
       "NA UNIT 4.pdf"
+
     ]
   },
+
   {
+    id: "elementary-number-theory",
     name: "Elementary Number Theory",
+    icon: "📚",
     color: "ent",
+    description: "4 Units • Complete Notes",
+
     files: [
+
       "Elementary Number Theory Complete Notes.pdf",
+
       "ENT_Unit_1.pdf",
+
       "ENT_Unit_2.pdf",
+
       "ENT_Unit_3.pdf",
+
       "ENT_Unit_4.pdf"
+
     ]
   }
+
 ];
+
+
+/* ==========================================
+   2. INTERNAL EXAMINATION 1 DATA
+========================================== */
 
 const internalOne = [
-  "Abstract Algebra 1st Internal.png",
-  "Mathematical Analysis 1st Internal.png",
-  "ODE 1st Internal.jpg",
-  "NA 1st Internal.jpg",
-  "ENT 1st Internal.jpg"
+
+  {
+    name: "Abstract Algebra",
+    file: "Abstract Algebra 1st Internal.png"
+  },
+
+  {
+    name: "Mathematical Analysis",
+    file: "Mathematical Analysis 1st Internal.png"
+  },
+
+  {
+    name: "Ordinary Differential Equations",
+    file: "ODE 1st Internal.jpg"
+  },
+
+  {
+    name: "Numerical Analysis",
+    file: "NA 1st Internal.jpg"
+  },
+
+  {
+    name: "Elementary Number Theory",
+    file: "ENT 1st Internal.jpg"
+  }
+
 ];
+
+
+/* ==========================================
+   3. INTERNAL EXAMINATION 2 DATA
+========================================== */
 
 const internalTwo = [
-  "Osmania University Paper I Abstract Algebra Internal II.pdf",
-  "Osmania University Paper II Mathematical Analysis Internal II.pdf",
-  "Osmania University Paper III Ordinary Differential Equations Internal II.pdf",
-  "Osmania University Paper IV Numerical Analysis Internal II.pdf",
-  "Osmania University Paper V Elementary Number Theory Internal II.pdf"
+
+  {
+    name: "Abstract Algebra",
+    file: "Osmania University Paper I Abstract Algebra Internal II.pdf"
+  },
+
+  {
+    name: "Mathematical Analysis",
+    file: "Osmania University Paper II Mathematical Analysis Internal II.pdf"
+  },
+
+  {
+    name: "Ordinary Differential Equations",
+    file: "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"
+  },
+
+  {
+    name: "Numerical Analysis",
+    file: "Osmania University Paper IV Numerical Analysis Internal II.pdf"
+  },
+
+  {
+    name: "Elementary Number Theory",
+    file: "Osmania University Paper V Elementary Number Theory Internal II.pdf"
+  }
+
 ];
 
-// Create a link to a file in the repository root.
+
+/* ==========================================
+   4. GET FILE URL
+========================================== */
+
+/*
+ All files are stored in the main repository folder.
+
+ encodeURIComponent safely handles spaces and
+ special characters in the file names.
+
+ Example:
+ Abstract Algebra Unit 1.pdf
+
+ becomes a valid URL for GitHub Pages.
+*/
+
+function getFileURL(filename) {
+
+  return "./" + encodeURIComponent(filename);
+
+}
+
+
+/* ==========================================
+   5. CREATE FILE LINK
+========================================== */
 
 function createFileLink(filename) {
+
   const link = document.createElement("a");
 
   link.className = "file-link";
-  link.href = encodeURIComponent(filename);
+
+  link.href = getFileURL(filename);
+
   link.target = "_blank";
-  link.rel = "noopener";
+
+  link.rel = "noopener noreferrer";
 
   const icon = document.createElement("span");
+
   icon.className = "file-icon";
-  icon.textContent = filename.endsWith(".pdf") ? "📄" : "🖼️";
+
+  icon.textContent =
+    /\.(png|jpg|jpeg|webp)$/i.test(filename)
+      ? "🖼️"
+      : "📄";
 
   const name = document.createElement("span");
+
+  name.className = "file-name";
+
   name.textContent = filename;
 
   const arrow = document.createElement("span");
-  arrow.className = "arrow";
+
+  arrow.className = "file-arrow";
+
   arrow.textContent = "↗";
 
-  link.append(icon, name, arrow);
+  link.appendChild(icon);
+
+  link.appendChild(name);
+
+  link.appendChild(arrow);
 
   return link;
+
 }
 
-// Display all subject notes.
 
-const notesContainer = document.getElementById("notesContainer");
+/* ==========================================
+   6. CREATE SUBJECT CARDS
+========================================== */
 
-subjects.forEach((subject, index) => {
-  const details = document.createElement("details");
+function renderSubjects() {
 
-  if (index === 0) {
-    details.open = true;
+  const grid = document.getElementById("subjectGrid");
+
+  grid.innerHTML = "";
+
+  subjects.forEach(subject => {
+
+    const details = document.createElement("details");
+
+    details.className =
+      "subject-card " + subject.color + " filter-item";
+
+    details.dataset.search = (
+      subject.name + " " +
+      subject.description + " " +
+      subject.files.join(" ")
+    ).toLowerCase();
+
+    const summary = document.createElement("summary");
+
+    const icon = document.createElement("div");
+
+    icon.className = "subject-icon";
+
+    icon.textContent = subject.icon;
+
+    const title = document.createElement("h3");
+
+    title.textContent = subject.name;
+
+    const description = document.createElement("p");
+
+    description.textContent = subject.description;
+
+    summary.appendChild(icon);
+
+    summary.appendChild(title);
+
+    summary.appendChild(description);
+
+    const panel = document.createElement("div");
+
+    panel.className = "file-panel";
+
+    const heading = document.createElement("div");
+
+    heading.className = "file-heading";
+
+    heading.textContent =
+      subject.files.length + " AVAILABLE FILES";
+
+    panel.appendChild(heading);
+
+    subject.files.forEach(filename => {
+
+      panel.appendChild(createFileLink(filename));
+
+    });
+
+    details.appendChild(summary);
+
+    details.appendChild(panel);
+
+    grid.appendChild(details);
+
+  });
+
+}
+
+
+/* ==========================================
+   7. CREATE EXAM SUBJECT LISTS
+========================================== */
+
+/*
+ Each examination initially shows only its
+ five subject names.
+
+ When the student taps a subject name,
+ its individual question paper appears.
+*/
+
+function renderExamSubjects(data, containerId) {
+
+  const container = document.getElementById(containerId);
+
+  container.innerHTML = "";
+
+  data.forEach((item, index) => {
+
+    const details = document.createElement("details");
+
+    details.className = "exam-subject filter-item";
+
+    details.dataset.search = (
+      item.name + " " + item.file
+    ).toLowerCase();
+
+    const summary = document.createElement("summary");
+
+    const title = document.createElement("span");
+
+    title.textContent =
+      (index + 1) + ". " + item.name;
+
+    summary.appendChild(title);
+
+    const paperPanel = document.createElement("div");
+
+    paperPanel.className = "exam-paper";
+
+    paperPanel.appendChild(
+      createFileLink(item.file)
+    );
+
+    details.appendChild(summary);
+
+    details.appendChild(paperPanel);
+
+    container.appendChild(details);
+
+  });
+
+}
+
+
+/* ==========================================
+   8. RENDER ALL SECTIONS
+========================================== */
+
+function initializeWebsite() {
+
+  renderSubjects();
+
+  renderExamSubjects(
+    internalOne,
+    "internalOneList"
+  );
+
+  renderExamSubjects(
+    internalTwo,
+    "internalTwoList"
+  );
+
+}
+
+
+/* ==========================================
+   9. SEARCH SYSTEM
+========================================== */
+
+/*
+ Search works across:
+ - Subject names
+ - Notes filenames
+ - Internal 1 papers
+ - Internal 2 papers
+
+ Matching subject sections are automatically
+ opened to show the relevant results.
+*/
+
+const searchInput =
+  document.getElementById("searchInput");
+
+const searchMessage =
+  document.getElementById("searchMessage");
+
+function searchWebsite() {
+
+  const query =
+    searchInput.value.trim().toLowerCase();
+
+  const items =
+    document.querySelectorAll(".filter-item");
+
+  let visibleCount = 0;
+
+  items.forEach(item => {
+
+    const ownMatch =
+      (item.dataset.search || "").includes(query);
+
+    const childItems =
+      item.querySelectorAll(".filter-item");
+
+    let childMatch = false;
+
+    childItems.forEach(child => {
+
+      if (
+        (child.dataset.search || "").includes(query)
+      ) {
+
+        childMatch = true;
+
+      }
+
+    });
+
+    const visible =
+      query === "" || ownMatch || childMatch;
+
+    item.style.display =
+      visible ? "" : "none";
+
+    if (query && visible) {
+
+      item.open = true;
+
+    }
+
+    if (visible && query) {
+
+      visibleCount++;
+
+    }
+
+  });
+
+  if (!query) {
+
+    searchMessage.textContent = "";
+
+    return;
+
   }
 
-  details.dataset.search = (
-    subject.name + " " + subject.files.join(" ")
-  ).toLowerCase();
+  if (visibleCount === 0) {
 
-  const summary = document.createElement("summary");
-  summary.textContent = subject.name + " (" + subject.files.length + " files)";
+    searchMessage.textContent =
+      "No matching notes or papers found.";
 
-  const list = document.createElement("div");
-  list.className = "file-list";
+  } else {
 
-  subject.files.forEach(filename => {
-    list.appendChild(createFileLink(filename));
+    searchMessage.textContent =
+      "Matching sections: " + visibleCount;
+
+  }
+
+}
+
+searchInput.addEventListener(
+  "input",
+  searchWebsite
+);
+
+
+/* ==========================================
+   10. RESET SEARCH
+========================================== */
+
+searchInput.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+
+    searchInput.value = "";
+
+    searchWebsite();
+
+    searchInput.blur();
+
+  }
+
+});
+
+
+/* ==========================================
+   11. INITIALIZE APPLICATION
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  initializeWebsite();
+
+});
+
+
+/* ==========================================
+   12. SERVICE WORKER
+========================================== */
+
+/*
+ Your existing service-worker.js can continue
+ to work separately. This registration keeps
+ the PWA feature available if the file exists.
+*/
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", function() {
+
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .catch(function(error) {
+
+        console.log(
+          "Service worker registration error:",
+          error
+        );
+
+      });
+
   });
 
-  details.append(summary, list);
-  notesContainer.appendChild(details);
-});
-
-// Display Internal Examination 1.
-
-const internalOneContainer = document.getElementById("internalOne");
-
-internalOne.forEach(filename => {
-  internalOneContainer.appendChild(createFileLink(filename));
-});
-
-// Display Internal Examination 2.
-
-const internalTwoContainer = document.getElementById("internalTwo");
-
-internalTwo.forEach(filename => {
-  internalTwoContainer.appendChild(createFileLink(filename));
-});
-
-// Search across notes and internal examination files.
-
-document.getElementById("searchBox").addEventListener("input", function() {
-  const query = this.value.toLowerCase().trim();
-
-  document.querySelectorAll("details").forEach(section => {
-    const matches = section.dataset.search.includes(query);
-
-    section.style.display = matches ? "" : "none";
-
-    if (query && matches) {
-      section.open = true;
-    }
-  });
-
-  document.querySelectorAll(
-    "#internalOne .file-link, #internalTwo .file-link"
-  ).forEach(link => {
-    link.style.display =
-      link.textContent.toLowerCase().includes(query) ? "" : "none";
-  });
-});
+}
 
 </script>
 
