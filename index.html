@@ -4,1541 +4,3108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B1428">
-<meta name="description" content="MATHAVIX - Osmania University M.Sc Mathematics Semester 1 Learning Portal">
-<title>MATHAVIX | M.Sc Mathematics Semester 01</title>
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="MATHAVIX - Master Mathematics. Build Your Future. OU M.Sc Mathematics study materials, speed maths, tests and revision.">
+<title>MATHAVIX | Master Mathematics</title>
 
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 
 <style>
-/* ==========================================
-   1. GLOBAL DESIGN
-========================================== */
+/* =========================================================
+   MATHAVIX - COMPLETE WEBSITE
+   Main theme: Navy, Gold and Premium Mathematics Design
+========================================================= */
 
 :root {
-  --background: #0B1428;
-  --background-light: #13213A;
-  --card: #172746;
-  --gold: #E8C66A;
-  --gold-light: #F7D77E;
-  --white: #FFFFFF;
-  --muted: #B8C5D9;
-  --border: #344968;
-  --success: #54C58B;
-  --danger: #FF8292;
+    --bg: #080d19;
+    --panel: #101a2d;
+    --panel2: #15223a;
+    --panel3: #1b2b45;
+    --text: #f3f5fa;
+    --muted: #aab5c8;
+    --gold: #d4af37;
+    --gold2: #f4d675;
+    --border: rgba(212,175,55,.25);
+    --success: #35c98a;
+    --danger: #ff6b75;
+    --blue: #4b9dff;
+    --purple: #ad82ff;
+    --orange: #ffad55;
+    --radius: 17px;
+    --shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+body.light {
+    --bg: #f2f5fb;
+    --panel: #ffffff;
+    --panel2: #e9eef7;
+    --panel3: #dce5f2;
+    --text: #172238;
+    --muted: #59677e;
+    --gold: #a77b08;
+    --gold2: #c49312;
+    --border: rgba(167,123,8,.25);
+    --shadow: 0 10px 28px rgba(20,35,60,.09);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--background);
-  color: var(--white);
-  line-height: 1.6;
-  min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    transition: background .25s, color .25s;
 }
 
-button,
-input {
-  font-family: inherit;
+button, input, select, textarea {
+    font: inherit;
 }
 
 button {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 a {
-  color: inherit;
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
 
 .container {
-  width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 0 15px;
+    width: min(1180px, 94%);
+    margin: auto;
 }
 
-.hidden {
-  display: none !important;
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,25,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
 }
 
-/* ==========================================
-   2. HEADER
-========================================== */
-
-.header {
-  background: #0B1428;
-  border-bottom: 1px solid var(--border);
-  padding: 17px 15px;
-  position: relative;
+body.light .topbar {
+    background: rgba(255,255,255,.95);
 }
 
-.header-inner {
-  max-width: 1000px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.nav {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
 }
 
-.logo {
-  color: var(--gold);
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 4px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--gold2);
 }
 
-.header-label {
-  color: var(--muted);
-  font-size: 11px;
-  text-align: right;
+.brand-symbol {
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: linear-gradient(145deg,var(--panel2),var(--panel));
 }
 
-/* ==========================================
-   3. HERO / SEMESTER HEADING
-========================================== */
+.nav-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 10px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0 0 12px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-radius: 8px;
+}
+
+.nav-links a:hover {
+    background: var(--panel2);
+    color: var(--gold2);
+}
 
 .hero {
-  margin: 22px auto;
-  max-width: 970px;
-  padding: 38px 15px;
-  text-align: center;
-  border-radius: 23px;
-  background: linear-gradient(
-    140deg,
-    #172746,
-    #243C63,
-    #172746
-  );
-  border: 1px solid #52668B;
-  box-shadow: 0 12px 35px #0004;
-  position: relative;
-  overflow: hidden;
+    padding: 58px 0 35px;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: #E8C66A12;
-  top: -90px;
-  right: -60px;
+.hero-box {
+    padding: 45px 30px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background:
+      radial-gradient(circle at 85% 15%,rgba(212,175,55,.15),transparent 32%),
+      linear-gradient(135deg,var(--panel),var(--panel2));
+    box-shadow: var(--shadow);
+    text-align: center;
+    overflow: hidden;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: #E8C66A10;
-  bottom: -90px;
-  left: -50px;
+.hero-badge {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: var(--gold2);
+    background: rgba(212,175,55,.08);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 17px;
 }
 
-.university {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 4px;
-}
-
-.semester-title {
-  color: var(--gold-light);
-  font-size: clamp(38px, 9vw, 64px);
-  font-weight: 900;
-  letter-spacing: 2px;
-  line-height: 1.2;
-  margin: 12px 0;
-  text-shadow: 0 4px 15px #0007;
+.hero h1 {
+    font-size: clamp(35px,7vw,65px);
+    letter-spacing: 2px;
+    color: var(--gold2);
+    line-height: 1.1;
 }
 
 .hero h2 {
-  font-size: clamp(17px, 4vw, 24px);
-  letter-spacing: 2px;
-  margin-top: 8px;
+    font-size: clamp(17px,3vw,25px);
+    margin-top: 13px;
 }
 
-.hero-description {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 12px;
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 12px auto 22px;
 }
 
-/* ==========================================
-   4. STATISTICS
-========================================== */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  max-width: 970px;
-  margin: 18px auto 28px;
+.gold-btn {
+    background: linear-gradient(135deg,var(--gold),var(--gold2));
+    color: #17130a;
+    border: 0;
+    border-radius: 11px;
+    padding: 12px 19px;
+    font-weight: 800;
+    display: inline-block;
 }
 
-.stat-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 15px 5px;
-  text-align: center;
+.gold-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
 }
 
-.stat-card strong {
-  display: block;
-  font-size: 25px;
-  color: var(--gold);
+.secondary-btn {
+    background: var(--panel3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 15px;
 }
-
-.stat-card span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* ==========================================
-   5. SECTION HEADINGS
-========================================== */
 
 .section {
-  margin: 30px 0;
+    padding: 28px 0;
+    scroll-margin-top: 110px;
 }
 
 .section-heading {
-  font-size: 22px;
-  color: var(--gold);
-  margin-bottom: 5px;
+    margin-bottom: 18px;
 }
 
-.section-subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 16px;
+.section-heading h2 {
+    font-size: clamp(22px,4vw,30px);
+    color: var(--gold2);
 }
 
-/* ==========================================
-   6. SEARCH
-========================================== */
-
-.search-wrapper {
-  margin: 15px 0 20px;
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.search-input {
-  width: 100%;
-  padding: 15px 16px;
-  background: #172746;
-  border: 1px solid #52668B;
-  border-radius: 12px;
-  color: white;
-  font-size: 14px;
-  outline: none;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
 }
 
-.search-input::placeholder {
-  color: #AAB8CC;
+.grid.two {
+    grid-template-columns: repeat(2,minmax(0,1fr));
 }
 
-.search-input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px #E8C66A20;
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 19px;
+    box-shadow: var(--shadow);
+    min-width: 0;
 }
 
-.search-message {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 8px;
-  min-height: 18px;
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
 }
 
-/* ==========================================
-   7. SUBJECT CARDS
-========================================== */
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+}
 
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
+.feature-card {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: transform .2s,border-color .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.feature-icon {
+    font-size: 29px;
+}
+
+.feature-card a {
+    margin-top: auto;
+    color: var(--gold2);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--gold2);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 13px 0;
+}
+
+.field {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 11px 12px;
+    min-width: 0;
+    width: 100%;
+}
+
+.toolbar .field {
+    flex: 1;
+    min-width: 170px;
+}
+
+.field::placeholder {
+    color: var(--muted);
 }
 
 .subject-card {
-  border-radius: 15px;
-  border: 1px solid #FFFFFF20;
-  overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid var(--subject-color,var(--gold));
 }
 
-.subject-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px #0004;
+.subject-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
 }
 
-.subject-card summary {
-  padding: 19px 15px;
-  list-style: none;
-  cursor: pointer;
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
+.subject-title button {
+    background: transparent;
+    border: 0;
+    color: var(--gold2);
+    font-weight: bold;
+    text-align: left;
 }
 
-.subject-card summary::-webkit-details-marker {
-  display: none;
+.file-list {
+    display: none;
+    padding-top: 13px;
 }
 
-.subject-card summary::after {
-  content: "+";
-  position: absolute;
-  right: 15px;
-  top: 14px;
-  font-size: 25px;
-  color: white;
+.file-list.open {
+    display: block;
 }
 
-.subject-card[open] summary::after {
-  content: "−";
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
 }
 
-.subject-icon {
-  font-size: 27px;
-  margin-bottom: 7px;
+.file-item a {
+    color: var(--gold2);
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-.subject-card h3 {
-  font-size: 16px;
-  line-height: 1.4;
-  padding-right: 15px;
+.file-item span {
+    overflow-wrap: anywhere;
 }
 
-.subject-card p {
-  font-size: 11px;
-  margin-top: 6px;
-  color: #FFFFFFD9;
-}
-
-.subject-card.aa {
-  background: #244C83;
-}
-
-.subject-card.ma {
-  background: #176B60;
-}
-
-.subject-card.ode {
-  background: #65418C;
-}
-
-.subject-card.na {
-  background: #985522;
-}
-
-.subject-card.ent {
-  background: #245D91;
-}
-
-/* ==========================================
-   8. PDF FILE LIST
-========================================== */
-
-.file-panel {
-  padding: 10px;
-  background: #101D34;
-}
-
-.file-heading {
-  color: var(--gold);
-  font-size: 12px;
-  padding: 5px 3px 9px;
-  font-weight: bold;
-}
-
-.file-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: white;
-  background: #223653;
-  padding: 13px 11px;
-  margin: 8px 0;
-  border: 1px solid #FFFFFF12;
-  border-radius: 10px;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-  transition: background 0.2s;
-}
-
-.file-link:hover {
-  background: #304A70;
-}
-
-.file-icon {
-  font-size: 19px;
-  flex-shrink: 0;
-}
-
-.file-name {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-
-.file-arrow {
-  color: var(--gold);
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.file-count {
-  color: var(--muted);
-  font-size: 11px;
-  padding: 5px;
-}
-
-/* ==========================================
-   9. EXAMINATION CARDS
-========================================== */
-
-.exam-details {
-  border-radius: 16px;
-  overflow: hidden;
-  margin: 14px 0;
-  border: 1px solid #FFFFFF20;
-}
-
-.exam-details > summary {
-  padding: 21px 17px;
-  list-style: none;
-  cursor: pointer;
-  position: relative;
-}
-
-.exam-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-.exam-details > summary::after {
-  content: "+";
-  position: absolute;
-  right: 18px;
-  top: 19px;
-  font-size: 25px;
-}
-
-.exam-details[open] > summary::after {
-  content: "−";
-}
-
-.exam-details h3 {
-  font-size: 17px;
-  padding-right: 25px;
-}
-
-.exam-details p {
-  font-size: 12px;
-  color: #FFFFFFD9;
-  margin-top: 5px;
-}
-
-.exam-count {
-  display: inline-block;
-  margin-top: 10px;
-  background: #FFFFFF25;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-.internal-one {
-  background: #8B3548;
-}
-
-.internal-two {
-  background: #386B48;
-}
-
-.external {
-  background: #344C75;
-}
-
-/* ==========================================
-   10. SUBJECT NAMES INSIDE EXAM SECTIONS
-========================================== */
-
-.exam-subjects {
-  padding: 12px;
-  background: #101D34;
-}
-
-.exam-subject {
-  border-radius: 10px;
-  background: #223653;
-  margin: 9px 0;
-  overflow: hidden;
-}
-
-.exam-subject summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 14px 12px;
-  font-size: 13px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.exam-subject summary::-webkit-details-marker {
-  display: none;
-}
-
-.exam-subject summary::after {
-  content: "＋";
-  color: var(--gold);
-  font-size: 18px;
-}
-
-.exam-subject[open] summary::after {
-  content: "−";
-}
-
-.exam-paper {
-  padding: 0 10px 10px;
-}
-
-.exam-paper .file-link {
-  margin: 0;
-}
-
-/* ==========================================
-   11. COMING SOON SECTIONS
-========================================== */
-
-.coming-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.coming-card {
-  background: #202D46;
-  border: 1px solid #3A4C69;
-  border-radius: 14px;
-  padding: 17px 13px;
-  min-height: 125px;
-}
-
-.coming-card .coming-icon {
-  font-size: 25px;
-  margin-bottom: 8px;
-}
-
-.coming-card h3 {
-  font-size: 14px;
-}
-
-.coming-card p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.coming-badge {
-  display: inline-block;
-  color: var(--gold);
-  background: #E8C66A18;
-  padding: 4px 9px;
-  font-size: 10px;
-  border-radius: 20px;
-  margin-top: 9px;
-}
-
-/* ==========================================
-   12. NO SEARCH RESULTS
-========================================== */
-
-.no-results {
-  text-align: center;
-  padding: 25px 15px;
-  background: #172746;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: var(--muted);
-  margin-top: 12px;
-  font-size: 13px;
-}
-
-.no-results strong {
-  display: block;
-  color: var(--gold);
-  margin-bottom: 5px;
-}
-
-/* ==========================================
-   13. FOOTER
-========================================== */
-
-.footer {
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid var(--border);
-  margin-top: 40px;
-}
-
-.footer-logo {
-  color: var(--gold);
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-.footer p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 6px;
-}
-
-/* ==========================================
-   14. MOBILE RESPONSIVE DESIGN
-========================================== */
-
-@media (max-width: 480px) {
-  .container {
-    padding: 0 12px;
-  }
-
-  .header {
-    padding: 14px 12px;
-  }
-
-  .logo {
-    font-size: 25px;
-  }
-
-  .hero {
-    margin: 16px 12px;
-    padding: 32px 10px;
-  }
-
-  .semester-title {
-    letter-spacing: 1px;
-  }
-
-  .subject-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .subject-card summary {
-    min-height: 150px;
-    padding: 14px 10px;
-  }
-
-  .subject-card h3 {
-    font-size: 14px;
-  }
-
-  .subject-card p {
+.tag {
+    display: inline-block;
+    background: var(--panel3);
+    color: var(--muted);
+    border-radius: 20px;
+    padding: 3px 9px;
     font-size: 10px;
-  }
-
-  .stats {
-    margin-left: 12px;
-    margin-right: 12px;
-    gap: 7px;
-  }
-
-  .stat-card strong {
-    font-size: 22px;
-  }
-
-  .section-heading {
-    font-size: 20px;
-  }
-
-  .coming-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
-@media (max-width: 330px) {
-  .subject-grid,
-  .coming-grid {
-    grid-template-columns: 1fr;
-  }
+.lesson {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: var(--panel);
 }
 
-/* ==========================================
-   15. ACCESSIBILITY
-========================================== */
-
-summary:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+.lesson h3 {
+    color: var(--gold2);
+    margin-bottom: 7px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
+.lesson p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.lesson .example {
+    margin-top: 9px;
+    padding: 10px;
+    background: var(--panel2);
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.lesson button {
+    margin-top: 10px;
+}
+
+.answer {
+    display: none;
+    padding: 10px;
+    color: var(--success);
+    background: var(--panel2);
+    border-radius: 8px;
+    margin-top: 9px;
+}
+
+.answer.show {
+    display: block;
+}
+
+.question-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.question-card h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.option {
+    display: block;
+    background: var(--panel2);
+    padding: 11px;
+    margin: 7px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.option:hover {
+    border-color: var(--gold);
+}
+
+.option input {
+    margin-right: 8px;
+}
+
+.result-panel {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.progress-track {
+    background: var(--panel3);
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 9px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--gold),var(--success));
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th,td {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--gold2);
+}
+
+.formula {
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.formula strong {
+    color: var(--gold2);
+}
+
+.formula code {
+    display: block;
+    color: var(--text);
+    background: var(--panel2);
+    padding: 9px;
+    margin: 8px 0;
+    border-radius: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.badge {
+    color: var(--gold2);
+    font-size: 11px;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.action-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.action-row button {
+    flex: 0 0 auto;
+}
+
+.notice {
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(212,175,55,.08);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+footer {
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer strong {
+    color: var(--gold2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .nav-links {
+        gap: 2px;
+    }
+}
+
+@media(max-width:600px) {
+    .nav {
+        min-height: 62px;
+    }
+    .brand {
+        font-size: 19px;
+    }
+    .brand-symbol {
+        width: 36px;
+        height: 36px;
+    }
+    .menu-btn {
+        display: inline-block;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        padding: 8px 0 14px;
+    }
+    .nav-links.show {
+        display: flex;
+    }
+    .nav-links a {
+        padding: 10px;
+        font-size: 14px;
+    }
+    .hero {
+        padding-top: 25px;
+    }
+    .hero-box {
+        padding: 35px 17px;
+    }
+    .grid,.grid.two {
+        grid-template-columns: 1fr;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .card {
+        padding: 15px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ========================================
-     HEADER
-======================================== -->
+<header class="topbar">
+    <div class="container">
+        <div class="nav">
+            <a class="brand" href="#home">
+                <span class="brand-symbol">∑</span>
+                <span>MATHAVIX</span>
+            </a>
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="Change theme">☀️</button>
+                <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
 
-<header class="header">
-  <div class="header-inner">
-    <div>
-      <div class="logo">MATHAVIX</div>
-      <div class="tagline">Mathematics Learning Portal</div>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#materials">Study Materials</a>
+            <a href="#speedmaths">Speed Maths</a>
+            <a href="#library">Maths Library</a>
+            <a href="#tests">Test Series</a>
+            <a href="#formulas">Formula Bank</a>
+            <a href="#challenge">Daily Challenge</a>
+            <a href="#exam">Exam Preparation</a>
+            <a href="#practice">Practice Zone</a>
+            <a href="#revision">Revision</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#planner">Study Planner</a>
+            <a href="#bookmarks">Bookmarks</a>
+            <a href="#performance">My Performance</a>
+        </nav>
     </div>
-
-    <div class="header-label">
-      OSMANIA UNIVERSITY<br>
-      <strong>2026–27</strong>
-    </div>
-  </div>
 </header>
-
-<!-- ========================================
-     SEMESTER HERO
-======================================== -->
-
-<div class="container">
-
-<section class="hero">
-  <div class="university">OSMANIA UNIVERSITY</div>
-
-  <h1 class="semester-title">SEMESTER 01</h1>
-
-  <h2>M.Sc. MATHEMATICS</h2>
-
-  <p class="hero-description">
-    Master Mathematics. Build Your Future.
-  </p>
-</section>
-
-<!-- ========================================
-     STATISTICS
-======================================== -->
-
-<div class="stats">
-
-  <div class="stat-card">
-    <strong>05</strong>
-    <span>Subjects</span>
-  </div>
-
-  <div class="stat-card">
-    <strong>26</strong>
-    <span>Notes Files</span>
-  </div>
-
-  <div class="stat-card">
-    <strong>10</strong>
-    <span>Internal Papers</span>
-  </div>
-
-</div>
 
 <main>
 
-<!-- ========================================
-     STUDY MATERIALS
-======================================== -->
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-box">
+            <span class="hero-badge">YOUR MATHEMATICS LEARNING PLATFORM</span>
+            <h1>MATHAVIX</h1>
+            <h2>Master Mathematics. Build Your Future.</h2>
+            <p>
+                Your learning space for OU M.Sc Mathematics.
+                Study notes, understand concepts, practise questions,
+                improve calculation speed and prepare for examinations.
+            </p>
+            <a href="#materials" class="gold-btn">Explore Study Materials</a>
+        </div>
 
-<section class="section" id="study-materials">
-
-  <h2 class="section-heading">📚 Study Materials</h2>
-
-  <p class="section-subtitle">
-    Choose your subject to access complete notes,
-    textbooks and unit-wise materials.
-  </p>
-
-  <div class="search-wrapper">
-
-    <input
-      type="search"
-      id="searchInput"
-      class="search-input"
-      placeholder="🔍 Search notes or question papers..."
-      autocomplete="off"
-      aria-label="Search notes and examination papers"
-    >
-
-    <div
-      id="searchMessage"
-      class="search-message"
-      aria-live="polite"
-    ></div>
-
-  </div>
-
-  <div class="subject-grid" id="subjectGrid"></div>
-
-</section>
-
-<!-- ========================================
-     INTERNAL EXAMINATIONS
-======================================== -->
-
-<section class="section" id="examinations">
-
-  <h2 class="section-heading">📝 Examination Preparation</h2>
-
-  <p class="section-subtitle">
-    Select an examination, then select a subject
-    to open its question paper.
-  </p>
-
-  <!-- INTERNAL 1 -->
-
-  <details
-    class="exam-details internal-one filter-item"
-    id="internalOneDetails"
-  >
-
-    <summary>
-      <h3>INTERNAL EXAMINATION 1</h3>
-
-      <p>
-        First internal examination question papers
-        for all five subjects.
-      </p>
-
-      <span class="exam-count">05 Question Papers</span>
-    </summary>
-
-    <div class="exam-subjects" id="internalOneList"></div>
-
-  </details>
-
-  <!-- INTERNAL 2 -->
-
-  <details
-    class="exam-details internal-two filter-item"
-    id="internalTwoDetails"
-  >
-
-    <summary>
-      <h3>INTERNAL EXAMINATION 2</h3>
-
-      <p>
-        Second internal examination question papers
-        for all five subjects.
-      </p>
-
-      <span class="exam-count">05 Question Papers</span>
-    </summary>
-
-    <div class="exam-subjects" id="internalTwoList"></div>
-
-  </details>
-
-  <!-- EXTERNAL -->
-
-  <details class="exam-details external">
-
-    <summary>
-      <h3>🎓 EXTERNAL EXAMINATION</h3>
-
-      <p>
-        Final examination preparation for all five subjects.
-      </p>
-
-      <span class="exam-count">Preparation Materials</span>
-    </summary>
-
-    <div class="file-panel">
-
-      <div class="no-results">
-        <strong>Coming Soon</strong>
-        External examination materials will be
-        available here soon.
-      </div>
-
+        <div class="stats-grid">
+            <div class="stat">
+                <strong id="statTests">0</strong>
+                <span>Tests Completed</span>
+            </div>
+            <div class="stat">
+                <strong id="statScore">0%</strong>
+                <span>Average Score</span>
+            </div>
+            <div class="stat">
+                <strong id="statLessons">0</strong>
+                <span>Lessons Viewed</span>
+            </div>
+            <div class="stat">
+                <strong id="statBookmarks">0</strong>
+                <span>Bookmarks</span>
+            </div>
+        </div>
     </div>
-
-  </details>
-
 </section>
 
-<!-- ========================================
-     PRACTICE AND REVISION
-======================================== -->
+<!-- QUICK ACCESS -->
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Explore MATHAVIX</h2>
+            <p>Choose a section and start learning.</p>
+        </div>
 
+        <div class="grid">
+            <a class="card feature-card" href="#materials">
+                <span class="feature-icon">📚</span>
+                <h3>Study Materials</h3>
+                <p>Subject-wise notes and internal examination papers.</p>
+                <span>Open section →</span>
+            </a>
+
+            <a class="card feature-card" href="#speedmaths">
+                <span class="feature-icon">⚡</span>
+                <h3>Speed Maths</h3>
+                <p>Calculation shortcuts, examples and practice.</p>
+                <span>Start learning →</span>
+            </a>
+
+            <a class="card feature-card" href="#library">
+                <span class="feature-icon">📖</span>
+                <h3>Mathematics Library</h3>
+                <p>Concept explanations and topic-wise learning.</p>
+                <span>Explore library →</span>
+            </a>
+
+            <a class="card feature-card" href="#tests">
+                <span class="feature-icon">📝</span>
+                <h3>Online Test Series</h3>
+                <p>MCQs, timed tests, scoring and answer review.</p>
+                <span>Take a test →</span>
+            </a>
+
+            <a class="card feature-card" href="#formulas">
+                <span class="feature-icon">∑</span>
+                <h3>Formula Bank</h3>
+                <p>Search important mathematics formulas.</p>
+                <span>View formulas →</span>
+            </a>
+
+            <a class="card feature-card" href="#performance">
+                <span class="feature-icon">📊</span>
+                <h3>My Performance</h3>
+                <p>Check your test history and learning progress.</p>
+                <span>View progress →</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- STUDY MATERIALS -->
+<section class="section" id="materials">
+    <div class="container">
+        <div class="section-heading">
+            <h2>📚 Study Materials</h2>
+            <p>Choose a subject to view its available files.</p>
+        </div>
+
+        <div class="toolbar">
+            <input class="field" id="fileSearch" placeholder="Search subject or file..." oninput="filterFiles()">
+        </div>
+
+        <div class="grid" id="subjectGrid"></div>
+
+        <div class="notice">
+            Files open from your GitHub Pages website. If a file does not open,
+            check that its name and extension in GitHub match the link exactly.
+        </div>
+    </div>
+</section>
+
+<!-- SPEED MATHS -->
+<section class="section" id="speedmaths">
+    <div class="container">
+        <div class="section-heading">
+            <h2>⚡ Speed Maths Academy</h2>
+            <p>Learn calculation techniques through short lessons and examples.</p>
+        </div>
+
+        <div class="toolbar">
+            <input class="field" id="speedSearch" placeholder="Search speed maths lessons..." oninput="renderSpeedLessons()">
+        </div>
+
+        <div id="speedLessons"></div>
+
+        <div class="card">
+            <h3>Quick Calculation Practice</h3>
+            <p id="quickQuestion">Press Start to get a question.</p>
+            <div class="toolbar">
+                <input class="field" id="quickAnswer" type="number" placeholder="Enter your answer">
+                <button class="gold-btn" onclick="checkQuick()">Check</button>
+                <button class="secondary-btn" onclick="newQuick()">New Question</button>
+            </div>
+            <div id="quickFeedback" class="small"></div>
+        </div>
+    </div>
+</section>
+
+<!-- MATHEMATICS LIBRARY -->
+<section class="section" id="library">
+    <div class="container">
+        <div class="section-heading">
+            <h2>📖 Mathematics Library</h2>
+            <p>Concept-based learning with simple explanations and examples.</p>
+        </div>
+
+        <div class="toolbar">
+            <input class="field" id="librarySearch" placeholder="Search topics..." oninput="renderLibrary()">
+        </div>
+
+        <div id="libraryContent"></div>
+    </div>
+</section>
+
+<!-- TEST SERIES -->
+<section class="section" id="tests">
+    <div class="container">
+        <div class="section-heading">
+            <h2>📝 Online Test Series</h2>
+            <p>Practise mathematics MCQs, submit your answers and review results.</p>
+        </div>
+
+        <div class="grid two">
+            <div class="card">
+                <h3>Choose a Test</h3>
+                <p>Select a subject-based practice test.</p>
+                <div class="toolbar">
+                    <select class="field" id="testSubject">
+                        <option value="all">Mixed Mathematics</option>
+                        <option value="algebra">Abstract Algebra</option>
+                        <option value="analysis">Mathematical Analysis</option>
+                        <option value="ode">Differential Equations</option>
+                        <option value="numerical">Numerical Analysis</option>
+                        <option value="number">Number Theory</option>
+                    </select>
+                </div>
+                <div class="toolbar">
+                    <select class="field" id="testDuration">
+                        <option value="10">10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="20">20 minutes</option>
+                    </select>
+                </div>
+                <button class="gold-btn" onclick="startTest()">Start Test</button>
+            </div>
+
+            <div class="card">
+                <h3>Test Instructions</h3>
+                <p>1. Select one answer for each question.</p>
+                <p>2. Submit before the timer ends.</p>
+                <p>3. Each correct answer gives one mark.</p>
+                <p>4. Incorrect answers do not receive marks.</p>
+                <p>5. Review your answers after submission.</p>
+                <div class="notice">
+                    These are practice questions for learning.
+                    They are not an official OU examination paper.
+                </div>
+            </div>
+        </div>
+
+        <div id="testArea" class="hidden">
+            <div class="card">
+                <div class="subject-title">
+                    <h3 id="testHeading">Practice Test</h3>
+                    <span class="badge" id="timer">10:00</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="testProgress"></div>
+                </div>
+                <div id="testQuestions"></div>
+                <button class="gold-btn" onclick="submitTest()">Submit Test</button>
+            </div>
+        </div>
+
+        <div id="testResult"></div>
+    </div>
+</section>
+
+<!-- FORMULA BANK -->
+<section class="section" id="formulas">
+    <div class="container">
+        <div class="section-heading">
+            <h2>∑ Formula Bank</h2>
+            <p>Search formulas and copy them for your revision.</p>
+        </div>
+
+        <div class="toolbar">
+            <input class="field" id="formulaSearch" placeholder="Search formula..." oninput="renderFormulas()">
+            <select class="field" id="formulaCategory" onchange="renderFormulas()">
+                <option value="all">All Subjects</option>
+                <option value="algebra">Algebra</option>
+                <option value="analysis">Analysis</option>
+                <option value="ode">Differential Equations</option>
+                <option value="numerical">Numerical Analysis</option>
+                <option value="number">Number Theory</option>
+                <option value="general">General Mathematics</option>
+            </select>
+        </div>
+
+        <div id="formulaList"></div>
+    </div>
+</section>
+
+<!-- DAILY CHALLENGE -->
+<section class="section" id="challenge">
+    <div class="container">
+        <div class="section-heading">
+            <h2>🎯 Daily Maths Challenge</h2>
+            <p>A new daily practice question based on the date.</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">DAILY CHALLENGE</span>
+            <h3 id="dailyDate" style="margin-top:12px"></h3>
+            <p id="dailyQuestion" style="margin:12px 0"></p>
+            <div class="toolbar">
+                <input class="field" id="dailyAnswer" placeholder="Your answer">
+                <button class="gold-btn" onclick="checkDaily()">Submit Answer</button>
+            </div>
+            <div id="dailyResult"></div>
+            <button class="secondary-btn" onclick="showDailyHint()">Show Hint</button>
+            <div id="dailyHint" class="small"></div>
+        </div>
+    </div>
+</section>
+
+<!-- EXAM PREPARATION -->
+<section class="section" id="exam">
+    <div class="container">
+        <div class="section-heading">
+            <h2>🎓 Exam Preparation Centre</h2>
+            <p>Prepare for internal and external examinations with a clear plan.</p>
+        </div>
+
+        <div class="grid two">
+            <div class="card">
+                <h3>Internal Examination Preparation</h3>
+                <p>Use the available subject-wise internal examination papers.</p>
+                <ul style="padding-left:20px;margin-top:10px;color:var(--muted);font-size:14px">
+                    <li>Revise class notes and definitions.</li>
+                    <li>Practise objective questions.</li>
+                    <li>Review important theorems.</li>
+                    <li>Write short answers without looking at notes.</li>
+                    <li>Attempt a timed practice test.</li>
+                </ul>
+                <a href="#materials" class="gold-btn" style="margin-top:14px">Open Internal Papers</a>
+            </div>
+
+            <div class="card">
+                <h3>External Examination Preparation</h3>
+                <p>Build a complete revision routine for semester examinations.</p>
+                <ul style="padding-left:20px;margin-top:10px;color:var(--muted);font-size:14px">
+                    <li>Understand every unit's main concepts.</li>
+                    <li>Practise theorem statements and proofs.</li>
+                    <li>Solve previous examination questions.</li>
+                    <li>Prepare a formula and definition notebook.</li>
+                    <li>Practise full-length mock examinations.</li>
+                </ul>
+                <span class="badge">External resources: Coming Soon</span>
+            </div>
+        </div>
+
+        <div class="grid" style="margin-top:15px">
+            <div class="card">
+                <h3>Important Questions</h3>
+                <p>Topic-wise important questions will be added here.</p>
+                <span class="badge">Coming Soon</span>
+            </div>
+            <div class="card">
+                <h3>Previous External Papers</h3>
+                <p>Previous semester examination papers.</p>
+                <span class="badge">Coming Soon</span>
+            </div>
+            <div class="card">
+                <h3>Revision Sheets</h3>
+                <p>Quick revision notes and topic summaries.</p>
+                <span class="badge">Coming Soon</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRACTICE ZONE -->
 <section class="section" id="practice">
+    <div class="container">
+        <div class="section-heading">
+            <h2>✍️ Practice Zone</h2>
+            <p>Try short mathematics problems and check your answers.</p>
+        </div>
 
-  <h2 class="section-heading">🎯 Practice & Revision</h2>
+        <div class="card">
+            <h3>Random Practice Question</h3>
+            <p id="practiceQuestion">Click the button to generate a question.</p>
+            <div class="toolbar">
+                <input class="field" id="practiceAnswer" placeholder="Enter answer">
+                <button class="gold-btn" onclick="checkPractice()">Check Answer</button>
+                <button class="secondary-btn" onclick="newPractice()">New Question</button>
+            </div>
+            <div id="practiceFeedback"></div>
+        </div>
 
-  <p class="section-subtitle">
-    Improve your knowledge and prepare for examinations.
-  </p>
-
-  <div class="coming-grid">
-
-    <div class="coming-card">
-      <div class="coming-icon">🎯</div>
-      <h3>Practice Sets</h3>
-      <p>Subject-wise practice questions.</p>
-      <span class="coming-badge">Coming Soon</span>
+        <div class="grid two" style="margin-top:15px">
+            <div class="card">
+                <h3>Algebra Practice</h3>
+                <p>Practise equations, factorisation and basic algebra.</p>
+                <button class="secondary-btn" onclick="makePractice('algebra')">Generate Algebra Question</button>
+            </div>
+            <div class="card">
+                <h3>Number Practice</h3>
+                <p>Practise divisibility, prime numbers and arithmetic.</p>
+                <button class="secondary-btn" onclick="makePractice('number')">Generate Number Question</button>
+            </div>
+        </div>
     </div>
+</section>
 
-    <div class="coming-card">
-      <div class="coming-icon">⭐</div>
-      <h3>Important Questions</h3>
-      <p>Important questions for all subjects.</p>
-      <span class="coming-badge">Coming Soon</span>
+<!-- REVISION CENTRE -->
+<section class="section" id="revision">
+    <div class="container">
+        <div class="section-heading">
+            <h2>🔁 Revision Centre</h2>
+            <p>Organise the topics you need to revise.</p>
+        </div>
+
+        <div class="card">
+            <h3>Add a Revision Topic</h3>
+            <div class="toolbar">
+                <input class="field" id="revisionInput" placeholder="Enter topic or theorem">
+                <button class="gold-btn" onclick="addRevision()">Add Topic</button>
+            </div>
+            <div id="revisionList"></div>
+        </div>
     </div>
+</section>
 
-    <div class="coming-card">
-      <div class="coming-icon">📄</div>
-      <h3>Previous Papers</h3>
-      <p>Previous three years' question papers.</p>
-      <span class="coming-badge">Coming Soon</span>
+<!-- CALCULATOR -->
+<section class="section" id="calculator">
+    <div class="container">
+        <div class="section-heading">
+            <h2>🧮 Scientific Calculator</h2>
+            <p>Perform basic calculations and common scientific operations.</p>
+        </div>
+
+        <div class="card" style="max-width:480px">
+            <input class="field" id="calcDisplay" value="0" readonly style="font-size:25px;text-align:right;margin-bottom:12px">
+            <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+                <button class="secondary-btn" onclick="calcClear()">AC</button>
+                <button class="secondary-btn" onclick="calcAppend('(')">(</button>
+                <button class="secondary-btn" onclick="calcAppend(')')">)</button>
+                <button class="secondary-btn" onclick="calcAppend('/')">÷</button>
+
+                <button class="secondary-btn" onclick="calcAppend('7')">7</button>
+                <button class="secondary-btn" onclick="calcAppend('8')">8</button>
+                <button class="secondary-btn" onclick="calcAppend('9')">9</button>
+                <button class="secondary-btn" onclick="calcAppend('*')">×</button>
+
+                <button class="secondary-btn" onclick="calcAppend('4')">4</button>
+                <button class="secondary-btn" onclick="calcAppend('5')">5</button>
+                <button class="secondary-btn" onclick="calcAppend('6')">6</button>
+                <button class="secondary-btn" onclick="calcAppend('-')">−</button>
+
+                <button class="secondary-btn" onclick="calcAppend('1')">1</button>
+                <button class="secondary-btn" onclick="calcAppend('2')">2</button>
+                <button class="secondary-btn" onclick="calcAppend('3')">3</button>
+                <button class="secondary-btn" onclick="calcAppend('+')">+</button>
+
+                <button class="secondary-btn" onclick="calcAppend('Math.PI')">π</button>
+                <button class="secondary-btn" onclick="calcAppend('0')">0</button>
+                <button class="secondary-btn" onclick="calcAppend('.')">.</button>
+                <button class="gold-btn" onclick="calcResult()">=</button>
+
+                <button class="secondary-btn" onclick="calcAppend('Math.sqrt(')">√</button>
+                <button class="secondary-btn" onclick="calcAppend('Math.sin(')">sin</button>
+                <button class="secondary-btn" onclick="calcAppend('Math.cos(')">cos</button>
+                <button class="secondary-btn" onclick="calcAppend('Math.tan(')">tan</button>
+
+                <button class="secondary-btn" onclick="calcAppend('Math.log(')">ln</button>
+                <button class="secondary-btn" onclick="calcAppend('Math.log10(')">log</button>
+                <button class="secondary-btn" onclick="calcAppend('**2')">x²</button>
+                <button class="secondary-btn" onclick="calcBack()">⌫</button>
+            </div>
+            <p class="small" style="margin-top:10px">
+                Trigonometric functions use radians. This calculator is intended for practice.
+            </p>
+        </div>
     </div>
+</section>
 
-    <div class="coming-card">
-      <div class="coming-icon">📐</div>
-      <h3>Formula Sheets</h3>
-      <p>Important formulas for quick revision.</p>
-      <span class="coming-badge">Coming Soon</span>
+<!-- STUDY PLANNER -->
+<section class="section" id="planner">
+    <div class="container">
+        <div class="section-heading">
+            <h2>📅 Study Planner</h2>
+            <p>Create a personal study task list. Your tasks are saved in this browser.</p>
+        </div>
+
+        <div class="card">
+            <div class="toolbar">
+                <input class="field" id="taskInput" placeholder="Enter your study task">
+                <input class="field" id="taskDate" type="date">
+                <button class="gold-btn" onclick="addTask()">Add Task</button>
+            </div>
+            <div id="taskList"></div>
+        </div>
     </div>
+</section>
 
-    <div class="coming-card">
-      <div class="coming-icon">🧠</div>
-      <h3>Practice Tests</h3>
-      <p>Test your mathematics knowledge.</p>
-      <span class="coming-badge">Coming Soon</span>
+<!-- BOOKMARKS -->
+<section class="section" id="bookmarks">
+    <div class="container">
+        <div class="section-heading">
+            <h2>⭐ My Bookmarks</h2>
+            <p>Save useful lessons and formulas for quick revision.</p>
+        </div>
+        <div id="bookmarkList"></div>
     </div>
+</section>
 
-  </div>
+<!-- PERFORMANCE -->
+<section class="section" id="performance">
+    <div class="container">
+        <div class="section-heading">
+            <h2>📊 My Performance Dashboard</h2>
+            <p>Your test scores and learning progress on this device.</p>
+        </div>
 
+        <div class="stats-grid">
+            <div class="stat">
+                <strong id="perfTests">0</strong>
+                <span>Tests</span>
+            </div>
+            <div class="stat">
+                <strong id="perfAverage">0%</strong>
+                <span>Average</span>
+            </div>
+            <div class="stat">
+                <strong id="perfBest">0%</strong>
+                <span>Best Score</span>
+            </div>
+            <div class="stat">
+                <strong id="perfLessons">0</strong>
+                <span>Lessons</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:15px">
+            <h3>Test History</h3>
+            <div id="historyList"></div>
+            <button class="secondary-btn" onclick="clearHistory()">Clear Test History</button>
+        </div>
+
+        <div class="notice">
+            Progress is saved using browser storage on this device.
+            It does not automatically synchronise between phones or browsers.
+        </div>
+    </div>
 </section>
 
 </main>
-</div>
 
-<!-- ========================================
-     FOOTER
-======================================== -->
-
-<footer class="footer">
-
-  <div class="footer-logo">MATHAVIX</div>
-
-  <p>Master Mathematics. Build Your Future.</p>
-
-  <p>Osmania University • M.Sc. Mathematics</p>
-
-  <p>Semester 01</p>
-
-  <p>Learn • Practice • Achieve</p>
-
+<footer>
+    <div class="container">
+        <h2 style="color:var(--gold2);letter-spacing:2px">MATHAVIX</h2>
+        <p><strong>Master Mathematics. Build Your Future.</strong></p>
+        <p style="margin-top:8px">A mathematics learning platform for students.</p>
+        <p style="margin-top:12px">© <span id="year"></span> MATHAVIX. All rights reserved.</p>
+    </div>
 </footer>
 
-<!-- ========================================
-     JAVASCRIPT
-     FILE DATA AND INTERACTIONS
-======================================== -->
-
 <script>
+/* =========================================================
+   MATHAVIX APPLICATION JAVASCRIPT
+========================================================= */
 
-/* ==========================================
-   1. SUBJECT NOTES DATA
-========================================== */
+"use strict";
+
+/* ---------------------------------------------------------
+   BASIC HELPERS AND LOCAL STORAGE
+--------------------------------------------------------- */
+
+const $ = id => document.getElementById(id);
+
+function loadData(key, fallback) {
+    try {
+        const value = localStorage.getItem("mathavix_" + key);
+        return value ? JSON.parse(value) : fallback;
+    } catch (error) {
+        return fallback;
+    }
+}
+
+function saveData(key, value) {
+    try {
+        localStorage.setItem("mathavix_" + key, JSON.stringify(value));
+    } catch (error) {
+        console.warn("Could not save browser data", error);
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function shuffle(items) {
+    return [...items].sort(() => Math.random() - .5);
+}
+
+function randomInt(min,max) {
+    return Math.floor(Math.random() * (max-min+1)) + min;
+}
+
+function safeText(id) {
+    return $(id).value.trim();
+}
+
+/* ---------------------------------------------------------
+   NAVIGATION AND THEME
+--------------------------------------------------------- */
+
+function toggleMenu() {
+    $("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        $("navLinks").classList.remove("show");
+    });
+});
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+    saveData("lightTheme",document.body.classList.contains("light"));
+}
+
+if (loadData("lightTheme",false)) {
+    document.body.classList.add("light");
+}
+
+/* ---------------------------------------------------------
+   STUDY MATERIALS
+   Existing files are kept in the repository root.
+--------------------------------------------------------- */
 
 const subjects = [
-
-  {
-    id: "abstract-algebra",
-    name: "Abstract Algebra",
-    icon: "📘",
-    color: "aa",
-    description: "4 Units • Complete Notes • Textbook",
-
-    files: [
-
-      "Abstract Algebra Unit 1.pdf",
-
-      "Abstract Algebra Unit 2.pdf",
-
-      "Abstract Algebra Unit 3.pdf",
-
-      "Abstract Algebra Unit 4.pdf",
-
-      "Abstract Algebra textBook.pdf",
-
-      "Abstract_Algebra_Complete_Notes.pdf"
-
-    ]
-  },
-
-  {
-    id: "mathematical-analysis",
-    name: "Mathematical Analysis",
-    icon: "📗",
-    color: "ma",
-    description: "4 Units • Complete Notes",
-
-    files: [
-
-      "Mathematical Analysis Complete Note.pdf",
-
-      "Mathematical_Analysis_Unit_1.pdf",
-
-      "Mathematical_Analysis_Unit_2.pdf",
-
-      "Mathematical_Analysis_Unit_3.pdf",
-
-      "Mathematical_Analysis_Unit_4.pdf"
-
-    ]
-  },
-
-  {
-    id: "ordinary-differential-equations",
-    name: "Ordinary Differential Equations",
-    icon: "📙",
-    color: "ode",
-    description: "4 Units • Complete Notes",
-
-    files: [
-
-      "Ordinary Differential Equations Complete Note.pdf",
-
-      "ODE_Unit_1.pdf",
-
-      "ODE_Unit_2.pdf",
-
-      "ODE_Unit_3.pdf",
-
-      "ODE_Unit_4.pdf"
-
-    ]
-  },
-
-  {
-    id: "numerical-analysis",
-    name: "Numerical Analysis",
-    icon: "📕",
-    color: "na",
-    description: "4 Units • Reference Textbook",
-
-    files: [
-
-      "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
-
-      "NA UNIT 1.pdf",
-
-      "NA UNIT 2.pdf",
-
-      "NA UNIT 3.pdf",
-
-      "NA UNIT 4.pdf"
-
-    ]
-  },
-
-  {
-    id: "elementary-number-theory",
-    name: "Elementary Number Theory",
-    icon: "📚",
-    color: "ent",
-    description: "4 Units • Complete Notes",
-
-    files: [
-
-      "Elementary Number Theory Complete Notes.pdf",
-
-      "ENT_Unit_1.pdf",
-
-      "ENT_Unit_2.pdf",
-
-      "ENT_Unit_3.pdf",
-
-      "ENT_Unit_4.pdf"
-
-    ]
-  }
-
+    {
+        id:"algebra",
+        name:"Abstract Algebra",
+        color:"#477fe8",
+        files:[
+            "Abstract Algebra Unit 1.pdf",
+            "Abstract Algebra Unit 2.pdf",
+            "Abstract Algebra Unit 3.pdf",
+            "Abstract Algebra Unit 4.pdf",
+            "Abstract Algebra textBook.pdf",
+            "Abstract_Algebra_Complete_Notes.pdf"
+        ]
+    },
+    {
+        id:"analysis",
+        name:"Mathematical Analysis",
+        color:"#25b98a",
+        files:[
+            "Mathematical Analysis Complete Note.pdf",
+            "Mathematical_Analysis_Unit_1.pdf",
+            "Mathematical_Analysis_Unit_2.pdf",
+            "Mathematical_Analysis_Unit_3.pdf",
+            "Mathematical_Analysis_Unit_4.pdf"
+        ]
+    },
+    {
+        id:"ode",
+        name:"Ordinary Differential Equations",
+        color:"#a477ed",
+        files:[
+            "Ordinary Differential Equations Complete Note.pdf",
+            "ODE_Unit_1.pdf",
+            "ODE_Unit_2.pdf",
+            "ODE_Unit_3.pdf",
+            "ODE_Unit_4.pdf"
+        ]
+    },
+    {
+        id:"numerical",
+        name:"Numerical Analysis",
+        color:"#e99b3c",
+        files:[
+            "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+            "NA UNIT 1.pdf",
+            "NA UNIT 2.pdf",
+            "NA UNIT 3.pdf",
+            "NA UNIT 4.pdf"
+        ]
+    },
+    {
+        id:"number",
+        name:"Elementary Number Theory",
+        color:"#2aa9c9",
+        files:[
+            "Elementary Number Theory Complete Notes.pdf",
+            "ENT_Unit_1.pdf",
+            "ENT_Unit_2.pdf",
+            "ENT_Unit_3.pdf",
+            "ENT_Unit_4.pdf"
+        ]
+    }
 ];
-
-
-/* ==========================================
-   2. INTERNAL EXAMINATION 1 DATA
-========================================== */
 
 const internalOne = [
-
-  {
-    name: "Abstract Algebra",
-    file: "Abstract Algebra 1st Internal.png"
-  },
-
-  {
-    name: "Mathematical Analysis",
-    file: "Mathematical Analysis 1st Internal.png"
-  },
-
-  {
-    name: "Ordinary Differential Equations",
-    file: "ODE 1st Internal.jpg"
-  },
-
-  {
-    name: "Numerical Analysis",
-    file: "NA 1st Internal.jpg"
-  },
-
-  {
-    name: "Elementary Number Theory",
-    file: "ENT 1st Internal.jpg"
-  }
-
+    {name:"Abstract Algebra",file:"Abstract Algebra 1st Internal.png"},
+    {name:"Mathematical Analysis",file:"Mathematical Analysis 1st Internal.png"},
+    {name:"Ordinary Differential Equations",file:"ODE 1st Internal.jpg"},
+    {name:"Numerical Analysis",file:"NA 1st Internal.jpg"},
+    {name:"Elementary Number Theory",file:"ENT 1st Internal.jpg"}
 ];
-
-
-/* ==========================================
-   3. INTERNAL EXAMINATION 2 DATA
-========================================== */
 
 const internalTwo = [
-
-  {
-    name: "Abstract Algebra",
-    file: "Osmania University Paper I Abstract Algebra Internal II.pdf"
-  },
-
-  {
-    name: "Mathematical Analysis",
-    file: "Osmania University Paper II Mathematical Analysis Internal II.pdf"
-  },
-
-  {
-    name: "Ordinary Differential Equations",
-    file: "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"
-  },
-
-  {
-    name: "Numerical Analysis",
-    file: "Osmania University Paper IV Numerical Analysis Internal II.pdf"
-  },
-
-  {
-    name: "Elementary Number Theory",
-    file: "Osmania University Paper V Elementary Number Theory Internal II.pdf"
-  }
-
+    {name:"Abstract Algebra",file:"Osmania University Paper I Abstract Algebra Internal II.pdf"},
+    {name:"Mathematical Analysis",file:"Osmania University Paper II Mathematical Analysis Internal II.pdf"},
+    {name:"Ordinary Differential Equations",file:"Osmania University Paper III Ordinary Differential Equations Internal II.pdf"},
+    {name:"Numerical Analysis",file:"Osmania University Paper IV Numerical Analysis Internal II.pdf"},
+    {name:"Elementary Number Theory",file:"Osmania University Paper V Elementary Number Theory Internal II.pdf"}
 ];
 
-
-/* ==========================================
-   4. GET FILE URL
-========================================== */
-
-/*
- All files are stored in the main repository folder.
-
- encodeURIComponent safely handles spaces and
- special characters in the file names.
-
- Example:
- Abstract Algebra Unit 1.pdf
-
- becomes a valid URL for GitHub Pages.
-*/
-
-function getFileURL(filename) {
-
-  return "./" + encodeURIComponent(filename);
-
+function fileURL(filename) {
+    return encodeURI(filename);
 }
-
-
-/* ==========================================
-   5. CREATE FILE LINK
-========================================== */
-
-function createFileLink(filename) {
-
-  const link = document.createElement("a");
-
-  link.className = "file-link";
-
-  link.href = getFileURL(filename);
-
-  link.target = "_blank";
-
-  link.rel = "noopener noreferrer";
-
-  const icon = document.createElement("span");
-
-  icon.className = "file-icon";
-
-  icon.textContent =
-    /\.(png|jpg|jpeg|webp)$/i.test(filename)
-      ? "🖼️"
-      : "📄";
-
-  const name = document.createElement("span");
-
-  name.className = "file-name";
-
-  name.textContent = filename;
-
-  const arrow = document.createElement("span");
-
-  arrow.className = "file-arrow";
-
-  arrow.textContent = "↗";
-
-  link.appendChild(icon);
-
-  link.appendChild(name);
-
-  link.appendChild(arrow);
-
-  return link;
-
-}
-
-
-/* ==========================================
-   6. CREATE SUBJECT CARDS
-========================================== */
 
 function renderSubjects() {
+    const grid = $("subjectGrid");
 
-  const grid = document.getElementById("subjectGrid");
+    const subjectHTML = subjects.map(subject => `
+        <div class="card subject-card"
+             style="--subject-color:${subject.color}"
+             data-search="${escapeHTML(subject.name.toLowerCase())}">
+            <div class="subject-title">
+                <button onclick="toggleFileList('files-${subject.id}')">
+                    📘 ${escapeHTML(subject.name)}
+                </button>
+                <span class="tag">${subject.files.length} files</span>
+            </div>
+            <div class="file-list" id="files-${subject.id}">
+                ${subject.files.map(file => `
+                    <div class="file-item" data-search="${escapeHTML(file.toLowerCase())}">
+                        <span>📄 ${escapeHTML(file)}</span>
+                        <a href="${fileURL(file)}" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                `).join("")}
+            </div>
+        </div>
+    `).join("");
 
-  grid.innerHTML = "";
+    const internalHTML = `
+        <div class="card subject-card" style="--subject-color:#bd526e">
+            <div class="subject-title">
+                <button onclick="toggleFileList('internal-one')">
+                    📝 Internal Examination 1
+                </button>
+                <span class="tag">5 papers</span>
+            </div>
+            <div class="file-list" id="internal-one">
+                ${internalOne.map(item => `
+                    <div class="file-item">
+                        <span>${escapeHTML(item.name)}</span>
+                        <a href="${fileURL(item.file)}" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                `).join("")}
+            </div>
+        </div>
 
-  subjects.forEach(subject => {
+        <div class="card subject-card" style="--subject-color:#369c70">
+            <div class="subject-title">
+                <button onclick="toggleFileList('internal-two')">
+                    📝 Internal Examination 2
+                </button>
+                <span class="tag">5 papers</span>
+            </div>
+            <div class="file-list" id="internal-two">
+                ${internalTwo.map(item => `
+                    <div class="file-item">
+                        <span>${escapeHTML(item.name)}</span>
+                        <a href="${fileURL(item.file)}" target="_blank" rel="noopener">Open ↗</a>
+                    </div>
+                `).join("")}
+            </div>
+        </div>
+    `;
 
-    const details = document.createElement("details");
-
-    details.className =
-      "subject-card " + subject.color + " filter-item";
-
-    details.dataset.search = (
-      subject.name + " " +
-      subject.description + " " +
-      subject.files.join(" ")
-    ).toLowerCase();
-
-    const summary = document.createElement("summary");
-
-    const icon = document.createElement("div");
-
-    icon.className = "subject-icon";
-
-    icon.textContent = subject.icon;
-
-    const title = document.createElement("h3");
-
-    title.textContent = subject.name;
-
-    const description = document.createElement("p");
-
-    description.textContent = subject.description;
-
-    summary.appendChild(icon);
-
-    summary.appendChild(title);
-
-    summary.appendChild(description);
-
-    const panel = document.createElement("div");
-
-    panel.className = "file-panel";
-
-    const heading = document.createElement("div");
-
-    heading.className = "file-heading";
-
-    heading.textContent =
-      subject.files.length + " AVAILABLE FILES";
-
-    panel.appendChild(heading);
-
-    subject.files.forEach(filename => {
-
-      panel.appendChild(createFileLink(filename));
-
-    });
-
-    details.appendChild(summary);
-
-    details.appendChild(panel);
-
-    grid.appendChild(details);
-
-  });
-
+    grid.innerHTML = subjectHTML + internalHTML;
 }
 
-
-/* ==========================================
-   7. CREATE EXAM SUBJECT LISTS
-========================================== */
-
-/*
- Each examination initially shows only its
- five subject names.
-
- When the student taps a subject name,
- its individual question paper appears.
-*/
-
-function renderExamSubjects(data, containerId) {
-
-  const container = document.getElementById(containerId);
-
-  container.innerHTML = "";
-
-  data.forEach((item, index) => {
-
-    const details = document.createElement("details");
-
-    details.className = "exam-subject filter-item";
-
-    details.dataset.search = (
-      item.name + " " + item.file
-    ).toLowerCase();
-
-    const summary = document.createElement("summary");
-
-    const title = document.createElement("span");
-
-    title.textContent =
-      (index + 1) + ". " + item.name;
-
-    summary.appendChild(title);
-
-    const paperPanel = document.createElement("div");
-
-    paperPanel.className = "exam-paper";
-
-    paperPanel.appendChild(
-      createFileLink(item.file)
-    );
-
-    details.appendChild(summary);
-
-    details.appendChild(paperPanel);
-
-    container.appendChild(details);
-
-  });
-
+function toggleFileList(id) {
+    $(id).classList.toggle("open");
 }
 
-
-/* ==========================================
-   8. RENDER ALL SECTIONS
-========================================== */
-
-function initializeWebsite() {
-
-  renderSubjects();
-
-  renderExamSubjects(
-    internalOne,
-    "internalOneList"
-  );
-
-  renderExamSubjects(
-    internalTwo,
-    "internalTwoList"
-  );
-
-}
-
-
-/* ==========================================
-   9. SEARCH SYSTEM
-========================================== */
-
-/*
- Search works across:
- - Subject names
- - Notes filenames
- - Internal 1 papers
- - Internal 2 papers
-
- Matching subject sections are automatically
- opened to show the relevant results.
-*/
-
-const searchInput =
-  document.getElementById("searchInput");
-
-const searchMessage =
-  document.getElementById("searchMessage");
-
-function searchWebsite() {
-
-  const query =
-    searchInput.value.trim().toLowerCase();
-
-  const items =
-    document.querySelectorAll(".filter-item");
-
-  let visibleCount = 0;
-
-  items.forEach(item => {
-
-    const ownMatch =
-      (item.dataset.search || "").includes(query);
-
-    const childItems =
-      item.querySelectorAll(".filter-item");
-
-    let childMatch = false;
-
-    childItems.forEach(child => {
-
-      if (
-        (child.dataset.search || "").includes(query)
-      ) {
-
-        childMatch = true;
-
-      }
-
-    });
-
-    const visible =
-      query === "" || ownMatch || childMatch;
-
-    item.style.display =
-      visible ? "" : "none";
-
-    if (query && visible) {
-
-      item.open = true;
-
-    }
-
-    if (visible && query) {
-
-      visibleCount++;
-
-    }
-
-  });
-
-  if (!query) {
-
-    searchMessage.textContent = "";
-
-    return;
-
-  }
-
-  if (visibleCount === 0) {
-
-    searchMessage.textContent =
-      "No matching notes or papers found.";
-
-  } else {
-
-    searchMessage.textContent =
-      "Matching sections: " + visibleCount;
-
-  }
-
-}
-
-searchInput.addEventListener(
-  "input",
-  searchWebsite
-);
-
-
-/* ==========================================
-   10. RESET SEARCH
-========================================== */
-
-searchInput.addEventListener("keydown", function(event) {
-
-  if (event.key === "Escape") {
-
-    searchInput.value = "";
-
-    searchWebsite();
-
-    searchInput.blur();
-
-  }
-
-});
-
-
-/* ==========================================
-   11. INITIALIZE APPLICATION
-========================================== */
-
-document.addEventListener("DOMContentLoaded", function() {
-
-  initializeWebsite();
-
-});
-
-
-/* ==========================================
-   12. SERVICE WORKER
-========================================== */
-
-/*
- Your existing service-worker.js can continue
- to work separately. This registration keeps
- the PWA feature available if the file exists.
-*/
-
-if ("serviceWorker" in navigator) {
-
-  window.addEventListener("load", function() {
-
-    navigator.serviceWorker
-      .register("./service-worker.js")
-      .catch(function(error) {
-
-        console.log(
-          "Service worker registration error:",
-          error
+function filterFiles() {
+    const query = safeText("fileSearch").toLowerCase();
+
+    document.querySelectorAll("#subjectGrid .subject-card").forEach(card => {
+        const match = card.dataset.search || "";
+        const fileMatches = [...card.querySelectorAll(".file-item")].some(item =>
+            item.dataset.search?.includes(query) ||
+            item.textContent.toLowerCase().includes(query)
         );
 
-      });
+        card.classList.toggle("hidden",
+            query && !match.includes(query) && !fileMatches
+        );
 
-  });
-
+        if (query && fileMatches) {
+            card.querySelector(".file-list")?.classList.add("open");
+        }
+    });
 }
 
+/* ---------------------------------------------------------
+   SPEED MATHS LESSONS
+--------------------------------------------------------- */
+
+const speedData = [
+    {
+        title:"Multiplication by 11",
+        topic:"Multiplication",
+        explanation:"For a two-digit number, add its digits and place the sum between the digits. Carry when the sum is 10 or more.",
+        example:"23 × 11 = 2 (2+3) 3 = 253. For 57 × 11, 5+7=12, so the answer is 627.",
+        question:"34 × 11",
+        answer:"374"
+    },
+    {
+        title:"Squaring numbers ending in 5",
+        topic:"Squares",
+        explanation:"For a number ending in 5, multiply the part before 5 by the next integer, then append 25.",
+        example:"35²: 3 × 4 = 12. Append 25. Answer = 1225.",
+        question:"65²",
+        answer:"4225"
+    },
+    {
+        title:"Multiplying by 5",
+        topic:"Multiplication",
+        explanation:"Multiply by 10 and divide by 2.",
+        example:"48 × 5 = 480 ÷ 2 = 240.",
+        question:"86 × 5",
+        answer:"430"
+    },
+    {
+        title:"Multiplying by 25",
+        topic:"Multiplication",
+        explanation:"Multiply the number by 100 and divide by 4.",
+        example:"36 × 25 = 3600 ÷ 4 = 900.",
+        question:"48 × 25",
+        answer:"1200"
+    },
+    {
+        title:"Multiplying by 9",
+        topic:"Multiplication",
+        explanation:"Multiply by 10 and subtract the original number.",
+        example:"72 × 9 = 720 − 72 = 648.",
+        question:"56 × 9",
+        answer:"504"
+    },
+    {
+        title:"Multiplying by 99",
+        topic:"Multiplication",
+        explanation:"Multiply by 100 and subtract the original number.",
+        example:"45 × 99 = 4500 − 45 = 4455.",
+        question:"32 × 99",
+        answer:"3168"
+    },
+    {
+        title:"Square of 12",
+        topic:"Squares",
+        explanation:"Use (a+b)² = a² + 2ab + b².",
+        example:"12² = (10+2)² = 100+40+4 = 144.",
+        question:"13²",
+        answer:"169"
+    },
+    {
+        title:"Square of 19",
+        topic:"Squares",
+        explanation:"Use (20−1)² = 20² − 2×20×1 + 1².",
+        example:"19² = 400 − 40 + 1 = 361.",
+        question:"18²",
+        answer:"324"
+    },
+    {
+        title:"Divisibility by 3",
+        topic:"Divisibility",
+        explanation:"A number is divisible by 3 when the sum of its digits is divisible by 3.",
+        example:"123: 1+2+3=6. Since 6 is divisible by 3, 123 is divisible by 3.",
+        question:"Is 456 divisible by 3? Enter Yes or No.",
+        answer:"yes"
+    },
+    {
+        title:"Divisibility by 9",
+        topic:"Divisibility",
+        explanation:"A number is divisible by 9 when the sum of its digits is divisible by 9.",
+        example:"729: 7+2+9=18. Therefore 729 is divisible by 9.",
+        question:"Is 567 divisible by 9? Enter Yes or No.",
+        answer:"yes"
+    },
+    {
+        title:"Multiplying numbers near 100",
+        topic:"Multiplication",
+        explanation:"For numbers close to 100, use their differences from 100.",
+        example:"98×97: 98−3=95. Then 2×3=06. Answer = 9506.",
+        question:"98 × 96",
+        answer:"9408"
+    },
+    {
+        title:"Percentage of a number",
+        topic:"Percentage",
+        explanation:"Use fraction equivalents to calculate percentages quickly.",
+        example:"25% of 240 = one-fourth of 240 = 60.",
+        question:"20% of 350",
+        answer:"70"
+    },
+    {
+        title:"Finding 10 percent",
+        topic:"Percentage",
+        explanation:"To find 10%, divide a number by 10.",
+        example:"10% of 850 = 85.",
+        question:"10% of 640",
+        answer:"64"
+    },
+    {
+        title:"Finding 5 percent",
+        topic:"Percentage",
+        explanation:"Find 10% and divide the result by 2.",
+        example:"5% of 600 = 60 ÷ 2 = 30.",
+        question:"5% of 780",
+        answer:"39"
+    },
+    {
+        title:"Adding fractions",
+        topic:"Fractions",
+        explanation:"Use a common denominator before adding fractions.",
+        example:"1/2 + 1/4 = 2/4 + 1/4 = 3/4.",
+        question:"1/3 + 1/6. Enter as a simplified fraction.",
+        answer:"1/2"
+    },
+    {
+        title:"Multiplying fractions",
+        topic:"Fractions",
+        explanation:"Multiply numerators together and denominators together, then simplify.",
+        example:"2/3 × 3/4 = 6/12 = 1/2.",
+        question:"1/2 × 2/5. Enter as a simplified fraction.",
+        answer:"1/5"
+    },
+    {
+        title:"Average of consecutive numbers",
+        topic:"Average",
+        explanation:"For equally spaced consecutive numbers, the average is the middle value.",
+        example:"Average of 11, 12, 13, 14, 15 is 13.",
+        question:"Average of 21, 22, 23, 24, 25",
+        answer:"23"
+    },
+    {
+        title:"Difference of two squares",
+        topic:"Algebra",
+        explanation:"Use a² − b² = (a−b)(a+b).",
+        example:"51² − 49² = (51−49)(51+49) = 2×100 = 200.",
+        question:"32² − 28²",
+        answer:"240"
+    },
+    {
+        title:"Multiplication by 125",
+        topic:"Multiplication",
+        explanation:"Multiply by 1000 and divide by 8.",
+        example:"16 × 125 = 16000 ÷ 8 = 2000.",
+        question:"24 × 125",
+        answer:"3000"
+    },
+    {
+        title:"Finding a percentage increase",
+        topic:"Percentage",
+        explanation:"Percentage increase = (increase ÷ original value) × 100.",
+        example:"An increase from 50 to 60 is 10/50 × 100 = 20%.",
+        question:"Increase from 80 to 100: percentage increase?",
+        answer:"25"
+    },
+    {
+        title:"Cube of 2",
+        topic:"Cubes",
+        explanation:"The cube of a number is the number multiplied by itself three times.",
+        example:"2³ = 2×2×2 = 8.",
+        question:"5³",
+        answer:"125"
+    },
+    {
+        title:"Cube of 3",
+        topic:"Cubes",
+        explanation:"Use n³ = n × n × n.",
+        example:"3³ = 3×3×3 = 27.",
+        question:"4³",
+        answer:"64"
+    },
+    {
+        title:"Ratio simplification",
+        topic:"Ratio",
+        explanation:"Divide both parts of a ratio by their greatest common divisor.",
+        example:"18:24 = 3:4 after dividing both by 6.",
+        question:"Simplify 20:30. Enter like 2:3.",
+        answer:"2:3"
+    },
+    {
+        title:"Quick multiplication by 15",
+        topic:"Multiplication",
+        explanation:"Multiply by 10 and add half of the result.",
+        example:"24×15 = 240 + 120 = 360.",
+        question:"32 × 15",
+        answer:"480"
+    },
+    {
+        title:"Quick multiplication by 12",
+        topic:"Multiplication",
+        explanation:"Multiply by 10 and add twice the number.",
+        example:"25×12 = 250 + 50 = 300.",
+        question:"36 × 12",
+        answer:"432"
+    },
+    {
+        title:"Square of 25",
+        topic:"Squares",
+        explanation:"25² = 625. Learn common squares to improve calculation speed.",
+        example:"15²=225, 25²=625, 35²=1225.",
+        question:"45²",
+        answer:"2025"
+    },
+    {
+        title:"Square of 30",
+        topic:"Squares",
+        explanation:"30² = 30×30.",
+        example:"30² = 900.",
+        question:"40²",
+        answer:"1600"
+    },
+    {
+        title:"Multiplication by 101",
+        topic:"Multiplication",
+        explanation:"Multiply by 100 and add the original number.",
+        example:"32×101 = 3200+32 = 3232.",
+        question:"45 × 101",
+        answer:"4545"
+    },
+    {
+        title:"Finding 1 percent",
+        topic:"Percentage",
+        explanation:"Divide the number by 100.",
+        example:"1% of 450 = 4.5.",
+        question:"1% of 750",
+        answer:"7.5"
+    },
+    {
+        title:"Quick subtraction from 1000",
+        topic:"Subtraction",
+        explanation:"Subtract hundreds, tens and units carefully. For numbers ending in zeros, subtract the leading part first.",
+        example:"1000−375 = 625.",
+        question:"1000 − 468",
+        answer:"532"
+    }
+];
+
+function renderSpeedLessons() {
+    const query = safeText("speedSearch").toLowerCase();
+    const viewed = loadData("viewedLessons",[]);
+
+    $("speedLessons").innerHTML = speedData
+        .map((lesson,index) => ({...lesson,index}))
+        .filter(item =>
+            item.title.toLowerCase().includes(query) ||
+            item.topic.toLowerCase().includes(query)
+        )
+        .map(item => `
+            <div class="lesson">
+                <span class="badge">${escapeHTML(item.topic)}</span>
+                <h3>${item.index+1}. ${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.explanation)}</p>
+                <div class="example">
+                    <strong>Example:</strong> ${escapeHTML(item.example)}
+                </div>
+                <div class="action-row">
+                    <button class="secondary-btn" onclick="showSpeedAnswer(${item.index})">Practice this lesson</button>
+                    <button class="secondary-btn" onclick="bookmarkItem('lesson',${item.index})">☆ Bookmark</button>
+                </div>
+                <div class="answer" id="speed-answer-${item.index}">
+                    <strong>Try:</strong> ${escapeHTML(item.question)}
+                    <br><br>
+                    <button class="gold-btn" onclick="revealSpeedAnswer(${item.index})">Show Answer</button>
+                    <div id="speed-solution-${item.index}"></div>
+                </div>
+            </div>
+        `).join("") || "<p>No matching lessons found.</p>";
+
+    $("statLessons").textContent = viewed.length;
+    $("perfLessons").textContent = viewed.length;
+}
+
+function showSpeedAnswer(index) {
+    $("speed-answer-"+index).classList.toggle("show");
+
+    const viewed = loadData("viewedLessons",[]);
+    if (!viewed.includes(index)) {
+        viewed.push(index);
+        saveData("viewedLessons",viewed);
+        updateDashboard();
+    }
+}
+
+function revealSpeedAnswer(index) {
+    $("speed-solution-"+index).innerHTML =
+        `<p style="color:var(--success);margin-top:8px">Answer: ${escapeHTML(speedData[index].answer)}</p>`;
+}
+
+/* ---------------------------------------------------------
+   QUICK CALCULATION PRACTICE
+--------------------------------------------------------- */
+
+let quickCurrent = null;
+
+function newQuick() {
+    const a = randomInt(12,99);
+    const b = randomInt(2,12);
+    const type = randomInt(1,4);
+
+    if (type === 1) {
+        quickCurrent = {question:`${a} × ${b}`,answer:a*b};
+    } else if (type === 2) {
+        quickCurrent = {question:`${a} + ${b*10}`,answer:a+b*10};
+    } else if (type === 3) {
+        quickCurrent = {question:`${a*10} − ${b*5}`,answer:a*10-b*5};
+    } else {
+        quickCurrent = {question:`${a} × 5`,answer:a*5};
+    }
+
+    $("quickQuestion").textContent = quickCurrent.question + " = ?";
+    $("quickAnswer").value = "";
+    $("quickFeedback").textContent = "";
+}
+
+function checkQuick() {
+    if (!quickCurrent) return;
+
+    const value = safeText("quickAnswer");
+    if (!value) {
+        $("quickFeedback").textContent = "Enter an answer first.";
+        return;
+    }
+
+    $("quickFeedback").textContent =
+        Number(value) === quickCurrent.answer
+        ? "Correct! Excellent work."
+        : "Not quite. Correct answer: " + quickCurrent.answer;
+}
+
+/* ---------------------------------------------------------
+   MATHEMATICS LIBRARY
+--------------------------------------------------------- */
+
+const libraryData = [
+    {
+        subject:"Abstract Algebra",
+        topics:[
+            {
+                title:"Binary Operation",
+                text:"A binary operation on a non-empty set S is a rule that assigns an element of S to every ordered pair of elements of S. Closure is essential.",
+                example:"Addition on the integers is a binary operation because the sum of any two integers is an integer."
+            },
+            {
+                title:"Semigroup",
+                text:"A semigroup is a non-empty set equipped with an associative binary operation.",
+                example:"The positive integers under addition form a semigroup."
+            },
+            {
+                title:"Monoid",
+                text:"A monoid is a semigroup that contains an identity element.",
+                example:"The integers under addition form a monoid. The identity element is 0."
+            },
+            {
+                title:"Group",
+                text:"A group is a non-empty set with a binary operation satisfying closure, associativity, identity and inverse properties.",
+                example:"The integers under addition form a group. The inverse of a is −a."
+            },
+            {
+                title:"Abelian Group",
+                text:"A group is Abelian if its operation is commutative: a*b = b*a for every pair of elements.",
+                example:"The integers under addition form an Abelian group."
+            },
+            {
+                title:"Subgroup",
+                text:"A non-empty subset H of a group G is a subgroup if it forms a group under the operation inherited from G.",
+                example:"The even integers form a subgroup of the integers under addition."
+            },
+            {
+                title:"Cyclic Group",
+                text:"A group is cyclic if there is an element whose powers, or integer multiples in additive notation, generate the entire group.",
+                example:"The integers under addition are generated by 1."
+            },
+            {
+                title:"Normal Subgroup",
+                text:"A subgroup N of G is normal if gN = Ng for every g in G.",
+                example:"Every subgroup of an Abelian group is normal."
+            }
+        ]
+    },
+    {
+        subject:"Mathematical Analysis",
+        topics:[
+            {
+                title:"Sequence",
+                text:"A sequence is a function whose domain is the set of natural numbers. It is commonly written as a₁, a₂, a₃, ...",
+                example:"The sequence 1, 1/2, 1/3, ... has general term aₙ = 1/n."
+            },
+            {
+                title:"Limit of a Sequence",
+                text:"A sequence converges to L if its terms become arbitrarily close to L as n becomes sufficiently large.",
+                example:"The sequence 1/n converges to 0."
+            },
+            {
+                title:"Bounded Sequence",
+                text:"A sequence is bounded if there is a positive number M such that |aₙ| ≤ M for all n.",
+                example:"The sequence 1/n is bounded."
+            },
+            {
+                title:"Monotone Sequence",
+                text:"A sequence is increasing if aₙ ≤ aₙ₊₁ and decreasing if aₙ ≥ aₙ₊₁.",
+                example:"The sequence 1, 2, 3, 4, ... is increasing."
+            },
+            {
+                title:"Cauchy Sequence",
+                text:"A sequence is Cauchy if its terms become arbitrarily close to one another after a sufficiently large index.",
+                example:"Every convergent real sequence is Cauchy."
+            },
+            {
+                title:"Continuity",
+                text:"A function f is continuous at a if the limit of f(x) as x approaches a equals f(a).",
+                example:"Polynomial functions are continuous at every real number."
+            },
+            {
+                title:"Uniform Continuity",
+                text:"A function is uniformly continuous when one choice of δ works for all points in its domain for a given ε.",
+                example:"Every Lipschitz function is uniformly continuous."
+            },
+            {
+                title:"Series",
+                text:"An infinite series is the sum of terms of a sequence. Its convergence is studied through the sequence of partial sums.",
+                example:"The geometric series 1 + 1/2 + 1/4 + ... converges to 2."
+            }
+        ]
+    },
+    {
+        subject:"Ordinary Differential Equations",
+        topics:[
+            {
+                title:"Differential Equation",
+                text:"A differential equation is an equation involving an unknown function and one or more of its derivatives.",
+                example:"dy/dx = 2x is a first-order differential equation."
+            },
+            {
+                title:"Order and Degree",
+                text:"The order is the highest derivative present. The degree is the power of the highest-order derivative when the equation is polynomial in derivatives.",
+                example:"d²y/dx² + 3dy/dx + y = 0 has order 2 and degree 1."
+            },
+            {
+                title:"Variable Separable Equation",
+                text:"An equation is separable if it can be written in the form f(y)dy = g(x)dx.",
+                example:"dy/dx = xy can be separated as dy/y = x dx."
+            },
+            {
+                title:"Linear First-Order Equation",
+                text:"A first-order linear differential equation has the form dy/dx + P(x)y = Q(x).",
+                example:"The integrating factor is e raised to the integral of P(x) dx."
+            },
+            {
+                title:"Homogeneous Differential Equation",
+                text:"A first-order differential equation may be homogeneous when its right side can be expressed as a function of y/x.",
+                example:"dy/dx = (x+y)/x can be written as 1 + y/x."
+            },
+            {
+                title:"Second-Order Linear Equation",
+                text:"A second-order linear equation has the form ay'' + by' + cy = r(x), where coefficients may be functions of x.",
+                example:"y'' − 3y' + 2y = 0 is a second-order linear homogeneous equation."
+            }
+        ]
+    },
+    {
+        subject:"Numerical Analysis",
+        topics:[
+            {
+                title:"Numerical Error",
+                text:"Numerical error is the difference between an approximate value and the exact value.",
+                example:"If the exact value is 2 and the approximation is 1.99, the absolute error is 0.01."
+            },
+            {
+                title:"Absolute Error",
+                text:"Absolute error is the absolute value of the difference between the exact value and the approximate value.",
+                example:"Absolute error = |exact value − approximate value|."
+            },
+            {
+                title:"Bisection Method",
+                text:"The bisection method repeatedly divides an interval into two halves and selects a half containing a sign change.",
+                example:"It requires a continuous function with opposite signs at the endpoints."
+            },
+            {
+                title:"Newton-Raphson Method",
+                text:"Newton-Raphson is an iterative method for approximating roots of an equation.",
+                example:"xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ), when the denominator is non-zero."
+            },
+            {
+                title:"Interpolation",
+                text:"Interpolation estimates a function value within the range of known data points.",
+                example:"Lagrange interpolation constructs a polynomial through given data points."
+            },
+            {
+                title:"Numerical Integration",
+                text:"Numerical integration approximates definite integrals using values of the integrand at selected points.",
+                example:"The trapezoidal rule approximates the area using trapezoids."
+            }
+        ]
+    },
+    {
+        subject:"Elementary Number Theory",
+        topics:[
+            {
+                title:"Divisibility",
+                text:"An integer a divides an integer b if there is an integer k such that b = ak.",
+                example:"3 divides 12 because 12 = 3×4."
+            },
+            {
+                title:"Prime Number",
+                text:"A prime number is an integer greater than 1 whose only positive divisors are 1 and itself.",
+                example:"2, 3, 5, 7 and 11 are prime numbers."
+            },
+            {
+                title:"Greatest Common Divisor",
+                text:"The greatest common divisor of two integers is the largest positive integer dividing both.",
+                example:"gcd(18,24) = 6."
+            },
+            {
+                title:"Euclidean Algorithm",
+                text:"The Euclidean algorithm finds the greatest common divisor by repeated division with remainder.",
+                example:"gcd(48,18): 48 = 2×18+12; 18 = 1×12+6; 12 = 2×6."
+            },
+            {
+                title:"Congruence",
+                text:"a is congruent to b modulo m if m divides a−b.",
+                example:"17 is congruent to 2 modulo 5 because 17−2=15."
+            },
+            {
+                title:"Fermat's Little Theorem",
+                text:"If p is prime and p does not divide a, then a^(p−1) is congruent to 1 modulo p.",
+                example:"For p=5 and a=2, 2⁴=16 is congruent to 1 modulo 5."
+            }
+        ]
+    }
+];
+
+function renderLibrary() {
+    const query = safeText("librarySearch").toLowerCase();
+
+    const html = libraryData.map(group => {
+        const topics = group.topics.filter(topic =>
+            group.subject.toLowerCase().includes(query) ||
+            topic.title.toLowerCase().includes(query) ||
+            topic.text.toLowerCase().includes(query)
+        );
+
+        if (!topics.length) return "";
+
+        return `
+            <div class="card" style="margin-bottom:15px">
+                <h3 style="color:var(--gold2)">${escapeHTML(group.subject)}</h3>
+                ${topics.map(topic => `
+                    <div class="lesson">
+                        <h3>${escapeHTML(topic.title)}</h3>
+                        <p>${escapeHTML(topic.text)}</p>
+                        <div class="example">
+                            <strong>Example:</strong> ${escapeHTML(topic.example)}
+                        </div>
+                        <button class="secondary-btn"
+                            onclick="bookmarkNamed('topic','${escapeHTML(topic.title)}','${escapeHTML(group.subject)}')">
+                            ☆ Bookmark topic
+                        </button>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }).join("");
+
+    $("libraryContent").innerHTML = html || "<p>No topics found.</p>";
+}
+
+/* ---------------------------------------------------------
+   TEST QUESTION BANK
+   Practice question data
+--------------------------------------------------------- */
+
+const questionBank = [
+    {
+        subject:"algebra",
+        q:"Which property defines an associative operation?",
+        options:["(a*b)*c = a*(b*c)","a*b = b*a","a*e = a","a*a⁻¹ = e"],
+        answer:0,
+        explanation:"Associativity means the grouping of three elements does not change the result."
+    },
+    {
+        subject:"algebra",
+        q:"What is the identity element for integer addition?",
+        options:["1","−1","0","2"],
+        answer:2,
+        explanation:"For every integer a, a+0 = 0+a = a."
+    },
+    {
+        subject:"algebra",
+        q:"A group in which the operation is commutative is called:",
+        options:["Cyclic group","Abelian group","Semigroup","Ring"],
+        answer:1,
+        explanation:"An Abelian group satisfies a*b = b*a."
+    },
+    {
+        subject:"algebra",
+        q:"Every group has:",
+        options:["Exactly two identities","An identity element","No inverse elements","Only one element"],
+        answer:1,
+        explanation:"The identity element is one of the group axioms."
+    },
+    {
+        subject:"algebra",
+        q:"The inverse of a under addition is:",
+        options:["a","1/a","−a","0"],
+        answer:2,
+        explanation:"a + (−a) = 0."
+    },
+    {
+        subject:"algebra",
+        q:"The order of a finite group is:",
+        options:["Its number of elements","Its identity element","Its largest element","Its inverse"],
+        answer:0,
+        explanation:"The order of a finite group is its cardinality."
+    },
+    {
+        subject:"algebra",
+        q:"A cyclic group is generated by:",
+        options:["Every subset","A single element","No element","Only the identity"],
+        answer:1,
+        explanation:"A cyclic group has a generator that produces every element."
+    },
+    {
+        subject:"algebra",
+        q:"Which of these is an Abelian group under addition?",
+        options:["Integers","Positive integers","Natural numbers without zero","Positive real numbers under addition"],
+        answer:0,
+        explanation:"Integers under addition form an Abelian group."
+    },
+    {
+        subject:"algebra",
+        q:"The identity element of multiplication on non-zero real numbers is:",
+        options:["0","−1","1","2"],
+        answer:2,
+        explanation:"For every non-zero real number a, a×1 = a."
+    },
+    {
+        subject:"algebra",
+        q:"A subgroup must contain:",
+        options:["Only positive elements","The identity element","Only prime elements","No inverse"],
+        answer:1,
+        explanation:"A subgroup is itself a group and must contain the identity."
+    },
+
+    {
+        subject:"analysis",
+        q:"The sequence 1/n converges to:",
+        options:["1","−1","0","Infinity"],
+        answer:2,
+        explanation:"As n increases without bound, 1/n approaches zero."
+    },
+    {
+        subject:"analysis",
+        q:"A convergent real sequence is always:",
+        options:["Unbounded","Bounded","Increasing","Constant"],
+        answer:1,
+        explanation:"Every convergent sequence in the real numbers is bounded."
+    },
+    {
+        subject:"analysis",
+        q:"The limit of a constant sequence with value c is:",
+        options:["0","1","c","Infinity"],
+        answer:2,
+        explanation:"Every term is c, so the limit is c."
+    },
+    {
+        subject:"analysis",
+        q:"A sequence is Cauchy if its terms become:",
+        options:["Unbounded","Close to one another","Strictly increasing","Negative"],
+        answer:1,
+        explanation:"The Cauchy condition controls distances between sufficiently late terms."
+    },
+    {
+        subject:"analysis",
+        q:"Every convergent sequence is:",
+        options:["Cauchy","Divergent","Unbounded","Oscillating"],
+        answer:0,
+        explanation:"This is a fundamental property of convergent sequences."
+    },
+    {
+        subject:"analysis",
+        q:"A polynomial function is continuous on:",
+        options:["Only positive numbers","All real numbers","Only zero","No real number"],
+        answer:1,
+        explanation:"Polynomials are continuous everywhere on the real line."
+    },
+    {
+        subject:"analysis",
+        q:"The series 1 + 1/2 + 1/4 + ... has sum:",
+        options:["1","2","4","Infinity"],
+        answer:1,
+        explanation:"It is a geometric series with sum 1/(1−1/2)=2."
+    },
+    {
+        subject:"analysis",
+        q:"A bounded monotone increasing sequence is:",
+        options:["Divergent","Convergent","Always constant","Unbounded"],
+        answer:1,
+        explanation:"The monotone convergence theorem guarantees convergence."
+    },
+    {
+        subject:"analysis",
+        q:"The limit of sin x as x approaches 0 is:",
+        options:["0","1","−1","Does not exist"],
+        answer:0,
+        explanation:"The standard trigonometric limit is zero."
+    },
+    {
+        subject:"analysis",
+        q:"If f is continuous at a, then:",
+        options:["f(a) is undefined","lim f(x) = f(a) as x approaches a","f is constant","f is unbounded"],
+        answer:1,
+        explanation:"This is the definition of continuity at a point."
+    },
+
+    {
+        subject:"ode",
+        q:"The order of dy/dx + y = 0 is:",
+        options:["0","1","2","3"],
+        answer:1,
+        explanation:"The highest derivative is the first derivative."
+    },
+    {
+        subject:"ode",
+        q:"The order of d²y/dx² + y = 0 is:",
+        options:["1","2","3","0"],
+        answer:1,
+        explanation:"The highest derivative is of order two."
+    },
+    {
+        subject:"ode",
+        q:"The solution of dy/dx = 0 is:",
+        options:["y = C","y = x","y = x²","y = eˣ"],
+        answer:0,
+        explanation:"A function with zero derivative is constant."
+    },
+    {
+        subject:"ode",
+        q:"The integrating factor for y' + P(x)y = Q(x) is:",
+        options:["P(x)","e^(∫P(x)dx)","Q(x)","x²"],
+        answer:1,
+        explanation:"The integrating factor is exp of the integral of P(x)."
+    },
+    {
+        subject:"ode",
+        q:"A differential equation involving only the first derivative is:",
+        options:["First order","Second order","Third order","Fourth order"],
+        answer:0,
+        explanation:"The order is the highest derivative present."
+    },
+    {
+        subject:"ode",
+        q:"The general solution of dy/dx = 2x is:",
+        options:["y=x+C","y=x²+C","y=2x+C","y=2x²+C"],
+        answer:1,
+        explanation:"Integrating 2x gives x²+C."
+    },
+    {
+        subject:"ode",
+        q:"A homogeneous linear differential equation has:",
+        options:["Zero right side","Only constants","No derivatives","Only one solution"],
+        answer:0,
+        explanation:"A linear homogeneous equation has zero forcing term."
+    },
+    {
+        subject:"ode",
+        q:"The complementary function solves the:",
+        options:["Auxiliary equation only","Homogeneous equation","Numerical equation","Boundary condition only"],
+        answer:1,
+        explanation:"The complementary function is the general solution of the associated homogeneous equation."
+    },
+    {
+        subject:"ode",
+        q:"The degree of (y'')² + y = 0 is:",
+        options:["1","2","3","4"],
+        answer:1,
+        explanation:"The highest derivative is squared, so the degree is two."
+    },
+    {
+        subject:"ode",
+        q:"The solution of dy/dx = y is:",
+        options:["Ceˣ","Cx","C+y","x²+C"],
+        answer:0,
+        explanation:"Separating and integrating gives ln|y|=x+C, so y=Ceˣ."
+    },
+
+    {
+        subject:"numerical",
+        q:"The bisection method requires:",
+        options:["A discontinuous function","A sign change over an interval for a continuous function","A polynomial only","A matrix only"],
+        answer:1,
+        explanation:"The intermediate value theorem guarantees a root in the interval."
+    },
+    {
+        subject:"numerical",
+        q:"Newton-Raphson method uses:",
+        options:["First derivative","Only second derivative","No derivative","Only integration"],
+        answer:0,
+        explanation:"The iteration uses f(x)/f'(x)."
+    },
+    {
+        subject:"numerical",
+        q:"Absolute error is:",
+        options:["Exact minus approximate without absolute value","Absolute difference between exact and approximate values","Always zero","Always negative"],
+        answer:1,
+        explanation:"Absolute error is |exact − approximate|."
+    },
+    {
+        subject:"numerical",
+        q:"The trapezoidal rule is used for:",
+        options:["Differentiation","Numerical integration","Matrix inversion","Root counting"],
+        answer:1,
+        explanation:"It approximates an integral using trapezoids."
+    },
+    {
+        subject:"numerical",
+        q:"Interpolation estimates values:",
+        options:["Within the data range","Only outside the range","Without data","Only at infinity"],
+        answer:0,
+        explanation:"Interpolation estimates values inside the known data range."
+    },
+    {
+        subject:"numerical",
+        q:"The bisection interval is reduced by:",
+        options:["A factor of 2 each step","A factor of 10 each step","No reduction","A factor of 3 always"],
+        answer:0,
+        explanation:"Each step halves the interval."
+    },
+    {
+        subject:"numerical",
+        q:"A numerical approximation is generally:",
+        options:["An exact value always","An estimated value","Always irrational","Always an integer"],
+        answer:1,
+        explanation:"Numerical methods produce approximate results."
+    },
+    {
+        subject:"numerical",
+        q:"The initial guess is important in:",
+        options:["Newton-Raphson method","Basic addition","Exact factorisation only","Counting"],
+        answer:0,
+        explanation:"Newton-Raphson performance depends on the starting value."
+    },
+    {
+        subject:"numerical",
+        q:"Round-off error occurs due to:",
+        options:["Finite digit representation","Exact arithmetic","The identity element","A theorem statement"],
+        answer:0,
+        explanation:"Computers and calculations often store a limited number of digits."
+    },
+    {
+        subject:"numerical",
+        q:"The midpoint of [2,6] is:",
+        options:["2","3","4","6"],
+        answer:2,
+        explanation:"The midpoint is (2+6)/2 = 4."
+    },
+
+    {
+        subject:"number",
+        q:"The greatest common divisor of 12 and 18 is:",
+        options:["2","3","6","9"],
+        answer:2,
+        explanation:"The greatest integer dividing both is 6."
+    },
+    {
+        subject:"number",
+        q:"Which is a prime number?",
+        options:["9","15","17","21"],
+        answer:2,
+        explanation:"17 has no positive divisors other than 1 and 17."
+    },
+    {
+        subject:"number",
+        q:"Every even integer is divisible by:",
+        options:["2","3","5","7"],
+        answer:0,
+        explanation:"An even integer is an integer multiple of 2."
+    },
+    {
+        subject:"number",
+        q:"The smallest prime number is:",
+        options:["0","1","2","3"],
+        answer:2,
+        explanation:"2 is the smallest prime and the only even prime."
+    },
+    {
+        subject:"number",
+        q:"17 modulo 5 is:",
+        options:["1","2","3","4"],
+        answer:1,
+        explanation:"17 = 3×5 + 2."
+    },
+    {
+        subject:"number",
+        q:"If a divides b, then b is:",
+        options:["A multiple of a","Always prime","Always negative","Never zero"],
+        answer:0,
+        explanation:"Divisibility means b = ak for some integer k."
+    },
+    {
+        subject:"number",
+        q:"The gcd of 15 and 25 is:",
+        options:["2","5","10","15"],
+        answer:1,
+        explanation:"The greatest common divisor is 5."
+    },
+    {
+        subject:"number",
+        q:"A prime number has how many positive divisors?",
+        options:["One","Two","Three","Four"],
+        answer:1,
+        explanation:"A prime has exactly two positive divisors."
+    },
+    {
+        subject:"number",
+        q:"The remainder when 29 is divided by 6 is:",
+        options:["3","4","5","2"],
+        answer:0,
+        explanation:"29 = 4×6 + 5. The correct remainder is 5."
+    },
+    {
+        subject:"number",
+        q:"If a ≡ b (mod m), then m divides:",
+        options:["a+b","a−b","ab+1","a²+b²"],
+        answer:1,
+        explanation:"Congruence modulo m means m divides the difference a−b."
+    }
+];
+
+/* ---------------------------------------------------------
+   TEST ENGINE
+--------------------------------------------------------- */
+
+let activeQuestions = [];
+let timerInterval = null;
+let remainingSeconds = 600;
+let testStarted = false;
+
+function startTest() {
+    clearInterval(timerInterval);
+
+    const subject = $("testSubject").value;
+    const duration = Number($("testDuration").value);
+
+    const pool = subject === "all"
+        ? questionBank
+        : questionBank.filter(q => q.subject === subject);
+
+    activeQuestions = shuffle(pool).slice(0,Math.min(10,pool.length));
+    remainingSeconds = duration * 60;
+    testStarted = true;
+
+    $("testHeading").textContent =
+        subject === "all" ? "Mixed Mathematics Test" :
+        subjects.find(s => s.id === subject)?.name + " Test";
+
+    $("testResult").innerHTML = "";
+    $("testArea").classList.remove("hidden");
+
+    $("testQuestions").innerHTML = activeQuestions.map((q,index) => `
+        <div class="question-card">
+            <h3>${index+1}. ${escapeHTML(q.q)}</h3>
+            ${q.options.map((option,optionIndex) => `
+                <label class="option">
+                    <input type="radio" name="question-${index}" value="${optionIndex}">
+                    ${escapeHTML(option)}
+                </label>
+            `).join("")}
+        </div>
+    `).join("");
+
+    updateTestProgress();
+
+    timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimer();
+
+        if (remainingSeconds <= 0) {
+            submitTest();
+        }
+    },1000);
+
+    updateTimer();
+    $("testArea").scrollIntoView({behavior:"smooth"});
+}
+
+function updateTimer() {
+    const minutes = Math.floor(remainingSeconds/60);
+    const seconds = remainingSeconds%60;
+    $("timer").textContent =
+        String(minutes).padStart(2,"0") + ":" +
+        String(seconds).padStart(2,"0");
+}
+
+function updateTestProgress() {
+    const answered = activeQuestions.filter((q,index) =>
+        document.querySelector(`input[name="question-${index}"]:checked`)
+    ).length;
+
+    const percentage = activeQuestions.length
+        ? answered/activeQuestions.length*100 : 0;
+
+    $("testProgress").style.width = percentage + "%";
+}
+
+$("testQuestions").addEventListener("change",updateTestProgress);
+
+function submitTest() {
+    if (!testStarted) return;
+
+    testStarted = false;
+    clearInterval(timerInterval);
+
+    let score = 0;
+
+    const review = activeQuestions.map((q,index) => {
+        const selected = document.querySelector(
+            `input[name="question-${index}"]:checked`
+        );
+
+        const selectedIndex = selected ? Number(selected.value) : -1;
+        const correct = selectedIndex === q.answer;
+
+        if (correct) score++;
+
+        return {
+            q:q.q,
+            selected:selectedIndex >= 0 ? q.options[selectedIndex] : "Not answered",
+            correctAnswer:q.options[q.answer],
+            correct,
+            explanation:q.explanation
+        };
+    });
+
+    const percentage = Math.round(score/activeQuestions.length*100);
+
+    const history = loadData("testHistory",[]);
+    history.unshift({
+        date:new Date().toLocaleString(),
+        score,
+        total:activeQuestions.length,
+        percentage,
+        subject:$("testSubject").value
+    });
+
+    saveData("testHistory",history.slice(0,50));
+
+    $("testResult").innerHTML = `
+        <div class="result-panel">
+            <h2 style="color:var(--gold2)">Test Completed!</h2>
+            <h3>Your Score: ${score}/${activeQuestions.length}</h3>
+            <h3>${percentage}%</h3>
+            <div class="progress-track">
+                <div class="progress-fill" style="width:${percentage}%"></div>
+            </div>
+            <p>${percentage >= 80 ? "Excellent performance!" :
+                percentage >= 50 ? "Good effort. Keep practising!" :
+                "Keep learning and try again."}</p>
+            <h3 style="margin-top:18px">Answer Review</h3>
+            ${review.map((item,index) => `
+                <div class="lesson">
+                    <strong>${index+1}. ${escapeHTML(item.q)}</strong>
+                    <p>Your answer: ${escapeHTML(item.selected)}</p>
+                    <p style="color:${item.correct ? "var(--success)" : "var(--danger)"}">
+                        ${item.correct ? "Correct" : "Incorrect"}
+                    </p>
+                    <p>Correct answer: ${escapeHTML(item.correctAnswer)}</p>
+                    <p>${escapeHTML(item.explanation)}</p>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    $("testArea").classList.add("hidden");
+    updateDashboard();
+    $("testResult").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------------------------------------------------------
+   FORMULA BANK
+--------------------------------------------------------- */
+
+const formulas = [
+    {category:"algebra",name:"Difference of Squares",formula:"a² − b² = (a − b)(a + b)"},
+    {category:"algebra",name:"Square of a Sum",formula:"(a + b)² = a² + 2ab + b²"},
+    {category:"algebra",name:"Square of a Difference",formula:"(a − b)² = a² − 2ab + b²"},
+    {category:"algebra",name:"Cube of a Sum",formula:"(a + b)³ = a³ + 3a²b + 3ab² + b³"},
+    {category:"algebra",name:"Cube of a Difference",formula:"(a − b)³ = a³ − 3a²b + 3ab² − b³"},
+    {category:"algebra",name:"Quadratic Formula",formula:"x = [−b ± √(b² − 4ac)] / 2a"},
+    {category:"algebra",name:"Sum of Roots",formula:"For ax²+bx+c=0, sum of roots = −b/a"},
+    {category:"algebra",name:"Product of Roots",formula:"For ax²+bx+c=0, product of roots = c/a"},
+
+    {category:"analysis",name:"Power Rule",formula:"d(xⁿ)/dx = n xⁿ⁻¹"},
+    {category:"analysis",name:"Derivative of sin x",formula:"d(sin x)/dx = cos x"},
+    {category:"analysis",name:"Derivative of cos x",formula:"d(cos x)/dx = −sin x"},
+    {category:"analysis",name:"Derivative of eˣ",formula:"d(eˣ)/dx = eˣ"},
+    {category:"analysis",name:"Derivative of ln x",formula:"d(ln x)/dx = 1/x"},
+    {category:"analysis",name:"Integration Power Rule",formula:"∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1"},
+    {category:"analysis",name:"Geometric Series",formula:"S = a/(1−r), when |r| < 1"},
+    {category:"analysis",name:"Taylor Series",formula:"f(x) = Σ [f⁽ⁿ⁾(a)/n!] (x−a)ⁿ"},
+
+    {category:"ode",name:"First Order Linear ODE",formula:"dy/dx + P(x)y = Q(x)"},
+    {category:"ode",name:"Integrating Factor",formula:"IF = e^(∫P(x) dx)"},
+    {category:"ode",name:"Newton's Law Type Equation",formula:"dy/dt = k(y−A)"},
+    {category:"ode",name:"Separable Equation",formula:"dy/f(y) = g(x) dx"},
+    {category:"ode",name:"Characteristic Equation",formula:"am² + bm + c = 0"},
+    {category:"ode",name:"Euler-Cauchy Equation",formula:"x²y'' + axy' + by = 0"},
+
+    {category:"numerical",name:"Absolute Error",formula:"|Exact value − Approximate value|"},
+    {category:"numerical",name:"Relative Error",formula:"Absolute error / |Exact value|"},
+    {category:"numerical",name:"Percentage Error",formula:"Relative error × 100"},
+    {category:"numerical",name:"Newton-Raphson",formula:"xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)"},
+    {category:"numerical",name:"Trapezoidal Rule",formula:"∫f(x)dx ≈ h/2 [y₀ + yₙ + 2Σyᵢ]"},
+    {category:"numerical",name:"Simpson's 1/3 Rule",formula:"∫f(x)dx ≈ h/3 [y₀+yₙ+4Σyodd+2Σyeven]"},
+    {category:"numerical",name:"Bisection Midpoint",formula:"c = (a+b)/2"},
+
+    {category:"number",name:"Euclidean Algorithm",formula:"a = bq + r, where 0 ≤ r < b"},
+    {category:"number",name:"Congruence",formula:"a ≡ b (mod m) iff m divides (a−b)"},
+    {category:"number",name:"Fermat's Little Theorem",formula:"a^(p−1) ≡ 1 (mod p), if p does not divide a"},
+    {category:"number",name:"Euler's Totient Theorem",formula:"a^φ(n) ≡ 1 (mod n), if gcd(a,n)=1"},
+    {category:"number",name:"Fundamental Theorem of Arithmetic",formula:"Every integer greater than 1 has a unique prime factorisation"},
+
+    {category:"general",name:"Arithmetic Mean",formula:"AM = (sum of observations)/(number of observations)"},
+    {category:"general",name:"Percentage",formula:"Percentage = (Part/Whole) × 100"},
+    {category:"general",name:"Pythagoras Theorem",formula:"a² + b² = c²"},
+    {category:"general",name:"Binomial Theorem",formula:"(x+y)ⁿ = Σ C(n,r)xⁿ⁻ʳyʳ"},
+    {category:"general",name:"Distance Formula",formula:"d = √[(x₂−x₁)²+(y₂−y₁)²]"},
+    {category:"general",name:"Circle Area",formula:"A = πr²"},
+    {category:"general",name:"Circle Circumference",formula:"C = 2πr"}
+];
+
+function renderFormulas() {
+    const query = safeText("formulaSearch").toLowerCase();
+    const category = $("formulaCategory").value;
+
+    const result = formulas.filter(item =>
+        (category === "all" || item.category === category) &&
+        (item.name.toLowerCase().includes(query) ||
+         item.formula.toLowerCase().includes(query))
+    );
+
+    $("formulaList").innerHTML = result.map(item => {
+        const index = formulas.indexOf(item);
+
+        return `
+            <div class="formula">
+                <span class="badge">${escapeHTML(item.category)}</span>
+                <strong>${escapeHTML(item.name)}</strong>
+                <code>${escapeHTML(item.formula)}</code>
+                <div class="action-row">
+                    <button class="secondary-btn" onclick="copyFormula(${index})">Copy Formula</button>
+                    <button class="secondary-btn" onclick="bookmarkItem('formula',${index})">☆ Bookmark</button>
+                </div>
+            </div>
+        `;
+    }).join("") || "<p>No matching formulas found.</p>";
+}
+
+function copyFormula(index) {
+    const formula = formulas[index].formula;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formula)
+            .then(() => alert("Formula copied!"))
+            .catch(() => prompt("Copy this formula:",formula));
+    } else {
+        prompt("Copy this formula:",formula);
+    }
+}
+
+/* ---------------------------------------------------------
+   DAILY CHALLENGE
+--------------------------------------------------------- */
+
+const dailyQuestions = [
+    {q:"Find 15% of 200.",a:"30",hint:"10% of 200 is 20 and 5% is 10."},
+    {q:"Find the square of 14.",a:"196",hint:"Use (10+4)²."},
+    {q:"Find gcd(24,36).",a:"12",hint:"Find the largest number dividing both."},
+    {q:"Solve x + 7 = 19.",a:"12",hint:"Subtract 7 from both sides."},
+    {q:"What is 2⁵?",a:"32",hint:"Multiply 2 by itself five times."},
+    {q:"Find 25% of 480.",a:"120",hint:"25% means one-fourth."},
+    {q:"What is the derivative of x²?",a:"2x",hint:"Use the power rule."},
+    {q:"Find 3³.",a:"27",hint:"3 × 3 × 3."},
+    {q:"Find the remainder when 31 is divided by 7.",a:"3",hint:"7 × 4 = 28."},
+    {q:"Find the average of 4, 6 and 8.",a:"6",hint:"Add them and divide by 3."},
+    {q:"Solve 3x = 27.",a:"9",hint:"Divide both sides by 3."},
+    {q:"What is the square root of 144?",a:"12",hint:"12 × 12 = 144."},
+    {q:"Find 40% of 150.",a:"60",hint:"4 × 10%."},
+    {q:"Find 9 × 12.",a:"108",hint:"Use 10×12 − 12."}
+];
+
+function getDailyIndex() {
+    const date = new Date();
+    const start = new Date(date.getFullYear(),0,0);
+    const day = Math.floor((date-start)/86400000);
+    return day % dailyQuestions.length;
+}
+
+let dailySolved = false;
+
+function renderDaily() {
+    const index = getDailyIndex();
+    const question = dailyQuestions[index];
+
+    $("dailyDate").textContent = new Date().toDateString();
+    $("dailyQuestion").textContent = question.q;
+    $("dailyHint").textContent = "";
+    $("dailyAnswer").value = "";
+
+    const saved = loadData("dailySolved",{});
+    dailySolved = saved.date === new Date().toDateString();
+
+    if (dailySolved) {
+        $("dailyResult").textContent = "You have already completed today's challenge.";
+    }
+}
+
+function checkDaily() {
+    if (dailySolved) {
+        $("dailyResult").textContent = "Today's challenge is already completed.";
+        return;
+    }
+
+    const value = safeText("dailyAnswer").toLowerCase();
+    if (!value) {
+        $("dailyResult").textContent = "Enter your answer first.";
+        return;
+    }
+
+    const question = dailyQuestions[getDailyIndex()];
+    const correct = value.replace(/\s/g,"") === question.a.toLowerCase().replace(/\s/g,"");
+
+    if (correct) {
+        dailySolved = true;
+        saveData("dailySolved",{
+            date:new Date().toDateString(),
+            completed:true
+        });
+        $("dailyResult").innerHTML = '<p style="color:var(--success)">Correct! Daily challenge completed.</p>';
+    } else {
+        $("dailyResult").innerHTML = '<p style="color:var(--danger)">Try again. Check the hint.</p>';
+    }
+}
+
+function showDailyHint() {
+    $("dailyHint").textContent =
+        "Hint: " + dailyQuestions[getDailyIndex()].hint;
+}
+
+/* ---------------------------------------------------------
+   PRACTICE ZONE
+--------------------------------------------------------- */
+
+let practiceCurrent = null;
+
+function makePractice(type) {
+    let a = randomInt(5,30);
+    let b = randomInt(2,15);
+
+    if (type === "algebra") {
+        practiceCurrent = {
+            question:`Solve: x + ${b} = ${a+b}`,
+            answer:String(a)
+        };
+    } else if (type === "number") {
+        const n = randomInt(2,12);
+        practiceCurrent = {
+            question:`Find ${n} × ${b}`,
+            answer:String(n*b)
+        };
+    } else {
+        const n = randomInt(2,15);
+        practiceCurrent = {
+            question:`Find ${n}²`,
+            answer:String(n*n)
+        };
+    }
+
+    $("practiceQuestion").textContent = practiceCurrent.question;
+    $("practiceAnswer").value = "";
+    $("practiceFeedback").textContent = "";
+}
+
+function newPractice() {
+    makePractice("general");
+}
+
+function checkPractice() {
+    if (!practiceCurrent) {
+        $("practiceFeedback").textContent = "Generate a question first.";
+        return;
+    }
+
+    const value = safeText("practiceAnswer");
+
+    if (!value) {
+        $("practiceFeedback").textContent = "Enter your answer.";
+        return;
+    }
+
+    $("practiceFeedback").textContent =
+        value.trim().toLowerCase() === practiceCurrent.answer.toLowerCase()
+        ? "Correct answer!"
+        : "Incorrect. Correct answer: " + practiceCurrent.answer;
+}
+
+/* ---------------------------------------------------------
+   REVISION CENTRE
+--------------------------------------------------------- */
+
+function renderRevisions() {
+    const items = loadData("revisions",[]);
+
+    $("revisionList").innerHTML = items.length
+        ? items.map((item,index) => `
+            <div class="file-item">
+                <span>${escapeHTML(item.text)}</span>
+                <button class="secondary-btn" onclick="removeRevision(${index})">Remove</button>
+            </div>
+        `).join("")
+        : "<p class='small'>Your revision list is empty.</p>";
+}
+
+function addRevision() {
+    const text = safeText("revisionInput");
+
+    if (!text) return;
+
+    const items = loadData("revisions",[]);
+    items.push({text,done:false});
+    saveData("revisions",items);
+
+    $("revisionInput").value = "";
+    renderRevisions();
+}
+
+function removeRevision(index) {
+    const items = loadData("revisions",[]);
+    items.splice(index,1);
+    saveData("revisions",items);
+    renderRevisions();
+}
+
+/* ---------------------------------------------------------
+   SCIENTIFIC CALCULATOR
+--------------------------------------------------------- */
+
+function calcAppend(value) {
+    const display = $("calcDisplay");
+
+    if (display.value === "0" || display.value === "Error") {
+        display.value = value;
+    } else {
+        display.value += value;
+    }
+}
+
+function calcClear() {
+    $("calcDisplay").value = "0";
+}
+
+function calcBack() {
+    const display = $("calcDisplay");
+    display.value = display.value.slice(0,-1) || "0";
+}
+
+function calcResult() {
+    const display = $("calcDisplay");
+    const expression = display.value;
+
+    const allowed = /^[0-9+\-*/().\sA-Za-z]*$/;
+
+    if (!allowed.test(expression)) {
+        display.value = "Error";
+        return;
+    }
+
+    const permittedNames = [
+        "Math.PI","Math.sqrt","Math.sin","Math.cos",
+        "Math.tan","Math.log","Math.log10"
+    ];
+
+    const stripped = expression.replace(
+        /Math\.(PI|sqrt|sin|cos|tan|log|log10)/g,
+        ""
+    );
+
+    if (/[A-Za-z]/.test(stripped)) {
+        display.value = "Error";
+        return;
+    }
+
+    try {
+        const result = Function('"use strict"; return ('+expression+')')();
+
+        display.value =
+            typeof result === "number" && Number.isFinite(result)
+            ? String(Number(result.toPrecision(12)))
+            : "Error";
+    } catch (error) {
+        display.value = "Error";
+    }
+}
+
+/* ---------------------------------------------------------
+   STUDY PLANNER
+--------------------------------------------------------- */
+
+function renderTasks() {
+    const tasks = loadData("tasks",[]);
+
+    $("taskList").innerHTML = tasks.length
+        ? tasks.map((task,index) => `
+            <div class="file-item">
+                <span style="${task.done ? "text-decoration:line-through;opacity:.6" : ""}">
+                    <input type="checkbox" ${task.done ? "checked" : ""}
+                        onchange="toggleTask(${index})">
+                    ${escapeHTML(task.text)}
+                    <span class="tag">${escapeHTML(task.date || "No date")}</span>
+                </span>
+                <button class="secondary-btn" onclick="deleteTask(${index})">Delete</button>
+            </div>
+        `).join("")
+        : "<p class='small'>No study tasks yet. Add your first task above.</p>";
+}
+
+function addTask() {
+    const text = safeText("taskInput");
+
+    if (!text) {
+        alert("Enter a study task.");
+        return;
+    }
+
+    const tasks = loadData("tasks",[]);
+    tasks.push({
+        text,
+        date:$("taskDate").value,
+        done:false
+    });
+
+    saveData("tasks",tasks);
+    $("taskInput").value = "";
+    renderTasks();
+}
+
+function toggleTask(index) {
+    const tasks = loadData("tasks",[]);
+    tasks[index].done = !tasks[index].done;
+    saveData("tasks",tasks);
+    renderTasks();
+}
+
+function deleteTask(index) {
+    const tasks = loadData("tasks",[]);
+    tasks.splice(index,1);
+    saveData("tasks",tasks);
+    renderTasks();
+}
+
+/* ---------------------------------------------------------
+   BOOKMARK SYSTEM
+--------------------------------------------------------- */
+
+function bookmarkItem(type,index) {
+    let name = "";
+
+    if (type === "lesson") {
+        name = speedData[index].title;
+    } else if (type === "formula") {
+        name = formulas[index].name;
+    }
+
+    addBookmark({type,index,name});
+}
+
+function bookmarkNamed(type,name,subject) {
+    addBookmark({type,name,subject});
+}
+
+function addBookmark(item) {
+    const bookmarks = loadData("bookmarks",[]);
+
+    const exists = bookmarks.some(bookmark =>
+        bookmark.type === item.type &&
+        bookmark.name === item.name
+    );
+
+    if (exists) {
+        alert("Already bookmarked.");
+        return;
+    }
+
+    bookmarks.push(item);
+    saveData("bookmarks",bookmarks);
+    renderBookmarks();
+    updateDashboard();
+    alert("Added to bookmarks.");
+}
+
+function renderBookmarks() {
+    const bookmarks = loadData("bookmarks",[]);
+
+    $("bookmarkList").innerHTML = bookmarks.length
+        ? bookmarks.map((item,index) => `
+            <div class="file-item">
+                <span>
+                    ⭐ ${escapeHTML(item.name)}
+                    <span class="tag">${escapeHTML(item.type)}</span>
+                </span>
+                <button class="secondary-btn" onclick="removeBookmark(${index})">Remove</button>
+            </div>
+        `).join("")
+        : "<p class='small'>No bookmarks saved yet.</p>";
+
+    $("statBookmarks").textContent = bookmarks.length;
+}
+
+function removeBookmark(index) {
+    const bookmarks = loadData("bookmarks",[]);
+    bookmarks.splice(index,1);
+    saveData("bookmarks",bookmarks);
+    renderBookmarks();
+    updateDashboard();
+}
+
+/* ---------------------------------------------------------
+   PERFORMANCE DASHBOARD
+--------------------------------------------------------- */
+
+function renderHistory() {
+    const history = loadData("testHistory",[]);
+
+    $("historyList").innerHTML = history.length
+        ? `
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${history.map(item => `
+                            <tr>
+                                <td>${escapeHTML(item.date)}</td>
+                                <td>${item.score}/${item.total}</td>
+                                <td>${item.percentage}%</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `
+        : "<p class='small'>No tests completed yet.</p>";
+}
+
+function clearHistory() {
+    if (!confirm("Clear all saved test history?")) return;
+
+    saveData("testHistory",[]);
+    renderHistory();
+    updateDashboard();
+}
+
+function updateDashboard() {
+    const history = loadData("testHistory",[]);
+    const lessons = loadData("viewedLessons",[]);
+    const bookmarks = loadData("bookmarks",[]);
+
+    const average = history.length
+        ? Math.round(history.reduce((sum,item) => sum+item.percentage,0)/history.length)
+        : 0;
+
+    const best = history.length
+        ? Math.max(...history.map(item => item.percentage))
+        : 0;
+
+    $("statTests").textContent = history.length;
+    $("statScore").textContent = average + "%";
+    $("statLessons").textContent = lessons.length;
+    $("statBookmarks").textContent = bookmarks.length;
+
+    $("perfTests").textContent = history.length;
+    $("perfAverage").textContent = average + "%";
+    $("perfBest").textContent = best + "%";
+    $("perfLessons").textContent = lessons.length;
+
+    renderHistory();
+}
+
+/* ---------------------------------------------------------
+   INITIALISE WEBSITE
+--------------------------------------------------------- */
+
+function initialise() {
+    $("year").textContent = new Date().getFullYear();
+
+    renderSubjects();
+    renderSpeedLessons();
+    renderLibrary();
+    renderFormulas();
+    renderDaily();
+    renderRevisions();
+    renderTasks();
+    renderBookmarks();
+    updateDashboard();
+
+    newQuick();
+    newPractice();
+}
+
+initialise();
+
+/* ---------------------------------------------------------
+   SERVICE WORKER REGISTRATION
+--------------------------------------------------------- */
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load",() => {
+        navigator.serviceWorker.register("service-worker.js")
+            .catch(error => {
+                console.log("Service worker registration unavailable:",error);
+            });
+    });
+}
+
+/* ---------------------------------------------------------
+   END OF MATHAVIX APPLICATION
+--------------------------------------------------------- */
 </script>
 
 </body>
