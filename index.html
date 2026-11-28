@@ -4,1433 +4,4500 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10182b">
-<title>MATHAVIX | Mathematics Learning Portal</title>
-<meta name="description" content="MATHAVIX - Osmania University MSc Mathematics Semester 1 Study Materials, CSIR NET level tests and Speed Maths.">
+<meta name="theme-color" content="#081426">
+<meta name="description" content="MATHAVIX - M.Sc Mathematics study materials, OU previous papers and advanced CSIR NET test series.">
+<title>MATHAVIX | Mathematics Learning Platform</title>
+
 <link rel="manifest" href="manifest.json">
 
 <style>
-:root{
- --bg:#0b1220;
- --panel:#111d32;
- --panel2:#17243b;
- --text:#f4f6fb;
- --muted:#aab5c8;
- --gold:#e4b94f;
- --gold2:#f5d77e;
- --border:#293750;
- --green:#22c55e;
- --red:#ef4444;
- --blue:#3b82f6;
- --purple:#a78bfa;
- --orange:#f59e0b;
- --shadow:0 10px 35px rgba(0,0,0,.22);
+/* =====================================================
+   MATHAVIX PREMIUM DESIGN SYSTEM
+   PART 1 - MAIN STRUCTURE AND DESIGN
+===================================================== */
+
+:root {
+    --bg: #081426;
+    --bg-secondary: #0d1c32;
+    --surface: #11243d;
+    --surface-light: #172d49;
+    --gold: #e4b84f;
+    --gold-light: #f7d98a;
+    --gold-dark: #aa7921;
+    --text: #f4f5f8;
+    --muted: #aab7c9;
+    --border: rgba(228,184,79,0.22);
+    --success: #31c48d;
+    --danger: #f36c75;
+    --info: #65a9ff;
+    --shadow: 0 12px 35px rgba(0,0,0,0.25);
+    --radius: 18px;
 }
-body.light{
- --bg:#f2f5fa;
- --panel:#ffffff;
- --panel2:#f5f7fb;
- --text:#172033;
- --muted:#68758b;
- --gold:#a8790c;
- --gold2:#c49320;
- --border:#dce3ee;
- --shadow:0 8px 25px rgba(25,40,65,.08);
+
+body.light-theme {
+    --bg: #f3f5f9;
+    --bg-secondary: #ffffff;
+    --surface: #ffffff;
+    --surface-light: #edf1f7;
+    --text: #15243a;
+    --muted: #627087;
+    --border: rgba(170,121,33,0.25);
+    --shadow: 0 10px 30px rgba(30,45,70,0.09);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
- transition:background .25s,color .25s;
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:var(--gold);text-decoration:none}
-a:hover{text-decoration:underline}
-.topbar{
- position:sticky;
- top:0;
- z-index:100;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- padding:13px 5%;
- background:var(--panel);
- border-bottom:1px solid var(--border);
- box-shadow:var(--shadow);
+
+html {
+    scroll-behavior: smooth;
 }
-.logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:2px;
- color:var(--gold);
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background 0.25s, color 0.25s;
 }
-.logo small{
- display:block;
- font-size:9px;
- letter-spacing:2px;
- color:var(--muted);
- margin-top:3px;
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
-.top-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{
- border:1px solid var(--border);
- background:var(--panel2);
- color:var(--text);
- padding:9px 12px;
- border-radius:10px;
+
+button {
+    cursor: pointer;
 }
-.container{width:min(1150px,92%);margin:auto}
-.hero{
- margin:25px auto;
- padding:35px 25px;
- border:1px solid var(--border);
- border-radius:22px;
- background:linear-gradient(135deg,#111d32,#202d48);
- color:#fff;
- box-shadow:var(--shadow);
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
-.hero h1{font-size:clamp(26px,5vw,43px);margin:0 0 12px}
-.hero h1 span{color:#f2c75e}
-.hero p{color:#d2d9e6;line-height:1.7;max-width:700px}
-.hero-tag{
- display:inline-block;
- border:1px solid #8e7539;
- color:#f5d77e;
- padding:7px 12px;
- border-radius:30px;
- font-size:12px;
- margin-bottom:15px;
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{
- border:0;
- border-radius:10px;
- padding:11px 16px;
- font-weight:700;
- background:var(--gold);
- color:#1b1b1b;
+
+/* MAIN APP */
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 90px;
 }
-.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.secondary{
- background:var(--panel2);
- color:var(--text);
- border:1px solid var(--border);
+
+.top-header {
+    width: 100%;
+    min-height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,20,38,0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
 }
-.btn.danger{background:#dc4444;color:white}
-.btn.success{background:#16a34a;color:white}
-.btn.small{padding:8px 11px;font-size:13px}
-.section-heading{
- margin:30px 0 15px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
+
+.light-theme .top-header {
+    background: rgba(255,255,255,0.94);
 }
-.section-heading h2{font-size:22px;margin:0}
-.section-heading p{color:var(--muted);font-size:13px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-.card{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:16px;
- padding:19px;
- box-shadow:var(--shadow);
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #f5d887, #bd8728);
+    color: #081426;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 5px 18px rgba(228,184,79,0.2);
 }
-.card.clickable{cursor:pointer;transition:.2s}
-.card.clickable:hover{
- border-color:var(--gold);
- transform:translateY(-3px);
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--gold);
 }
-.card-icon{
- width:45px;height:45px;
- display:grid;place-items:center;
- border-radius:13px;
- background:var(--panel2);
- font-size:23px;
- margin-bottom:12px;
+
+.brand-subtitle {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
 }
-.card h3{margin:0 0 8px;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-.card .arrow{float:right;color:var(--gold);font-size:20px}
-.stat-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
- gap:12px;
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-.stat{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:13px;
- padding:15px;
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--gold);
+    background: var(--surface);
+    font-size: 19px;
 }
-.stat strong{display:block;color:var(--gold);font-size:25px;margin-bottom:5px}
-.stat span{color:var(--muted);font-size:12px}
-.page{display:none;padding:20px 0 50px}
-.page.active{display:block}
-.back-row{display:flex;align-items:center;gap:12px;margin:15px 0 22px}
-.back-row h2{margin:0}
-.muted{color:var(--muted)}
-.small-text{font-size:12px;color:var(--muted)}
-.list-item{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;padding:14px;
- border:1px solid var(--border);
- border-radius:12px;background:var(--panel);
- margin-bottom:10px;
+
+/* MAIN CONTENT */
+
+.main-content {
+    max-width: 1150px;
+    width: 92%;
+    margin: auto;
+    padding-top: 25px;
 }
-.list-item strong{font-size:14px}
-.list-item p{font-size:12px;color:var(--muted);margin:5px 0 0}
-.subject-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
-input,select,textarea{
- width:100%;
- padding:12px;
- border:1px solid var(--border);
- background:var(--panel2);
- color:var(--text);
- border-radius:10px;
- outline:none;
+
+.page {
+    display: none;
+    animation: pageEnter 0.25s ease;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.field{margin:12px 0}
-.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.pill{
- display:inline-block;
- padding:5px 9px;
- border-radius:20px;
- background:var(--panel2);
- border:1px solid var(--border);
- font-size:11px;color:var(--muted);
+
+.page.active {
+    display: block;
 }
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-.question-card{
- padding:18px;background:var(--panel);
- border:1px solid var(--border);
- border-radius:15px;margin:14px 0;
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
-.question-number{color:var(--gold);font-size:12px;font-weight:bold}
-.question-text{font-size:16px;line-height:1.7;margin:12px 0}
-.option{
- display:flex;gap:10px;align-items:flex-start;
- padding:12px;margin:8px 0;
- border:1px solid var(--border);
- border-radius:10px;cursor:pointer;
- background:var(--panel2);
+
+/* HERO SECTION */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 27px;
+    min-height: 240px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(228,184,79,0.17), transparent 30%),
+        linear-gradient(130deg, #102641, #09172b 75%);
+    box-shadow: var(--shadow);
 }
-.option:hover{border-color:var(--gold)}
-.option input{width:auto;margin-top:3px;accent-color:var(--gold)}
-.option.selected{border-color:var(--gold)}
-.timer-box{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;position:sticky;top:68px;z-index:20;
- padding:12px;background:var(--panel);
- border:1px solid var(--border);border-radius:12px;
+
+.light-theme .hero-section {
+    background:
+        radial-gradient(circle at 90% 20%, rgba(228,184,79,0.18), transparent 30%),
+        linear-gradient(130deg, #ffffff, #edf2fa);
 }
-.timer{font-size:22px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
-.progress-track{height:8px;background:var(--panel2);border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;background:var(--gold);width:0;transition:width .2s}
-.result-score{font-size:43px;font-weight:900;color:var(--gold);margin:8px 0}
-.result-box{text-align:center;padding:25px;background:var(--panel);border:1px solid var(--border);border-radius:18px}
-.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px}
-.result-grid div{padding:13px;background:var(--panel2);border-radius:10px}
-.result-grid strong{display:block;font-size:20px;margin-bottom:5px}
-.result-grid span{font-size:11px;color:var(--muted)}
-.solution{border-left:3px solid var(--green);padding:12px 15px;background:var(--panel2);border-radius:8px;margin:10px 0 16px}
-.correct{color:var(--green)}
-.incorrect{color:var(--red)}
-.calendar-grid{
- display:grid;grid-template-columns:repeat(7,1fr);gap:5px;
+
+.hero-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 12px;
 }
-.calendar-day{
- min-height:75px;padding:7px 3px;
- background:var(--panel);border:1px solid var(--border);
- border-radius:8px;font-size:12px;cursor:pointer;
+
+.hero-title {
+    font-size: clamp(27px, 5vw, 43px);
+    line-height: 1.2;
+    font-weight: 900;
+    max-width: 650px;
+    margin-bottom: 13px;
 }
-.calendar-day.today{border:2px solid var(--gold)}
-.calendar-day.has-task:after{content:"•";display:block;color:var(--gold);font-size:22px}
-.calendar-head{text-align:center;color:var(--muted);font-size:11px;padding:8px 0}
-.calendar-day:hover{border-color:var(--gold)}
-.task-item{padding:12px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--panel)}
-.task-item.done{opacity:.55;text-decoration:line-through}
-.formula{
- padding:15px;border:1px solid var(--border);border-radius:12px;
- background:var(--panel);margin:10px 0;
+
+.hero-title span {
+    color: var(--gold);
 }
-.formula code{display:block;color:var(--gold);font-size:17px;margin:10px 0;white-space:normal}
-.badge{font-size:10px;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}
-footer{
- border-top:1px solid var(--border);
- padding:25px 5%;text-align:center;color:var(--muted);font-size:12px;
+
+.hero-description {
+    max-width: 570px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 22px;
 }
-.bottom-nav{
- display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;
- background:var(--panel);border-top:1px solid var(--border);
- padding:8px 3%;justify-content:space-around;
+
+.primary-button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #101827;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(228,184,79,0.18);
+    transition: transform 0.2s, filter 0.2s;
 }
-.bottom-nav button{background:none;border:0;color:var(--muted);font-size:10px}
-.bottom-nav button span{display:block;font-size:19px;margin-bottom:3px}
-.notice{padding:12px;border:1px solid var(--border);background:var(--panel2);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.6}
-.hidden{display:none!important}
-@media(max-width:650px){
- .topbar{padding:10px 4%}
- .logo{font-size:21px}
- .container{width:92%}
- .hero{padding:25px 18px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .card{padding:14px}
- .card h3{font-size:14px}
- .card p{font-size:11px}
- .bottom-nav{display:flex}
- body{padding-bottom:65px}
- .timer-box{top:62px}
- .calendar-day{min-height:58px;font-size:10px}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
 }
-@media(max-width:380px){
- .grid{grid-template-columns:1fr}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 17px;
+    color: var(--gold);
+    background: var(--surface);
+    font-weight: bold;
 }
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 17px;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* FOUR MAIN CARDS */
+
+.main-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.main-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 165px;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.22s, border-color 0.22s;
+}
+
+.main-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.card-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(228,184,79,0.12);
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.card-description {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 17px;
+    bottom: 17px;
+    color: var(--gold);
+    font-size: 19px;
+}
+
+/* QUICK INFORMATION */
+
+.info-strip {
+    margin-top: 22px;
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.info-strip-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.info-strip-text {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* GENERAL PANELS */
+
+.panel {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 17px;
+}
+
+.panel-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.gold-text {
+    color: var(--gold);
+}
+
+.muted-text {
+    color: var(--muted);
+}
+
+/* MATERIALS PAGE */
+
+.semester-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.semester-button {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px 12px;
+    color: var(--text);
+    background: var(--surface);
+    text-align: left;
+    font-weight: bold;
+}
+
+.semester-button span {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.subject-list {
+    display: grid;
+    gap: 12px;
+}
+
+.subject-card {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.subject-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.subject-meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* FORM CONTROLS */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text);
+}
+
+.form-control option {
+    background: var(--bg-secondary);
+    color: var(--text);
+}
+
+/* TEST PAGE FOUNDATION */
+
+.test-setup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 13px;
+}
+
+.test-stat {
+    padding: 14px;
+    background: var(--surface-light);
+    border-radius: 13px;
+    border: 1px solid var(--border);
+}
+
+.test-stat-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.test-stat-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+}
+
+.timer-display {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.question-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+}
+
+.question-text {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 13px 0;
+}
+
+.option-list {
+    display: grid;
+    gap: 10px;
+}
+
+.option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg-secondary);
+    cursor: pointer;
+}
+
+.option-item:hover {
+    border-color: var(--gold);
+}
+
+.question-palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.palette-button {
+    min-height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: bold;
+}
+
+.palette-button.answered {
+    background: rgba(49,196,141,0.18);
+    border-color: var(--success);
+}
+
+.palette-button.review {
+    background: rgba(228,184,79,0.18);
+    border-color: var(--gold);
+}
+
+/* SPEED MATHS */
+
+.speed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+}
+
+.speed-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 16px;
+}
+
+.speed-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.speed-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* PYQ PAGE */
+
+.pyq-year {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 11px;
+    background: rgba(228,184,79,0.12);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.pyq-item {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.pyq-item:last-child {
+    border-bottom: none;
+}
+
+.pyq-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.pyq-detail {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.app-footer {
+    text-align: center;
+    padding: 25px 12px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+}
+
+.app-footer strong {
+    color: var(--gold);
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: fixed;
+    z-index: 200;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 4px;
+    background: rgba(8,20,38,0.97);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.light-theme .bottom-navigation {
+    background: rgba(255,255,255,0.97);
+}
+
+.nav-item {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.nav-item .nav-icon {
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.nav-item.active {
+    color: var(--gold);
+}
+
+/* SMALL LABELS AND STATUS */
+
+.status-label {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--gold);
+    background: rgba(228,184,79,0.13);
+}
+
+.coming-soon {
+    color: var(--muted);
+    font-size: 10px;
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 18px 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (min-width: 760px) {
+    .main-content {
+        padding-top: 35px;
+    }
+
+    .main-card-grid {
+        grid-template-columns: repeat(4, minmax(0,1fr));
+    }
+
+    .main-card {
+        min-height: 190px;
+    }
+
+    .hero-section {
+        padding: 50px;
+    }
+
+    .semester-grid {
+        grid-template-columns: repeat(4, minmax(0,1fr));
+    }
+
+    .speed-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+
+    .bottom-navigation {
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 600px;
+        border: 1px solid var(--border);
+        border-bottom: none;
+        border-radius: 17px 17px 0 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .main-card {
+        padding: 14px;
+        min-height: 155px;
+    }
+
+    .card-title {
+        font-size: 14px;
+    }
+
+    .card-description {
+        font-size: 11px;
+    }
+
+    .hero-section {
+        padding: 25px 19px;
+    }
+
+    .nav-item {
+        font-size: 9px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 </style>
 </head>
 
 <body>
-<header class="topbar">
- <div class="logo" onclick="showPage('home')">
-  MATHAVIX
-  <small>MASTER MATHEMATICS. BUILD YOUR FUTURE.</small>
- </div>
- <div class="top-actions">
-  <button class="icon-btn" onclick="toggleTheme()" title="Change theme">☀️ / 🌙</button>
-  <button class="icon-btn" onclick="showPage('calendar')" title="Calendar">📅</button>
- </div>
+
+<div class="app-container">
+
+<!-- TOP HEADER -->
+
+<header class="top-header">
+
+    <div class="brand-area">
+        <div class="brand-logo">M</div>
+
+        <div>
+            <div class="brand-name">MATHAVIX</div>
+            <span class="brand-subtitle">
+                Mathematics Learning Platform
+            </span>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Change theme"
+            onclick="toggleTheme()">
+            ☀
+        </button>
+    </div>
+
 </header>
 
-<main class="container">
+<!-- MAIN CONTENT -->
 
-<!-- HOME -->
-<section id="home" class="page active">
- <div class="hero">
-  <div class="hero-tag">OSMANIA UNIVERSITY • M.Sc MATHEMATICS</div>
-  <h1>Welcome to <span>MATHAVIX</span></h1>
-  <p>Your mathematics learning space. Study Semester 1 materials, practise CSIR-NET-level questions, improve calculation speed and track your preparation.</p>
-  <div class="hero-actions">
-   <button class="btn" onclick="showPage('materials')">Explore Study Materials</button>
-   <button class="btn secondary" onclick="showPage('tests')">Start Online Test</button>
-  </div>
- </div>
+<main class="main-content">
 
- <div class="section-heading">
-  <h2>Your Learning Dashboard</h2>
-  <span class="pill">Semester 1</span>
- </div>
- <div class="stat-grid">
-  <div class="stat"><strong id="homeTests">0</strong><span>Tests attempted</span></div>
-  <div class="stat"><strong id="homeAccuracy">0%</strong><span>Average accuracy</span></div>
-  <div class="stat"><strong id="homeStudy">0h</strong><span>Study time logged</span></div>
-  <div class="stat"><strong id="homeTasks">0</strong><span>Tasks completed</span></div>
- </div>
+<!-- =========================================
+     HOME PAGE
+========================================= -->
 
- <div class="section-heading"><h2>Main Sections</h2></div>
- <div class="grid">
-  <div class="card clickable" onclick="showPage('materials')">
-   <div class="card-icon">📚</div><h3>1. Study Materials <span class="arrow">›</span></h3>
-   <p>OU M.Sc Mathematics Semester 1, five subjects, Internal 1 and 2.</p>
-  </div>
-  <div class="card clickable" onclick="showPage('tests')">
-   <div class="card-icon">📝</div><h3>2. Online Test Series <span class="arrow">›</span></h3>
-   <p>Subject-wise CSIR-UGC NET Mathematical Sciences-level practice.</p>
-  </div>
-  <div class="card clickable" onclick="showPage('speed')">
-   <div class="card-icon">⚡</div><h3>3. Speed Maths <span class="arrow">›</span></h3>
-   <p>Timed calculation tests with score and solutions.</p>
-  </div>
-  <div class="card clickable" onclick="showPage('library')">
-   <div class="card-icon">📖</div><h3>4. Mathematics Library <span class="arrow">›</span></h3>
-   <p>Formula Bank, Daily Challenge, Concepts, Practice and Revision.</p>
-  </div>
-  <div class="card clickable" onclick="showPage('calendar')">
-   <div class="card-icon">📅</div><h3>5. Study Calendar <span class="arrow">›</span></h3>
-   <p>Plan study sessions, tasks, revision and exam dates.</p>
-  </div>
-  <div class="card clickable" onclick="showPage('performance')">
-   <div class="card-icon">📊</div><h3>6. My Performance <span class="arrow">›</span></h3>
-   <p>Test history, accuracy, study time and progress.</p>
-  </div>
- </div>
- <div class="notice" style="margin-top:18px">
-  💡 Your progress is saved in this browser on this device. For syncing between devices or user accounts, a secure backend will be needed.
- </div>
+<section class="page active" id="homePage">
+
+    <div class="hero-section">
+
+        <div class="hero-label">
+            Learn • Practice • Achieve
+        </div>
+
+        <h1 class="hero-title">
+            Welcome to <span>MATHAVIX</span>
+        </h1>
+
+        <p class="hero-description">
+            Your mathematics learning space for M.Sc studies,
+            university examinations, previous-year papers and
+            advanced CSIR-NET Mathematical Sciences preparation.
+        </p>
+
+        <button
+            class="primary-button"
+            onclick="showPage('materialsPage')">
+            Explore Study Materials →
+        </button>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2 class="section-title">
+                Explore <span>MATHAVIX</span>
+            </h2>
+
+            <p class="section-description">
+                Choose your learning section
+            </p>
+        </div>
+    </div>
+
+    <!-- FOUR MAIN CARDS -->
+
+    <div class="main-card-grid">
+
+        <article
+            class="main-card"
+            onclick="showPage('materialsPage')">
+
+            <div class="card-icon">📚</div>
+
+            <h3 class="card-title">
+                Study Materials
+            </h3>
+
+            <p class="card-description">
+                M.Sc Mathematics Semester 1, 2, 3 and 4 notes.
+            </p>
+
+            <span class="card-arrow">→</span>
+
+        </article>
+
+        <article
+            class="main-card"
+            onclick="showPage('pyqPage')">
+
+            <div class="card-icon">📄</div>
+
+            <h3 class="card-title">
+                Previous Year Papers
+            </h3>
+
+            <p class="card-description">
+                OU M.Sc Mathematics previous-year paper collection.
+            </p>
+
+            <span class="card-arrow">→</span>
+
+        </article>
+
+        <article
+            class="main-card"
+            onclick="showPage('testPage')">
+
+            <div class="card-icon">🎯</div>
+
+            <h3 class="card-title">
+                Online Test Series
+            </h3>
+
+            <p class="card-description">
+                CSIR-NET Mathematical Sciences practice and mock tests.
+            </p>
+
+            <span class="card-arrow">→</span>
+
+        </article>
+
+        <article
+            class="main-card"
+            onclick="showPage('speedPage')">
+
+            <div class="card-icon">⚡</div>
+
+            <h3 class="card-title">
+                Speed Maths
+            </h3>
+
+            <p class="card-description">
+                Mathematical shortcuts, formulas and quick practice.
+            </p>
+
+            <span class="card-arrow">→</span>
+
+        </article>
+
+    </div>
+
+    <div class="info-strip">
+
+        <div class="info-strip-title">
+            ✨ Your Mathematics Journey
+        </div>
+
+        <p class="info-strip-text">
+            Prepare for university examinations and competitive
+            mathematics examinations with organized study resources,
+            practice questions and revision tools.
+        </p>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2 class="section-title">
+                Learning <span>Focus</span>
+            </h2>
+
+            <p class="section-description">
+                Important mathematics areas
+            </p>
+        </div>
+    </div>
+
+    <div class="speed-grid">
+
+        <div class="speed-card">
+            <h3>Real Analysis</h3>
+            <p>Sequences, series, continuity and convergence.</p>
+        </div>
+
+        <div class="speed-card">
+            <h3>Linear Algebra</h3>
+            <p>Vector spaces, matrices and linear transformations.</p>
+        </div>
+
+        <div class="speed-card">
+            <h3>Abstract Algebra</h3>
+            <p>Groups, rings, fields and homomorphisms.</p>
+        </div>
+
+        <div class="speed-card">
+            <h3>Complex Analysis</h3>
+            <p>Analytic functions, residues and contour integration.</p>
+        </div>
+
+    </div>
+
 </section>
 
-<!-- STUDY MATERIALS -->
-<section id="materials" class="page">
- <div class="back-row"><button class="btn secondary small" onclick="showPage('home')">← Back</button><h2>Study Materials</h2></div>
- <p class="muted">M.Sc. Mathematics – 1st Semester, Osmania University</p>
- <div class="field"><input id="materialSearch" placeholder="Search subjects or material..." oninput="renderMaterials()"></div>
- <div id="subjectList" class="grid"></div>
- <div id="subjectDetail" class="hidden"></div>
- <div class="section-heading"><h2>Internal Examinations</h2></div>
- <div class="grid">
-  <div class="card clickable" onclick="showInternal(1)">
-   <div class="card-icon">📄</div><h3>Internal Examination 1</h3><p>Five subject-wise internal question papers.</p>
-  </div>
-  <div class="card clickable" onclick="showInternal(2)">
-   <div class="card-icon">📑</div><h3>Internal Examination 2</h3><p>Five subject-wise internal question papers.</p>
-  </div>
- </div>
- <div id="internalDetail" class="hidden" style="margin-top:15px"></div>
- <div class="section-heading"><h2>External Examination</h2></div>
- <div class="card">
-  <h3>External Exam Preparation</h3>
-  <p>External question papers, practice sets and additional resources will appear here when added.</p>
-  <span class="badge">Coming Soon</span>
- </div>
+<!-- =========================================
+     STUDY MATERIALS PAGE
+     PART 2 WILL ADD ALL SEMESTERS AND FILES
+========================================= -->
+
+<section class="page" id="materialsPage">
+
+    <div class="section-heading">
+        <div>
+            <h2 class="section-title">
+                Study <span>Materials</span>
+            </h2>
+
+            <p class="section-description">
+                M.Sc Mathematics - Semester-wise resources
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h3 class="panel-title">
+            Select Your Semester
+        </h3>
+
+        <div class="semester-grid">
+
+            <button class="semester-button"
+                onclick="showSemester(1)">
+                Semester 1
+                <span>Core Subjects</span>
+            </button>
+
+            <button class="semester-button"
+                onclick="showSemester(2)">
+                Semester 2
+                <span>Core Subjects</span>
+            </button>
+
+            <button class="semester-button"
+                onclick="showSemester(3)">
+                Semester 3
+                <span>Core & Electives</span>
+            </button>
+
+            <button class="semester-button"
+                onclick="showSemester(4)">
+                Semester 4
+                <span>Advanced Subjects</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="semesterContent">
+
+        <div class="panel">
+            <h3 class="panel-title">Select a Semester</h3>
+            <p class="muted-text">
+                Choose Semester 1, 2, 3 or 4 to explore subjects
+                and their available study resources.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- PART 2 INSERTS THE FULL SEMESTER CATALOGUE HERE -->
+
 </section>
 
-<!-- ONLINE TESTS -->
-<section id="tests" class="page">
- <div class="back-row"><button class="btn secondary small" onclick="showPage('home')">← Back</button><h2>Online Test Series</h2></div>
- <div class="notice">
-  Original CSIR-UGC NET Mathematical Sciences-style practice questions. These are practice questions, not official or copied previous-year questions. Check the official syllabus and exam pattern for your target examination.
- </div>
- <div class="section-heading"><h2>Choose Your Subject</h2></div>
- <div id="testSubjects" class="grid"></div>
- <div id="testSetup" class="hidden card" style="margin-top:18px">
-  <h3 id="setupTitle">Test Setup</h3>
-  <p class="muted" id="setupDescription"></p>
-  <div class="form-grid">
-   <div class="field"><label>Number of questions</label>
-    <select id="testCount"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="20">20 Questions</option></select>
-   </div>
-   <div class="field"><label>Time limit</label>
-    <select id="testDuration"><option value="10">10 Minutes</option><option value="20" selected>20 Minutes</option><option value="30">30 Minutes</option><option value="60">60 Minutes</option></select>
-   </div>
-   <div class="field"><label>Mark per question</label>
-    <select id="testMark"><option value="2" selected>2 Marks</option><option value="1">1 Mark</option></select>
-   </div>
-  </div>
-  <button class="btn" onclick="startSubjectTest()">Start Test</button>
- </div>
- <div id="testArea" class="hidden"></div>
- <div id="testResult" class="hidden"></div>
+<!-- =========================================
+     ONLINE TEST SERIES PAGE
+     PART 3 AND 4 WILL COMPLETE THIS SECTION
+========================================= -->
+
+<section class="page" id="testPage">
+
+    <div class="section-heading">
+        <div>
+            <h2 class="section-title">
+                CSIR-NET <span>Test Series</span>
+            </h2>
+
+            <p class="section-description">
+                Mathematical Sciences practice centre
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="status-label">
+            ADVANCED PRACTICE CENTRE
+        </div>
+
+        <h3 class="panel-title" style="margin-top:12px">
+            Configure Your Test
+        </h3>
+
+        <p class="muted-text">
+            Select a subject, examination part and test duration.
+            Available questions will be shown in the test.
+        </p>
+
+        <hr class="divider">
+
+        <div class="test-setup-grid">
+
+            <div class="form-group">
+                <label class="form-label" for="testSubject">
+                    Subject
+                </label>
+
+                <select class="form-control" id="testSubject">
+                    <option value="all">All Subjects</option>
+                    <option value="real-analysis">Real Analysis</option>
+                    <option value="linear-algebra">Linear Algebra</option>
+                    <option value="abstract-algebra">Abstract Algebra</option>
+                    <option value="complex-analysis">Complex Analysis</option>
+                    <option value="ode">Ordinary Differential Equations</option>
+                    <option value="pde">Partial Differential Equations</option>
+                    <option value="topology">Topology</option>
+                    <option value="numerical-analysis">Numerical Analysis</option>
+                    <option value="probability">Probability</option>
+                    <option value="statistics">Statistics</option>
+                    <option value="operations-research">Operations Research</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="testPart">
+                    Examination Part
+                </label>
+
+                <select class="form-control" id="testPart">
+                    <option value="all">Full Practice</option>
+                    <option value="A">Part A</option>
+                    <option value="B">Part B</option>
+                    <option value="C">Part C</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="testDuration">
+                    Duration
+                </label>
+
+                <select class="form-control" id="testDuration">
+                    <option value="30">30 Minutes</option>
+                    <option value="60">60 Minutes</option>
+                    <option value="180">180 Minutes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="questionCount">
+                    Number of Questions
+                </label>
+
+                <select class="form-control" id="questionCount">
+                    <option value="10">10 Questions</option>
+                    <option value="20">20 Questions</option>
+                    <option value="30">30 Questions</option>
+                    <option value="50">50 Questions</option>
+                    <option value="100">100 Questions</option>
+                    <option value="120">120 Questions</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button
+            class="primary-button"
+            type="button"
+            onclick="startTest()">
+            Start Test →
+        </button>
+
+    </div>
+
+    <!-- TEST INTERFACE WILL BE COMPLETED IN PART 3 AND 4 -->
+
+    <div id="testWorkspace" hidden>
+
+        <div class="panel">
+
+            <div class="timer-display" id="testTimer">
+                00:00
+            </div>
+
+            <p class="muted-text" style="text-align:center">
+                Remaining Test Time
+            </p>
+
+        </div>
+
+        <div id="questionWorkspace"></div>
+
+        <div id="questionPalette"></div>
+
+    </div>
+
+    <div id="testResult" hidden></div>
+
 </section>
 
-<!-- SPEED MATHS -->
-<section id="speed" class="page">
- <div class="back-row"><button class="btn secondary small" onclick="showPage('home')">← Back</button><h2>Speed Maths</h2></div>
- <p class="muted">Improve mental calculation speed through timed practice.</p>
- <div id="speedSetup" class="card">
-  <h3>Configure Your Speed Test</h3>
-  <div class="form-grid">
-   <div class="field"><label>Test duration</label>
-    <select id="speedDuration"><option value="1">1 Minute</option><option value="2">2 Minutes</option><option value="5" selected>5 Minutes</option><option value="10">10 Minutes</option></select>
-   </div>
-   <div class="field"><label>Number of questions</label>
-    <select id="speedCount"><option>10</option><option selected>20</option><option>30</option><option>50</option></select>
-   </div>
-   <div class="field"><label>Difficulty</label>
-    <select id="speedDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
-   </div>
-   <div class="field"><label>Topic</label>
-    <select id="speedTopic">
-     <option value="mixed">Mixed Practice</option>
-     <option value="addition">Addition</option>
-     <option value="subtraction">Subtraction</option>
-     <option value="multiplication">Multiplication</option>
-     <option value="division">Division</option>
-     <option value="square">Squares</option>
-     <option value="percentage">Percentages</option>
-     <option value="fraction">Fractions</option>
-    </select>
-   </div>
-  </div>
-  <button class="btn" onclick="startSpeedTest()">⚡ Start Speed Test</button>
- </div>
- <div id="speedArea" class="hidden"></div>
- <div id="speedResult" class="hidden"></div>
+<!-- =========================================
+     SPEED MATHS PAGE
+     PART 4 WILL ADD INTERACTIVE FUNCTIONS
+========================================= -->
+
+<section class="page" id="speedPage">
+
+    <div class="section-heading">
+        <div>
+            <h2 class="section-title">
+                Speed <span>Maths</span>
+            </h2>
+
+            <p class="section-description">
+                Improve calculation speed and mathematical accuracy.
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h3 class="panel-title">
+            Quick Mathematics Practice
+        </h3>
+
+        <p class="muted-text">
+            Learn calculation techniques, important formulas
+            and shortcuts for competitive examinations.
+        </p>
+
+    </div>
+
+    <div class="speed-grid">
+
+        <div class="speed-card">
+            <h3>Algebra Formulas</h3>
+            <p>Important algebraic identities and simplification.</p>
+        </div>
+
+        <div class="speed-card">
+            <h3>Calculus Formulas</h3>
+            <p>Differentiation and integration revision.</p>
+        </div>
+
+        <div class="speed-card">
+            <h3>Number System</h3>
+            <p>Divisibility, factors and number properties.</p>
+        </div>
+
+        <div class="speed-card">
+            <h3>Probability</h3>
+            <p>Basic probability rules and applications.</p>
+        </div>
+
+    </div>
+
+    <div class="panel" style="margin-top:17px">
+
+        <h3 class="panel-title">
+            Daily Calculation Challenge
+        </h3>
+
+        <p class="muted-text">
+            Interactive challenges and score tracking will be
+            added in the final JavaScript section.
+        </p>
+
+        <div id="speedChallenge"></div>
+
+    </div>
+
 </section>
 
-<!-- MATHEMATICS LIBRARY -->
-<section id="library" class="page">
- <div class="back-row"><button class="btn secondary small" onclick="showPage('home')">← Back</button><h2>Mathematics Library</h2></div>
- <p class="muted">Choose a library section to explore its related content.</p>
- <div class="grid">
-  <div class="card clickable" onclick="showLibrarySection('formulas')"><div class="card-icon">∑</div><h3>Formula Bank</h3><p>Important formulas arranged by topic and subject.</p></div>
-  <div class="card clickable" onclick="showLibrarySection('challenge')"><div class="card-icon">🎯</div><h3>Daily Maths Challenge</h3><p>A new practice question every day.</p></div>
-  <div class="card clickable" onclick="showLibrarySection('concepts')"><div class="card-icon">📘</div><h3>Mathematics Concepts</h3><p>Definitions, theorems and basic explanations.</p></div>
-  <div class="card clickable" onclick="showLibrarySection('practice')"><div class="card-icon">✍️</div><h3>Practice Questions</h3><p>Topic-wise questions with answers.</p></div>
-  <div class="card clickable" onclick="showLibrarySection('revision')"><div class="card-icon">🔁</div><h3>Revision Centre</h3><p>Quick revision and important points.</p></div>
-  <div class="card clickable" onclick="showLibrarySection('bookmarks')"><div class="card-icon">🔖</div><h3>My Bookmarks</h3><p>Saved formulas and learning items.</p></div>
-  <div class="card clickable" onclick="showLibrarySection('calculator')"><div class="card-icon">🧮</div><h3>Scientific Calculator</h3><p>Calculate expressions and common functions.</p></div>
- </div>
- <div id="libraryContent" class="hidden" style="margin-top:20px"></div>
-</section>
+<!-- =========================================
+     PREVIOUS YEAR PAPERS PAGE
+     PART 2 WILL ADD THE FULL OU PYQ LIST
+========================================= -->
 
-<!-- CALENDAR -->
-<section id="calendar" class="page">
- <div class="back-row"><button class="btn secondary small" onclick="showPage('home')">← Back</button><h2>Advanced Study Calendar</h2></div>
- <div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-   <button class="btn secondary small" onclick="changeMonth(-1)">‹ Previous</button>
-   <h3 id="monthTitle"></h3>
-   <button class="btn secondary small" onclick="changeMonth(1)">Next ›</button>
-  </div>
-  <div class="calendar-grid" id="calendarHead"></div>
-  <div class="calendar-grid" id="calendarDays"></div>
-  <p class="small-text">Tap a date to view tasks for that day. A gold dot means tasks are scheduled.</p>
- </div>
- <div class="section-heading"><h2>Add Study Task</h2></div>
- <div class="card">
-  <div class="form-grid">
-   <div class="field"><label>Task name</label><input id="taskName" placeholder="Example: Abstract Algebra revision"></div>
-   <div class="field"><label>Subject</label>
-    <select id="taskSubject">
-     <option>Abstract Algebra</option><option>Mathematical Analysis</option><option>Ordinary Differential Equations</option><option>Numerical Analysis</option><option>Elementary Number Theory</option><option>CSIR NET Part A</option><option>Speed Maths</option><option>Other</option>
-    </select>
-   </div>
-   <div class="field"><label>Date</label><input type="date" id="taskDate"></div>
-   <div class="field"><label>Start time</label><input type="time" id="taskStart"></div>
-   <div class="field"><label>End time</label><input type="time" id="taskEnd"></div>
-   <div class="field"><label>Task type</label>
-    <select id="taskType"><option>Study</option><option>Revision</option><option>Exam</option><option>Assignment</option><option>Mock Test</option></select>
-   </div>
-  </div>
-  <button class="btn" onclick="addTask()">+ Add to Calendar</button>
- </div>
- <div class="section-heading"><h2 id="selectedDateTitle">Selected Date Tasks</h2></div>
- <div id="dayTasks"></div>
- <div class="section-heading"><h2>Study Time Tracker</h2></div>
- <div class="card">
-  <p class="muted">Record your actual study time. You can also record time spent completing tests.</p>
-  <div class="form-grid">
-   <div class="field"><label>Study duration (minutes)</label><input type="number" id="studyMinutes" min="1" placeholder="60"></div>
-   <div class="field"><label>Study subject</label><select id="studySubject"><option>Abstract Algebra</option><option>Mathematical Analysis</option><option>ODE</option><option>Numerical Analysis</option><option>Elementary Number Theory</option><option>CSIR NET</option><option>Other</option></select></div>
-  </div>
-  <button class="btn" onclick="recordStudy()">Save Study Time</button>
-  <p id="studyMessage" class="small-text"></p>
- </div>
-</section>
+<section class="page" id="pyqPage">
 
-<!-- PERFORMANCE -->
-<section id="performance" class="page">
- <div class="back-row"><button class="btn secondary small" onclick="showPage('home')">← Back</button><h2>My Performance</h2></div>
- <div class="stat-grid">
-  <div class="stat"><strong id="perfAttempts">0</strong><span>Tests attempted</span></div>
-  <div class="stat"><strong id="perfAverage">0%</strong><span>Average percentage</span></div>
-  <div class="stat"><strong id="perfCorrect">0</strong><span>Total correct</span></div>
-  <div class="stat"><strong id="perfStudy">0h</strong><span>Total study time</span></div>
- </div>
- <div class="section-heading"><h2>Subject Performance</h2></div>
- <div id="subjectPerformance"></div>
- <div class="section-heading"><h2>Test History</h2></div>
- <div id="historyList"></div>
- <button class="btn secondary small" onclick="exportProgress()">Export My Progress</button>
+    <div class="section-heading">
+        <div>
+            <h2 class="section-title">
+                Previous Year <span>Papers</span>
+            </h2>
+
+            <p class="section-description">
+                Osmania University M.Sc Mathematics
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <h3 class="panel-title">
+            Select Semester
+        </h3>
+
+        <div class="semester-grid">
+
+            <button class="semester-button"
+                onclick="showPYQSemester(1)">
+                Semester 1
+                <span>Available papers</span>
+            </button>
+
+            <button class="semester-button"
+                onclick="showPYQSemester(2)">
+                Semester 2
+                <span>Available papers</span>
+            </button>
+
+            <button class="semester-button"
+                onclick="showPYQSemester(3)">
+                Semester 3
+                <span>Coming Soon</span>
+            </button>
+
+            <button class="semester-button"
+                onclick="showPYQSemester(4)">
+                Semester 4
+                <span>Coming Soon</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="pyqContent"></div>
+
+    <!-- PART 2 WILL ADD OU PYQ FILE CATALOGUE HERE -->
+
 </section>
 
 </main>
 
-<nav class="bottom-nav">
- <button onclick="showPage('home')"><span>⌂</span>Home</button>
- <button onclick="showPage('materials')"><span>📚</span>Materials</button>
- <button onclick="showPage('tests')"><span>📝</span>Tests</button>
- <button onclick="showPage('speed')"><span>⚡</span>Speed</button>
- <button onclick="showPage('library')"><span>📖</span>Library</button>
-</nav>
+<!-- FOOTER -->
 
-<footer>
- <strong style="color:var(--gold)">MATHAVIX</strong>
- <p>Master Mathematics. Build Your Future.</p>
- <p>Osmania University • M.Sc Mathematics Semester 1</p>
- <p>Educational practice portal. Verify official syllabus, exam dates and marking rules with the university or examination authority.</p>
+<footer class="app-footer">
+    <strong>MATHAVIX</strong>
+    <p>Learn Mathematics. Think Logically. Achieve More.</p>
+    <p>Educational platform for mathematics learners.</p>
 </footer>
 
-<script>
-"use strict";
+<!-- BOTTOM NAVIGATION -->
 
-/* =========================================
-   MATHAVIX APPLICATION DATA
-========================================= */
+<nav class="bottom-navigation" aria-label="Main navigation">
 
-const subjects = [
- {name:"Abstract Algebra",color:"#3b82f6",icon:"🔷"},
- {name:"Mathematical Analysis",color:"#16a34a",icon:"📈"},
- {name:"Ordinary Differential Equations",color:"#a78bfa",icon:"∫"},
- {name:"Numerical Analysis",color:"#f59e0b",icon:"🔢"},
- {name:"Elementary Number Theory",color:"#06b6d4",icon:"🔐"}
-];
+    <button class="nav-item active"
+        onclick="showPage('homePage')"
+        data-page="homePage">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+    </button>
 
-const materials = {
- "Abstract Algebra":[
-  ["Abstract Algebra Unit 1.pdf","PDF"],
-  ["Abstract Algebra Unit 2.pdf","PDF"],
-  ["Abstract Algebra Unit 3.pdf","PDF"],
-  ["Abstract Algebra Unit 4.pdf","PDF"],
-  ["Abstract Algebra textBook.pdf","PDF"],
-  ["Abstract_Algebra_Complete_Notes.pdf","PDF"]
- ],
- "Mathematical Analysis":[
-  ["Mathematical Analysis Complete Note.pdf","PDF"],
-  ["Mathematical_Analysis_Unit_1.pdf","PDF"],
-  ["Mathematical_Analysis_Unit_2.pdf","PDF"],
-  ["Mathematical_Analysis_Unit_3.pdf","PDF"],
-  ["Mathematical_Analysis_Unit_4.pdf","PDF"]
- ],
- "Ordinary Differential Equations":[
-  ["Ordinary Differential Equations Complete Note.pdf","PDF"],
-  ["ODE_Unit_1.pdf","PDF"],
-  ["ODE_Unit_2.pdf","PDF"],
-  ["ODE_Unit_3.pdf","PDF"],
-  ["ODE_Unit_4.pdf","PDF"]
- ],
- "Numerical Analysis":[
-  ["Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf","PDF"],
-  ["NA UNIT 1.pdf","PDF"],
-  ["NA UNIT 2.pdf","PDF"],
-  ["NA UNIT 3.pdf","PDF"],
-  ["NA UNIT 4.pdf","PDF"]
- ],
- "Elementary Number Theory":[
-  ["Elementary Number Theory Complete Notes.pdf","PDF"],
-  ["ENT_Unit_1.pdf","PDF"],
-  ["ENT_Unit_2.pdf","PDF"],
-  ["ENT_Unit_3.pdf","PDF"],
-  ["ENT_Unit_4.pdf","PDF"]
- ]
-};
+    <button class="nav-item"
+        onclick="showPage('materialsPage')"
+        data-page="materialsPage">
+        <span class="nav-icon">▤</span>
+        <span>Materials</span>
+    </button>
 
-const internalFiles = {
- 1:{
-  "Abstract Algebra":"Abstract Algebra 1st Internal.png",
-  "Mathematical Analysis":"Mathematical Analysis 1st Internal.png",
-  "Ordinary Differential Equations":"ODE 1st Internal.jpg",
-  "Numerical Analysis":"NA 1st Internal.jpg",
-  "Elementary Number Theory":"ENT 1st Internal.jpg"
- },
- 2:{
-  "Abstract Algebra":"Osmania University Paper I Abstract Algebra Internal II.pdf",
-  "Mathematical Analysis":"Osmania University Paper II Mathematical Analysis Internal II.pdf",
-  "Ordinary Differential Equations":"Osmania University Paper III Ordinary Differential Equations Internal II.pdf",
-  "Numerical Analysis":"Osmania University Paper IV Numerical Analysis Internal II.pdf",
-  "Elementary Number Theory":"Osmania University Paper V Elementary Number Theory Internal II.pdf"
- }
-};
+    <button class="nav-item"
+        onclick="showPage('testPage')"
+        data-page="testPage">
+        <span class="nav-icon">◎</span>
+        <span>Test</span>
+    </button>
 
-/* Original practice questions written for this learning portal.
-   These are illustrative CSIR-NET-style questions, not official papers. */
+    <button class="nav-item"
+        onclick="showPage('speedPage')"
+        data-page="speedPage">
+        <span class="nav-icon">ϟ</span>
+        <span>Speed</span>
+    </button>
 
-const questionBank = {
- "Abstract Algebra":[
-  {q:"Let G be a finite group and H a subgroup of G. Which statement is always true?",o:["|H| divides |G|","H is always normal in G","G is always abelian","Every element of G has order |G|"],a:0,e:"By Lagrange's theorem, the order of a subgroup divides the order of a finite group."},
-  {q:"The number of generators of a cyclic group of order 12 is:",o:["2","4","6","12"],a:1,e:"A cyclic group of order n has φ(n) generators. φ(12)=4."},
-  {q:"Which of the following groups is necessarily abelian?",o:["S₃","A₄","Every cyclic group","D₄"],a:2,e:"Every cyclic group is abelian because all elements are powers of one generator."},
-  {q:"The kernel of a group homomorphism φ:G→K is always:",o:["A subgroup only","A normal subgroup of G","A cyclic subgroup","The whole group"],a:1,e:"The kernel is normal in G because φ(gxg⁻¹)=φ(g)φ(x)φ(g)⁻¹=e when x is in the kernel."},
-  {q:"The quotient group G/N is defined when N is:",o:["Any subset","Any subgroup","A normal subgroup","A cyclic subgroup"],a:2,e:"The quotient G/N has a group structure when N is normal in G."},
-  {q:"In a field F, every non-zero element has:",o:["An additive inverse only","A multiplicative inverse","Order two","No inverse"],a:1,e:"A field has multiplicative inverses for all non-zero elements."},
-  {q:"The order of an element g in a finite group divides:",o:["The order of the group","The number of subgroups only","The number of generators","The identity"],a:0,e:"The cyclic subgroup generated by g has order equal to the order of g; apply Lagrange's theorem."},
-  {q:"Which polynomial is irreducible over ℝ?",o:["x²+1","x²−1","x²−4","x²−2"],a:0,e:"x²+1 has no real roots and cannot factor into linear factors over ℝ."},
-  {q:"A ring with identity in which every non-zero element is invertible is:",o:["An integral domain only","A field","A group only","A module"],a:1,e:"A field is a commutative ring with identity where every non-zero element has a multiplicative inverse."},
-  {q:"The order of the permutation (1 2 3)(4 5) in S₅ is:",o:["2","3","5","6"],a:3,e:"Disjoint cycle lengths are 3 and 2. The order is lcm(3,2)=6."}
- ],
- "Mathematical Analysis":[
-  {q:"If a sequence converges in a metric space, then it is:",o:["Always divergent","Cauchy","Always monotone","Unbounded"],a:1,e:"Every convergent sequence in a metric space is Cauchy."},
-  {q:"Which property characterizes compact subsets of ℝ?",o:["Open and unbounded","Closed and bounded","Countable","Dense"],a:1,e:"By the Heine–Borel theorem, a subset of ℝ is compact exactly when it is closed and bounded."},
-  {q:"The series Σ(1/n²), n=1 to infinity, is:",o:["Divergent","Conditionally convergent","Absolutely convergent","Oscillatory"],a:2,e:"It is a p-series with p=2>1, so it converges absolutely."},
-  {q:"A continuous function on a compact interval [a,b] is:",o:["Always differentiable","Bounded and attains its bounds","Always constant","Unbounded"],a:1,e:"The extreme value theorem guarantees boundedness and attainment of maximum and minimum."},
-  {q:"If f is differentiable at a point, then f is:",o:["Continuous there","Always analytic","Always constant","Discontinuous there"],a:0,e:"Differentiability implies continuity."},
-  {q:"The radius of convergence of Σ xⁿ/n is:",o:["0","1","2","∞"],a:1,e:"The root or ratio test gives radius of convergence R=1."},
-  {q:"Every uniformly convergent sequence of continuous functions has a limit that is:",o:["Continuous","Differentiable","Analytic","Constant"],a:0,e:"A uniform limit of continuous functions is continuous."},
-  {q:"The sequence (−1)ⁿ/n converges to:",o:["1","−1","0","Does not converge"],a:2,e:"Its absolute value is 1/n, which tends to zero."},
-  {q:"Which test is particularly useful for a positive-term series when the terms behave like 1/nᵖ?",o:["Ratio test only","Limit comparison test","Alternating test only","Cauchy sequence test"],a:1,e:"The limit comparison test compares a positive series with a known p-series."},
-  {q:"If f is continuous on [a,b], then f is:",o:["Uniformly continuous","Always differentiable","Always monotonic","Always one-to-one"],a:0,e:"The Heine–Cantor theorem states that a continuous function on a compact metric space is uniformly continuous."}
- ],
- "Ordinary Differential Equations":[
-  {q:"The general solution of y′=ky, where k is constant, is:",o:["Ceᵏˣ","Cxᵏ","C+kx","Ceˣ+k"],a:0,e:"Separating variables gives dy/y=k dx, hence y=Ceᵏˣ."},
-  {q:"The order of the differential equation y′′′+y′+y=0 is:",o:["1","2","3","4"],a:2,e:"The highest derivative present is the third derivative."},
-  {q:"The Wronskian of two solutions y₁,y₂ is:",o:["y₁+y₂","y₁y₂′−y₂y₁′","y₁′+y₂′","y₁/y₂"],a:1,e:"The Wronskian is the determinant y₁y₂′−y₂y₁′."},
-  {q:"For a linear homogeneous second-order ODE, two linearly independent solutions form:",o:["A fundamental set","A singular solution","A boundary condition","An integrating factor"],a:0,e:"Two linearly independent solutions form a fundamental solution set."},
-  {q:"The equation y′+P(x)y=Q(x) is:",o:["Bernoulli only","First-order linear","Second-order linear","Exact always"],a:1,e:"It is the standard form of a first-order linear differential equation."},
-  {q:"The integrating factor for y′+P(x)y=Q(x) is:",o:["e^(∫P dx)","e^(∫Q dx)","P/Q","∫P dx"],a:0,e:"The integrating factor is exp(∫P(x)dx)."},
-  {q:"A solution satisfying an additional condition such as y(0)=1 is called:",o:["General solution","Particular solution","Complementary equation","Auxiliary equation"],a:1,e:"An initial condition selects a particular solution from the general family."},
-  {q:"The characteristic equation for y′′−5y′+6y=0 is:",o:["m²+5m+6=0","m²−5m+6=0","m²−6=0","m−5=0"],a:1,e:"Replace y′′ by m² and y′ by m to obtain m²−5m+6=0."},
-  {q:"If the characteristic roots are distinct real roots r₁,r₂, the complementary solution is:",o:["C₁eʳ¹ˣ+C₂eʳ²ˣ","(C₁+C₂x)eʳ¹ˣ","C₁cos x+C₂sin x","C₁+C₂x"],a:0,e:"Distinct real characteristic roots produce two independent exponential solutions."},
-  {q:"A second-order linear ODE with continuous coefficients has:",o:["A unique solution for any initial values at an ordinary point","No solution","Only one constant","Always periodic solutions"],a:0,e:"The existence and uniqueness theorem applies under continuity assumptions on the coefficients and forcing term."}
- ],
- "Numerical Analysis":[
-  {q:"The Newton–Raphson iteration for solving f(x)=0 is:",o:["xₙ₊₁=xₙ+f(xₙ)","xₙ₊₁=xₙ−f(xₙ)/f′(xₙ)","xₙ₊₁=f′(xₙ)","xₙ₊₁=xₙf′(xₙ)"],a:1,e:"Newton's method uses the tangent-line approximation to update the root."},
-  {q:"The order of convergence of the bisection method is:",o:["Quadratic","Linear","Cubic","Exponential"],a:1,e:"The interval length is halved at every iteration, giving linear convergence."},
-  {q:"The truncation error of the composite trapezoidal rule is generally:",o:["O(h)","O(h²)","O(h³)","O(h⁴)"],a:1,e:"The composite trapezoidal rule has global error of order h² for sufficiently smooth functions."},
-  {q:"A numerical method is stable if:",o:["Small errors remain controlled","Errors always vanish immediately","It has no truncation error","It uses no arithmetic"],a:0,e:"Stability means perturbations and rounding errors do not grow uncontrollably."},
-  {q:"The forward difference approximation to f′(x) is:",o:["[f(x+h)−f(x)]/h","[f(x)−f(x−h)]/h²","f(x+h)+f(x)","f(x)/h²"],a:0,e:"The forward difference quotient approximates the first derivative."},
-  {q:"The bisection method requires:",o:["f(a)f(b)<0 for a continuous function","f′(x)=0","A polynomial only","A complex interval"],a:0,e:"A sign change across the interval guarantees a root by the intermediate value theorem."},
-  {q:"The Gauss–Seidel method updates variables using:",o:["Only old values","Latest available updated values","Random values","Exact inverse only"],a:1,e:"Gauss–Seidel uses newly computed components immediately in the same iteration."},
-  {q:"Simpson's 1/3 rule requires the number of subintervals to be:",o:["Odd","Even","Prime","Zero"],a:1,e:"Simpson's composite 1/3 rule uses pairs of subintervals, so n must be even."},
-  {q:"The absolute error is:",o:["|True value−Approximate value|","Approximate/True","True+Approximate","Always zero"],a:0,e:"Absolute error is the magnitude of the difference between exact and approximate values."},
-  {q:"The order of accuracy of the central difference formula for the first derivative is:",o:["O(h)","O(h²)","O(h³)","O(1)"],a:1,e:"The symmetric central difference has leading truncation error proportional to h²."}
- ],
- "Elementary Number Theory":[
-  {q:"If p is prime and p divides ab, then:",o:["p divides a or p divides b","p divides both always","p divides neither","a=b"],a:0,e:"This is Euclid's lemma."},
-  {q:"Euler's totient φ(p), for a prime p, equals:",o:["p","p−1","p+1","1"],a:1,e:"Every integer from 1 to p−1 is relatively prime to p."},
-  {q:"The congruence ax≡b (mod m) has a solution if and only if:",o:["gcd(a,m)=1 always","gcd(a,m) divides b","m divides a","b=0"],a:1,e:"A linear congruence is solvable exactly when gcd(a,m) divides b."},
-  {q:"Fermat's little theorem states that for prime p and p∤a:",o:["aᵖ≡a mod p","aᵖ⁻¹≡1 mod p","a²≡1 mod p","pᵃ≡1 mod a"],a:1,e:"For p prime and a not divisible by p, a^(p−1) is congruent to 1 modulo p."},
-  {q:"The greatest common divisor of 84 and 30 is:",o:["2","3","6","12"],a:2,e:"84=2²·3·7 and 30=2·3·5, so gcd=2·3=6."},
-  {q:"If a≡b (mod m), then:",o:["m divides a−b","a=b necessarily","a+b=m","m is prime"],a:0,e:"Congruence modulo m means m divides the difference."},
-  {q:"The Chinese remainder theorem applies to moduli that are:",o:["Pairwise coprime","All equal","All prime powers of same prime","All even"],a:0,e:"For pairwise coprime moduli, the simultaneous congruence system has a unique solution modulo their product."},
-  {q:"The number of units modulo 10 is:",o:["2","4","5","10"],a:1,e:"The units are 1, 3, 7 and 9; hence φ(10)=4."},
-  {q:"A prime number has exactly how many positive divisors?",o:["1","2","3","Infinitely many"],a:1,e:"A prime has precisely 1 and itself as positive divisors."},
-  {q:"If gcd(a,m)=1, then a has:",o:["A multiplicative inverse modulo m","No inverse","Only an additive inverse","Infinite residues"],a:0,e:"An integer has a multiplicative inverse modulo m exactly when it is coprime to m."}
- ]
-};
+    <button class="nav-item"
+        onclick="showPage('pyqPage')"
+        data-page="pyqPage">
+        <span class="nav-icon">▧</span>
+        <span>PYQ</span>
+    </button>
 
-/* =========================================
-   STORAGE AND GLOBAL STATE
-========================================= */
+</nav>
 
-function readStore(key, fallback){
- try{
-  const v=localStorage.getItem(key);
-  return v===null?fallback:JSON.parse(v);
- }catch(e){return fallback;}
-}
-function saveStore(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));}
- catch(e){console.warn("Storage unavailable",e);}
-}
+<!-- PART 2, 3 AND 4 WILL CONTINUE BELOW -->
 
-let history=readStore("mathavix_history",[]);
-let tasks=readStore("mathavix_tasks",[]);
-let studyLogs=readStore("mathavix_study",[]);
-let bookmarks=readStore("mathavix_bookmarks",[]);
-let theme=readStore("mathavix_theme","dark");
-let activeSubject="";
-let activeQuestions=[];
-let answers={};
-let testTimer=null;
-let testStart=0;
-let testSeconds=0;
-let currentTestType="";
-let speedQuestions=[];
-let speedAnswers={};
-let selectedCalendarDate=new Date();
-let calendarMonth=new Date();
-let speedTimer=null;
-let speedStart=0;
-let speedRemaining=0;
-
-if(theme==="light")document.body.classList.add("light");
-
-/* =========================================
-   NAVIGATION
-========================================= */
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const target=document.getElementById(id);
- if(target)target.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="home")updateDashboard();
- if(id==="materials")renderMaterials();
- if(id==="tests")renderTestSubjects();
- if(id==="calendar")renderCalendar();
- if(id==="performance")renderPerformance();
-}
-function toggleTheme(){
- document.body.classList.toggle("light");
- theme=document.body.classList.contains("light")?"light":"dark";
- saveStore("mathavix_theme",theme);
-}
-
-/* =========================================
-   STUDY MATERIALS
-========================================= */
-
-function renderMaterials(){
- const q=(document.getElementById("materialSearch").value||"").toLowerCase();
- const list=document.getElementById("subjectList");
- list.innerHTML="";
- subjects.forEach((s,i)=>{
-  const names=materials[s.name]||[];
-  const matches=s.name.toLowerCase().includes(q)||names.some(x=>x[0].toLowerCase().includes(q));
-  if(!matches)return;
-  const card=document.createElement("div");
-  card.className="card clickable";
-  card.innerHTML=`<div class="card-icon">${s.icon}</div>
-   <h3>${escapeHTML(s.name)}</h3>
-   <p>${names.length} study resources available</p>
-   <p style="margin-top:12px;color:var(--gold)">Open subject →</p>`;
-  card.onclick=()=>openSubject(s.name);
-  list.appendChild(card);
- });
-}
-function openSubject(name){
- document.getElementById("subjectList").classList.add("hidden");
- const detail=document.getElementById("subjectDetail");
- detail.classList.remove("hidden");
- const files=materials[name]||[];
- detail.innerHTML=`<div class="back-row"><button class="btn secondary small" onclick="closeSubject()">← Subjects</button><h3>${escapeHTML(name)}</h3></div>`;
- files.forEach(f=>{
-  const url=encodeURIComponent(f[0]).replace(/%2F/g,"/");
-  detail.innerHTML+=`<div class="list-item">
-   <div><strong>📄 ${escapeHTML(f[0])}</strong><p>Study material PDF</p></div>
-   <a class="btn small" href="${url}" target="_blank" rel="noopener">Open</a>
-  </div>`;
- });
- detail.innerHTML+=`<div class="notice">If a file does not open, check that its exact filename in GitHub matches the filename shown here. All files are expected to be in the repository root.</div>`;
-}
-function closeSubject(){
- document.getElementById("subjectDetail").classList.add("hidden");
- document.getElementById("subjectList").classList.remove("hidden");
-}
-function showInternal(n){
- const box=document.getElementById("internalDetail");
- box.classList.remove("hidden");
- box.innerHTML=`<div class="back-row"><h3>Internal Examination ${n}</h3></div>`;
- subjects.forEach(s=>{
-  const file=internalFiles[n][s.name];
-  const url=encodeURIComponent(file);
-  const isImage=/\.(png|jpg|jpeg)$/i.test(file);
-  box.innerHTML+=`<div class="list-item">
-   <div><strong>${escapeHTML(s.name)}</strong><p>${escapeHTML(file)}</p></div>
-   <a class="btn small" target="_blank" rel="noopener" href="${url}">${isImage?"View Paper":"Open PDF"}</a>
-  </div>`;
- });
- box.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-/* =========================================
-   SUBJECT-WISE TEST SERIES
-========================================= */
-
-function renderTestSubjects(){
- const box=document.getElementById("testSubjects");
- box.innerHTML="";
- subjects.forEach(s=>{
-  const card=document.createElement("div");
-  card.className="card clickable";
-  card.innerHTML=`<div class="card-icon">${s.icon}</div><h3>${escapeHTML(s.name)}</h3>
-  <p>CSIR NET Mathematical Sciences-style practice questions.</p><p style="color:var(--gold);margin-top:12px">Choose test →</p>`;
-  card.onclick=()=>configureTest(s.name);
-  box.appendChild(card);
- });
-}
-function configureTest(name){
- activeSubject=name;
- document.getElementById("setupTitle").textContent=name+" Test";
- document.getElementById("setupDescription").textContent="Original CSIR-UGC NET-style practice. Select your question count and time limit.";
- document.getElementById("testSetup").classList.remove("hidden");
- document.getElementById("testArea").classList.add("hidden");
- document.getElementById("testResult").classList.add("hidden");
- document.getElementById("testSetup").scrollIntoView({behavior:"smooth"});
-}
-function startSubjectTest(){
- const source=questionBank[activeSubject]||[];
- const count=Math.min(Number(document.getElementById("testCount").value),source.length);
- activeQuestions=shuffle(source).slice(0,count);
- answers={};
- currentTestType="Subject Test";
- testSeconds=Number(document.getElementById("testDuration").value)*60;
- testStart=Date.now();
- document.getElementById("testSetup").classList.add("hidden");
- document.getElementById("testResult").classList.add("hidden");
- document.getElementById("testArea").classList.remove("hidden");
- renderQuestionTest();
- runTestTimer();
-}
-function renderQuestionTest(){
- const area=document.getElementById("testArea");
- area.innerHTML=`<div class="timer-box">
-  <div><strong>${escapeHTML(activeSubject)}</strong><div class="small-text">CSIR NET-style practice test</div></div>
-  <div class="timer" id="testClock">--:--</div>
- </div>
- <div style="margin:12px 0"><div class="progress-track"><div class="progress-fill" id="testProgress"></div></div></div>
- <div id="questionList"></div>
- <button class="btn" style="width:100%;margin-top:12px" onclick="submitSubjectTest(false)">Submit Test</button>`;
- const list=document.getElementById("questionList");
- activeQuestions.forEach((q,i)=>{
-  const div=document.createElement("div");
-  div.className="question-card";
-  let html=`<div class="question-number">QUESTION ${i+1} OF ${activeQuestions.length}</div>
-  <div class="question-text">${escapeHTML(q.q)}</div>`;
-  q.o.forEach((op,j)=>{
-   const checked=answers[i]===j?"checked":"";
-   html+=`<label class="option ${answers[i]===j?"selected":""}">
-   <input type="radio" name="q${i}" value="${j}" ${checked} onchange="setAnswer(${i},${j})">
-   <span><strong>${String.fromCharCode(65+j)}.</strong> ${escapeHTML(op)}</span></label>`;
-  });
-  div.innerHTML=html;
-  list.appendChild(div);
- });
- updateQuestionProgress();
-}
-function setAnswer(i,j){
- answers[i]=j;
- const all=document.querySelectorAll(`#questionList .question-card`);
- const card=all[i];
- card.querySelectorAll(".option").forEach((el,k)=>el.classList.toggle("selected",k===j));
- updateQuestionProgress();
-}
-function updateQuestionProgress(){
- const total=activeQuestions.length;
- const done=Object.keys(answers).length;
- const bar=document.getElementById("testProgress");
- if(bar)bar.style.width=(done/total*100)+"%";
-}
-function runTestTimer(){
- clearInterval(testTimer);
- updateTestClock();
- testTimer=setInterval(()=>{
-  testSeconds--;
-  updateTestClock();
-  if(testSeconds<=0)submitSubjectTest(true);
- },1000);
-}
-function updateTestClock(){
- const el=document.getElementById("testClock");
- if(!el)return;
- el.textContent=formatTime(testSeconds);
- if(testSeconds<=60)el.style.color="var(--red)";
-}
-function submitSubjectTest(auto){
- if(!activeQuestions.length)return;
- clearInterval(testTimer);
- const elapsed=Math.max(0,Math.floor((Date.now()-testStart)/1000));
- const maxMarks=activeQuestions.length*Number(document.getElementById("testMark").value);
- let correct=0,wrong=0,unanswered=0;
- activeQuestions.forEach((q,i)=>{
-  if(answers[i]===undefined)unanswered++;
-  else if(answers[i]===q.a)correct++;
-  else wrong++;
- });
- const marksPer=Number(document.getElementById("testMark").value);
- const score=correct*marksPer;
- const accuracy=correct/activeQuestions.length*100;
- const result={
-  type:"Subject Test",subject:activeSubject,correct,wrong,unanswered,
-  total:activeQuestions.length,score,maxMarks,accuracy,
-  seconds:elapsed,date:new Date().toISOString()
- };
- saveResult(result);
- showSubjectResult(result,auto);
-}
-function showSubjectResult(r,auto){
- document.getElementById("testArea").classList.add("hidden");
- const box=document.getElementById("testResult");
- box.classList.remove("hidden");
- box.innerHTML=`<div class="result-box">
-  <div class="pill">${auto?"Time ended – test submitted automatically":"Test submitted successfully"}</div>
-  <h2>Test Result</h2>
-  <div class="result-score">${r.score} / ${r.maxMarks}</div>
-  <p class="muted">${escapeHTML(r.subject)} • ${r.accuracy.toFixed(1)}% accuracy</p>
-  <div class="result-grid">
-   <div><strong>${r.correct}</strong><span>Correct</span></div>
-   <div><strong>${r.wrong}</strong><span>Incorrect</span></div>
-   <div><strong>${r.unanswered}</strong><span>Unanswered</span></div>
-   <div><strong>${formatTime(r.seconds)}</strong><span>Time taken</span></div>
-   <div><strong>${r.total}</strong><span>Total questions</span></div>
-   <div><strong>${r.accuracy.toFixed(1)}%</strong><span>Accuracy</span></div>
-  </div>
- </div>
- <div class="hero-actions">
-  <button class="btn" onclick="toggleSolutions()">View Solutions</button>
-  <button class="btn secondary" onclick="configureTest(activeSubject)">Retake Test</button>
-  <button class="btn secondary" onclick="showPage('tests')">Back to Subjects</button>
- </div>
- <div id="solutionsArea" class="hidden"></div>`;
- renderSolutions();
-}
-function renderSolutions(){
- const area=document.getElementById("solutionsArea");
- if(!area)return;
- area.innerHTML="<h3>Answer Review and Solutions</h3>";
- activeQuestions.forEach((q,i)=>{
-  const user=answers[i];
-  const good=user===q.a;
-  area.innerHTML+=`<div class="question-card">
-   <div class="question-number">QUESTION ${i+1}</div>
-   <div class="question-text">${escapeHTML(q.q)}</div>
-   <p class="${good?"correct":"incorrect"}">${user===undefined?"Not answered":good?"Your answer is correct":"Your answer is incorrect"}</p>
-   <p>Your answer: <strong>${user===undefined?"Not answered":String.fromCharCode(65+user)+". "+escapeHTML(q.o[user])}</strong></p>
-   <p class="correct">Correct answer: <strong>${String.fromCharCode(65+q.a)}. ${escapeHTML(q.o[q.a])}</strong></p>
-   <div class="solution"><strong>Explanation:</strong><br>${escapeHTML(q.e)}</div>
-  </div>`;
- });
-}
-function toggleSolutions(){
- const el=document.getElementById("solutionsArea");
- if(el)el.classList.toggle("hidden");
-}
-
-/* =========================================
-   SPEED MATHS ENGINE
-========================================= */
-
-function createSpeedQuestion(topic,difficulty){
- let a,b,answer,q,options;
- const level=difficulty==="Easy"?10:difficulty==="Medium"?50:200;
- const pick=(n)=>Math.floor(Math.random()*n)+1;
- const selected=topic==="mixed"?["addition","subtraction","multiplication","division","square","percentage","fraction"][pick(7)-1]:topic;
- if(selected==="addition"){
-  a=pick(level*2);b=pick(level*2);answer=a+b;q=`Calculate ${a} + ${b}.`;
- }else if(selected==="subtraction"){
-  a=pick(level*3);b=pick(a);answer=a-b;q=`Calculate ${a} − ${b}.`;
- }else if(selected==="multiplication"){
-  a=pick(difficulty==="Easy"?12:level);b=pick(difficulty==="Easy"?12:level);answer=a*b;q=`Calculate ${a} × ${b}.`;
- }else if(selected==="division"){
-  b=pick(difficulty==="Easy"?12:30);answer=pick(level);a=b*answer;q=`Calculate ${a} ÷ ${b}.`;
- }else if(selected==="square"){
-  a=pick(difficulty==="Easy"?20:50);answer=a*a;q=`Find the square of ${a}.`;
- }else if(selected==="percentage"){
-  const p=[10,20,25,50,75][pick(5)-1];a=pick(20)*10;answer=a*p/100;q=`Find ${p}% of ${a}.`;
- }else{
-  const den=[2,4,5,10][pick(4)-1];a=den*pick(20);answer=a/den;q=`Calculate ${a}/${den}.`;
- }
- const opts=new Set([answer]);
- while(opts.size<4){
-  const offset=pick(10)*(Math.random()<.5?-1:1);
-  if(answer+offset>=0)opts.add(answer+offset);
- }
- options=shuffle([...opts]);
- return {q,o:options.map(String),a:options.indexOf(answer),e:`The correct result is ${answer}.`};
-}
-function startSpeedTest(){
- const count=Number(document.getElementById("speedCount").value);
- const duration=Number(document.getElementById("speedDuration").value)*60;
- const difficulty=document.getElementById("speedDifficulty").value;
- const topic=document.getElementById("speedTopic").value;
- speedQuestions=Array.from({length:count},()=>createSpeedQuestion(topic,difficulty));
- speedAnswers={};
- speedRemaining=duration;
- speedStart=Date.now();
- document.getElementById("speedSetup").classList.add("hidden");
- document.getElementById("speedResult").classList.add("hidden");
- document.getElementById("speedArea").classList.remove("hidden");
- renderSpeedQuestions();
- clearInterval(speedTimer);
- updateSpeedClock();
- speedTimer=setInterval(()=>{
-  speedRemaining--;
-  updateSpeedClock();
-  if(speedRemaining<=0)finishSpeedTest(true);
- },1000);
-}
-function renderSpeedQuestions(){
- const area=document.getElementById("speedArea");
- area.innerHTML=`<div class="timer-box"><strong>⚡ Speed Maths Test</strong><div class="timer" id="speedClock"></div></div>
- <p class="small-text">Answer as many questions as you can before time ends.</p><div id="speedQuestionList"></div>
- <button class="btn" style="width:100%" onclick="finishSpeedTest(false)">Submit Speed Test</button>`;
- const list=document.getElementById("speedQuestionList");
- speedQuestions.forEach((q,i)=>{
-  const div=document.createElement("div");
-  div.className="question-card";
-  let html=`<div class="question-number">QUESTION ${i+1} / ${speedQuestions.length}</div><div class="question-text">${escapeHTML(q.q)}</div>`;
-  q.o.forEach((op,j)=>{
-   html+=`<label class="option ${speedAnswers[i]===j?"selected":""}">
-    <input type="radio" name="speed${i}" ${speedAnswers[i]===j?"checked":""} onchange="setSpeedAnswer(${i},${j})">
-    <span>${String.fromCharCode(65+j)}. ${escapeHTML(op)}</span></label>`;
-  });
-  div.innerHTML=html;list.appendChild(div);
- });
-}
-function setSpeedAnswer(i,j){
- speedAnswers[i]=j;
- const card=document.querySelectorAll("#speedQuestionList .question-card")[i];
- card.querySelectorAll(".option").forEach((o,k)=>o.classList.toggle("selected",j===k));
-}
-function updateSpeedClock(){
- const el=document.getElementById("speedClock");
- if(el)el.textContent=formatTime(speedRemaining);
-}
-function finishSpeedTest(auto){
- if(!speedQuestions.length)return;
- clearInterval(speedTimer);
- const elapsed=Math.floor((Date.now()-speedStart)/1000);
- let correct=0,wrong=0,unanswered=0;
- speedQuestions.forEach((q,i)=>{
-  if(speedAnswers[i]===undefined)unanswered++;
-  else if(speedAnswers[i]===q.a)correct++;
-  else wrong++;
- });
- const total=speedQuestions.length;
- const result={type:"Speed Maths",subject:"Speed Maths",correct,wrong,unanswered,total,
- score:correct,maxMarks:total,accuracy:correct/total*100,seconds:elapsed,date:new Date().toISOString()};
- saveResult(result);
- document.getElementById("speedArea").classList.add("hidden");
- const box=document.getElementById("speedResult");
- box.classList.remove("hidden");
- box.innerHTML=`<div class="result-box">
-  <h2>Speed Maths Result</h2>
-  <div class="result-score">${correct} / ${total}</div>
-  <p>${auto?"Time ended – test submitted automatically":"Test submitted"}</p>
-  <div class="result-grid">
-   <div><strong>${correct}</strong><span>Correct</span></div>
-   <div><strong>${wrong}</strong><span>Wrong</span></div>
-   <div><strong>${unanswered}</strong><span>Unanswered</span></div>
-   <div><strong>${result.accuracy.toFixed(1)}%</strong><span>Accuracy</span></div>
-   <div><strong>${formatTime(elapsed)}</strong><span>Time taken</span></div>
-   <div><strong>${total}</strong><span>Total questions</span></div>
-  </div></div>
-  <div class="hero-actions">
-   <button class="btn" onclick="toggleSpeedSolutions()">View Solutions</button>
-   <button class="btn secondary" onclick="resetSpeed()">New Test</button>
-  </div>
-  <div id="speedSolutions" class="hidden"></div>`;
- renderSpeedSolutions();
-}
-function renderSpeedSolutions(){
- const area=document.getElementById("speedSolutions");
- area.innerHTML="<h3>Speed Maths Solutions</h3>";
- speedQuestions.forEach((q,i)=>{
-  const user=speedAnswers[i],good=user===q.a;
-  area.innerHTML+=`<div class="question-card">
-   <strong>Q${i+1}. ${escapeHTML(q.q)}</strong>
-   <p class="${good?"correct":"incorrect"}">${user===undefined?"Not answered":good?"Correct":"Incorrect"}</p>
-   <p>Correct answer: <strong>${q.o[q.a]}</strong></p>
-   <div class="solution">${escapeHTML(q.e)}</div>
-  </div>`;
- });
-}
-function toggleSpeedSolutions(){document.getElementById("speedSolutions").classList.toggle("hidden");}
-function resetSpeed(){
- speedQuestions=[];speedAnswers={};
- document.getElementById("speedResult").classList.add("hidden");
- document.getElementById("speedSetup").classList.remove("hidden");
-}
-
-/* =========================================
-   MATHEMATICS LIBRARY
-========================================= */
-
-const formulas=[
- {s:"Algebra",t:"Quadratic equation",f:"x = (−b ± √(b²−4ac)) / 2a"},
- {s:"Algebra",t:"Binomial theorem",f:"(x+y)ⁿ = Σ C(n,r)xⁿ⁻ʳyʳ"},
- {s:"Analysis",t:"Derivative of xⁿ",f:"d(xⁿ)/dx = nxⁿ⁻¹"},
- {s:"Analysis",t:"Integration of xⁿ",f:"∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1"},
- {s:"Analysis",t:"Geometric series",f:"Σ arⁿ = a/(1−r), |r| < 1"},
- {s:"ODE",t:"First order linear ODE",f:"y′ + P(x)y = Q(x), IF = e^(∫P(x)dx)"},
- {s:"ODE",t:"Characteristic equation",f:"a y″ + b y′ + c y = 0 → am² + bm + c = 0"},
- {s:"Numerical Analysis",t:"Newton–Raphson",f:"xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)"},
- {s:"Numerical Analysis",t:"Trapezoidal rule",f:"∫ₐᵇ f(x)dx ≈ h/2 [y₀ + yₙ + 2Σyᵢ]"},
- {s:"Number Theory",t:"Euler totient",f:"φ(n) = n Π(1 − 1/p), p divides n"},
- {s:"Number Theory",t:"Euler theorem",f:"a^φ(n) ≡ 1 (mod n), gcd(a,n)=1"},
- {s:"Number Theory",t:"Fermat little theorem",f:"a^(p−1) ≡ 1 (mod p), p ∤ a"},
- {s:"Algebra",t:"Lagrange theorem",f:"|H| divides |G| for a finite group G"},
- {s:"Analysis",t:"Cauchy–Schwarz inequality",f:"|⟨x,y⟩|² ≤ ||x||² ||y||²"},
- {s:"Analysis",t:"Taylor expansion",f:"f(x)=Σ f⁽ⁿ⁾(a)(x−a)ⁿ/n!"},
- {s:"Numerical Analysis",t:"Central difference",f:"f′(x) ≈ [f(x+h)−f(x−h)]/(2h)"},
- {s:"Number Theory",t:"Euclidean algorithm",f:"gcd(a,b)=gcd(b,a mod b)"},
- {s:"Algebra",t:"Group homomorphism",f:"φ(ab)=φ(a)φ(b)"},
- {s:"ODE",t:"Wronskian",f:"W(y₁,y₂)=y₁y₂′−y₂y₁′"},
- {s:"Analysis",t:"Ratio test",f:"L=lim |aₙ₊₁/aₙ|; convergence if L<1"}
-];
-
-const concepts=[
- ["Group","A group is a non-empty set with a binary operation satisfying closure, associativity, identity and inverses."],
- ["Subgroup","A non-empty subset H of a group G is a subgroup if it is itself a group under the same operation."],
- ["Normal subgroup","A subgroup N of G is normal if gNg⁻¹=N for every g in G."],
- ["Metric space","A set with a distance function satisfying non-negativity, identity, symmetry and triangle inequality."],
- ["Convergent sequence","A sequence converges to L if its terms become arbitrarily close to L as n becomes sufficiently large."],
- ["Uniform continuity","A function is uniformly continuous if one δ works for every point in its domain for a given ε."],
- ["Linear differential equation","A differential equation in which the dependent variable and its derivatives occur linearly."],
- ["Numerical error","The difference between an exact value and an approximate computed value."],
- ["Congruence","a is congruent to b modulo m when m divides a−b."],
- ["Prime number","A positive integer greater than 1 whose only positive divisors are 1 and itself."]
-];
-
-const dailyQuestions=[
- {q:"If G is a cyclic group of order 8, how many generators does it have?",a:"φ(8)=4 generators.",e:"The generators correspond to integers relatively prime to 8: 1, 3, 5 and 7."},
- {q:"Does every convergent sequence in a metric space have to be Cauchy?",a:"Yes.",e:"For ε>0, choose N so that d(xₙ,L)<ε/2 for n≥N. Then d(xₙ,xₘ)<ε."},
- {q:"Find the derivative of e^(3x).",a:"3e^(3x).",e:"Use the chain rule: derivative of e^u is e^u u′, with u=3x."},
- {q:"Find gcd(252,105).",a:"21.",e:"252=2×105+42; 105=2×42+21; 42=2×21."},
- {q:"What is the order of a product of two disjoint cycles of lengths 4 and 3?",a:"12.",e:"For disjoint cycles, the order is the least common multiple: lcm(4,3)=12."},
- {q:"What is the radius of convergence of Σ xⁿ/2ⁿ?",a:"2.",e:"This is a geometric series with ratio x/2; it converges when |x/2|<1."},
- {q:"Write the Newton–Raphson iteration.",a:"xₙ₊₁=xₙ−f(xₙ)/f′(xₙ).",e:"The method uses the tangent line at the current approximation."}
-];
-
-function showLibrarySection(section){
- const box=document.getElementById("libraryContent");
- box.classList.remove("hidden");
- let html=`<div class="back-row"><button class="btn secondary small" onclick="closeLibrarySection()">← Library</button><h3>${libraryTitle(section)}</h3></div>`;
- if(section==="formulas"){
-  html+=`<input id="formulaSearch" placeholder="Search formulas..." oninput="filterFormulas()">`;
-  html+=`<div class="field"><select id="formulaFilter" onchange="filterFormulas()"><option value="all">All categories</option>${[...new Set(formulas.map(f=>f.s))].map(s=>`<option>${escapeHTML(s)}</option>`).join("")}</select></div><div id="formulaList"></div>`;
-  box.innerHTML=html;renderFormulas();return;
- }
- if(section==="challenge"){
-  const day=Math.floor(Date.now()/86400000)%dailyQuestions.length;
-  const q=dailyQuestions[day];
-  html+=`<div class="question-card"><span class="pill">Daily Challenge</span><h3>Today's Question</h3><div class="question-text">${escapeHTML(q.q)}</div><button class="btn" onclick="document.getElementById('dailyAnswer').classList.toggle('hidden')">Show Answer & Explanation</button><div id="dailyAnswer" class="hidden solution"><strong>Answer:</strong> ${escapeHTML(q.a)}<br><br><strong>Explanation:</strong> ${escapeHTML(q.e)}</div></div>`;
- }
- if(section==="concepts"){
-  concepts.forEach(c=>html+=`<div class="formula"><h3>${escapeHTML(c[0])}</h3><p>${escapeHTML(c[1])}</p></div>`);
- }
- if(section==="practice"){
-  html+=`<p class="muted">Try these starter questions. More topic-wise practice can be added to this bank.</p>`;
-  const qs=[["What is the identity element in (ℤ,+)?","0"],["What is the derivative of sin x?","cos x"],["What is φ(7)?","6"],["What is the order of the trivial group?","1"]];
-  qs.forEach((q,i)=>html+=`<div class="formula"><strong>Q${i+1}. ${q[0]}</strong><p><button class="btn secondary small" onclick="this.nextElementSibling.classList.toggle('hidden')">Reveal answer</button><span class="hidden" style="margin-left:10px;color:var(--green)">${q[1]}</span></p></div>`);
- }
- if(section==="revision"){
-  html+=`<div class="notice">Quick revision checklist: definitions, theorem statements, hypotheses, proof methods, standard examples, counterexamples and solved problems.</div>`;
-  subjects.forEach(s=>html+=`<div class="list-item"><strong>${escapeHTML(s.name)}</strong><span class="badge">Revision checklist</span></div>`);
- }
- if(section==="bookmarks"){
-  html+=`<div id="bookmarkList"></div>`;
-  box.innerHTML=html;renderBookmarks();return;
- }
- if(section==="calculator"){
-  html+=`<div class="card"><h3>Scientific Calculator</h3>
-   <input id="calcDisplay" placeholder="Enter expression, e.g. (2+3)*4 or sqrt(25)">
-   <div class="grid" style="margin-top:10px">
-    ${["7","8","9","/","4","5","6","*","1","2","3","-","0",".","(",")","+","sqrt(","^","%"].map(k=>`<button class="btn secondary" onclick="calcInsert('${k}')">${k}</button>`).join("")}
-   </div>
-   <button class="btn" style="margin-top:12px" onclick="calculate()">Calculate</button>
-   <p id="calcResult" class="result-score" style="font-size:24px"></p>
-   <p class="small-text">Supported: +, −, ×, ÷, parentheses, powers (^), sqrt(), sin(), cos(), tan(), log(), ln(). Trigonometric functions use radians.</p>
-  </div>`;
- }
- box.innerHTML=html;
-}
-function libraryTitle(s){
- return {formulas:"Formula Bank",challenge:"Daily Maths Challenge",concepts:"Mathematics Concepts",practice:"Practice Questions",revision:"Revision Centre",bookmarks:"My Bookmarks",calculator:"Scientific Calculator"}[s]||"Library";
-}
-function closeLibrarySection(){document.getElementById("libraryContent").classList.add("hidden");}
-function renderFormulas(){
- const list=document.getElementById("formulaList");if(!list)return;
- const q=(document.getElementById("formulaSearch").value||"").toLowerCase();
- const f=document.getElementById("formulaFilter").value;
- list.innerHTML="";
- formulas.forEach((x,i)=>{
-  if(f!=="all"&&x.s!==f)return;
-  if(!(x.t+" "+x.f+" "+x.s).toLowerCase().includes(q))return;
-  const div=document.createElement("div");div.className="formula";
-  div.innerHTML=`<span class="badge">${escapeHTML(x.s)}</span><h3>${escapeHTML(x.t)}</h3><code>${escapeHTML(x.f)}</code>`;
-  const row=document.createElement("div");row.style.display="flex";row.style.gap="8px";
-  const copy=document.createElement("button");copy.className="btn secondary small";copy.textContent="Copy Formula";copy.onclick=()=>copyText(x.f);
-  const save=document.createElement("button");save.className="btn secondary small";save.textContent="☆ Bookmark";save.onclick=()=>addBookmark(x.t,x.f);
-  row.append(copy,save);div.appendChild(row);list.appendChild(div);
- });
-}
-function filterFormulas(){renderFormulas();}
-function addBookmark(title,content){
- if(bookmarks.some(b=>b.title===title)){alert("Already bookmarked.");return;}
- bookmarks.push({title,content});saveStore("mathavix_bookmarks",bookmarks);alert("Saved to My Bookmarks.");
-}
-function renderBookmarks(){
- const list=document.getElementById("bookmarkList");if(!list)return;
- if(!bookmarks.length){list.innerHTML="<p class='muted'>No bookmarks yet. Save formulas to see them here.</p>";return;}
- list.innerHTML="";
- bookmarks.forEach((b,i)=>{
-  const d=document.createElement("div");d.className="formula";
-  d.innerHTML=`<h3>${escapeHTML(b.title)}</h3><code>${escapeHTML(b.content)}</code>`;
-  const btn=document.createElement("button");btn.className="btn danger small";btn.textContent="Remove";btn.onclick=()=>{bookmarks.splice(i,1);saveStore("mathavix_bookmarks",bookmarks);renderBookmarks();};
-  d.appendChild(btn);list.appendChild(d);
- });
-}
-function calcInsert(v){
- const d=document.getElementById("calcDisplay");d.value+=v;d.focus();
-}
-function calculate(){
- const input=document.getElementById("calcDisplay").value;
- try{
-  let expr=input.replace(/\^/g,"**").replace(/π/g,"Math.PI").replace(/\be\b/g,"Math.E");
-  if(!/^[0-9+\-*/().,\sA-Za-z%]*$/.test(expr))throw Error("Invalid characters");
-  expr=expr.replace(/\bsqrt\s*\(/g,"Math.sqrt(")
-   .replace(/\bsin\s*\(/g,"Math.sin(")
-   .replace(/\bcos\s*\(/g,"Math.cos(")
-   .replace(/\btan\s*\(/g,"Math.tan(")
-   .replace(/\blog\s*\(/g,"Math.log10(")
-   .replace(/\bln\s*\(/g,"Math.log(");
-  if(!/^[0-9+\-*/().,\sA-Za-z%]*$/.test(expr))throw Error("Invalid expression");
-  const value=Function('"use strict";return ('+expr+')')();
-  if(!Number.isFinite(value))throw Error("Cannot calculate");
-  document.getElementById("calcResult").textContent="= "+value;
- }catch(e){document.getElementById("calcResult").textContent="Invalid expression";}
-}
-
-/* =========================================
-   ADVANCED STUDY CALENDAR
-========================================= */
-
-function dateKey(date){
- const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
- return `${y}-${m}-${d}`;
-}
-function changeMonth(n){
- calendarMonth.setMonth(calendarMonth.getMonth()+n);
- renderCalendar();
-}
-function renderCalendar(){
- const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
- document.getElementById("monthTitle").textContent=calendarMonth.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
- const head=document.getElementById("calendarHead");
- head.innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="calendar-head">${d}</div>`).join("");
- const days=document.getElementById("calendarDays");
- days.innerHTML="";
- const first=new Date(year,month,1).getDay();
- const count=new Date(year,month+1,0).getDate();
- for(let i=0;i<first;i++)days.innerHTML+="<div></div>";
- for(let d=1;d<=count;d++){
-  const date=new Date(year,month,d),key=dateKey(date);
-  const has=tasks.some(t=>t.date===key);
-  const today=key===dateKey(new Date());
-  const div=document.createElement("div");
-  div.className="calendar-day"+(has?" has-task":"")+(today?" today":"");
-  div.innerHTML=`<strong>${d}</strong>`;
-  div.onclick=()=>selectCalendarDate(date);
-  days.appendChild(div);
- }
- selectCalendarDate(selectedCalendarDate);
-}
-function selectCalendarDate(date){
- selectedCalendarDate=new Date(date);
- const key=dateKey(date);
- document.getElementById("selectedDateTitle").textContent="Tasks – "+date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
- document.getElementById("taskDate").value=key;
- const list=document.getElementById("dayTasks");
- const day=tasks.filter(t=>t.date===key);
- if(!day.length){list.innerHTML="<p class='muted'>No tasks scheduled for this date.</p>";return;}
- list.innerHTML="";
- day.forEach(t=>{
-  const d=document.createElement("div");d.className="task-item"+(t.done?" done":"");
-  d.innerHTML=`<strong>${escapeHTML(t.name)}</strong><p class="small-text">${escapeHTML(t.subject)} • ${escapeHTML(t.type)} • ${t.start||"No start"}–${t.end||"No end"}</p>`;
-  const done=document.createElement("button");done.className="btn secondary small";done.textContent=t.done?"Mark incomplete":"Mark complete";
-  done.onclick=()=>{t.done=!t.done;saveStore("mathavix_tasks",tasks);renderCalendar();};
-  const del=document.createElement("button");del.className="btn danger small";del.style.marginLeft="7px";del.textContent="Delete";
-  del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);saveStore("mathavix_tasks",tasks);renderCalendar();};
-  d.append(done,del);list.appendChild(d);
- });
-}
-function addTask(){
- const name=document.getElementById("taskName").value.trim();
- const date=document.getElementById("taskDate").value;
- if(!name||!date){alert("Enter a task name and date.");return;}
- const start=document.getElementById("taskStart").value;
- const end=document.getElementById("taskEnd").value;
- if(start&&end&&end<=start){alert("End time must be later than start time.");return;}
- tasks.push({
-  id:Date.now()+Math.random(),name,date,start,end,
-  subject:document.getElementById("taskSubject").value,
-  type:document.getElementById("taskType").value,done:false
- });
- saveStore("mathavix_tasks",tasks);
- document.getElementById("taskName").value="";
- renderCalendar();
- alert("Study task added.");
-}
-function recordStudy(){
- const mins=Number(document.getElementById("studyMinutes").value);
- if(!mins||mins<1){alert("Enter a valid study duration.");return;}
- studyLogs.push({minutes:mins,subject:document.getElementById("studySubject").value,date:dateKey(new Date())});
- saveStore("mathavix_study",studyLogs);
- document.getElementById("studyMinutes").value="";
- document.getElementById("studyMessage").textContent="Saved "+mins+" minutes of study time.";
- updateDashboard();
-}
-
-/* =========================================
-   PERFORMANCE AND RESULT HISTORY
-========================================= */
-
-function saveResult(r){
- history.unshift(r);
- saveStore("mathavix_history",history);
- updateDashboard();
-}
-function totalStudyMinutes(){
- return studyLogs.reduce((sum,x)=>sum+x.minutes,0);
-}
-function updateDashboard(){
- const attempts=history.length;
- const avg=attempts?history.reduce((s,x)=>s+x.accuracy,0)/attempts:0;
- const minutes=totalStudyMinutes();
- document.getElementById("homeTests").textContent=attempts;
- document.getElementById("homeAccuracy").textContent=avg.toFixed(0)+"%";
- document.getElementById("homeStudy").textContent=(minutes/60).toFixed(1)+"h";
- document.getElementById("homeTasks").textContent=tasks.filter(t=>t.done).length;
-}
-function renderPerformance(){
- const attempts=history.length;
- const avg=attempts?history.reduce((s,x)=>s+x.accuracy,0)/attempts:0;
- const correct=history.reduce((s,x)=>s+x.correct,0);
- document.getElementById("perfAttempts").textContent=attempts;
- document.getElementById("perfAverage").textContent=avg.toFixed(1)+"%";
- document.getElementById("perfCorrect").textContent=correct;
- document.getElementById("perfStudy").textContent=(totalStudyMinutes()/60).toFixed(1)+"h";
- const box=document.getElementById("subjectPerformance");
- box.innerHTML="";
- subjects.forEach(s=>{
-  const arr=history.filter(x=>x.subject===s.name);
-  const value=arr.length?arr.reduce((a,x)=>a+x.accuracy,0)/arr.length:0;
-  box.innerHTML+=`<div class="list-item"><div><strong>${escapeHTML(s.name)}</strong><p>${arr.length} tests attempted</p></div><strong style="color:var(--gold)">${value.toFixed(1)}%</strong></div>`;
- });
- const list=document.getElementById("historyList");
- if(!history.length){list.innerHTML="<p class='muted'>No tests attempted yet.</p>";return;}
- list.innerHTML="";
- history.forEach(h=>{
-  const d=document.createElement("div");d.className="list-item";
-  const date=new Date(h.date).toLocaleString();
-  d.innerHTML=`<div><strong>${escapeHTML(h.type)} – ${escapeHTML(h.subject)}</strong><p>${date} • ${h.correct}/${h.total} correct • ${formatTime(h.seconds)}</p></div><strong style="color:var(--gold)">${h.score}/${h.maxMarks} (${h.accuracy.toFixed(0)}%)</strong>`;
-  list.appendChild(d);
- });
-}
-function exportProgress(){
- const data={history,tasks,studyLogs,bookmarks,exportedAt:new Date().toISOString()};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="mathavix-progress.json";a.click();
- URL.revokeObjectURL(url);
-}
-
-/* =========================================
-   UTILITIES
-========================================= */
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function shuffle(arr){
- const a=[...arr];
- for(let i=a.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [a[i],a[j]]=[a[j],a[i]];
- }
- return a;
-}
-function formatTime(seconds){
- const s=Math.max(0,seconds);
- const m=Math.floor(s/60),r=s%60;
- return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
-}
-function copyText(text){
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>alert("Copy not available in this browser."));
- }else{
-  alert("Clipboard is not available in this browser.");
- }
-}
-
-/* =========================================
-   STARTUP
-========================================= */
-
-document.getElementById("taskDate").value=dateKey(new Date());
-renderMaterials();
-renderTestSubjects();
-updateDashboard();
-renderCalendar();
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("service-worker.js").catch(()=>{});
- });
-}
-</script>
+</div>
 </body>
 </html>
+
+<!-- =====================================================
+     MATHAVIX PART 2
+     SEMESTER MATERIALS + OU PREVIOUS YEAR PAPERS
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   SEMESTER 1 AND 2 MATERIALS
+===================================================== */
+
+const semesterData = {
+
+    1: [
+        {
+            name: "Abstract Algebra",
+            files: [
+                "Abstract Algebra Unit 1.pdf",
+                "Abstract Algebra Unit 2.pdf",
+                "Abstract Algebra Unit 3.pdf",
+                "Abstract Algebra Unit 4.pdf",
+                "Abstract Algebra textBook.pdf",
+                "Abstract_Algebra_Complete_Notes.pdf"
+            ]
+        },
+        {
+            name: "Mathematical Analysis",
+            files: [
+                "Mathematical Analysis Complete Note.pdf",
+                "Mathematical_Analysis_Unit_1.pdf",
+                "Mathematical_Analysis_Unit_2.pdf",
+                "Mathematical_Analysis_Unit_3.pdf",
+                "Mathematical_Analysis_Unit_4.pdf"
+            ]
+        },
+        {
+            name: "Ordinary Differential Equations",
+            files: [
+                "Ordinary Differential Equations Complete Note.pdf",
+                "ODE_Unit_1.pdf",
+                "ODE_Unit_2.pdf",
+                "ODE_Unit_3.pdf",
+                "ODE_Unit_4.pdf"
+            ]
+        },
+        {
+            name: "Numerical Analysis",
+            files: [
+                "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+                "NA UNIT 1.pdf",
+                "NA UNIT 2.pdf",
+                "NA UNIT 3.pdf",
+                "NA UNIT 4.pdf"
+            ]
+        },
+        {
+            name: "Elementary Number Theory",
+            files: [
+                "Elementary Number Theory Complete Notes.pdf",
+                "ENT_Unit_1.pdf",
+                "ENT_Unit_2.pdf",
+                "ENT_Unit_3.pdf",
+                "ENT_Unit_4.pdf"
+            ]
+        }
+    ],
+
+    2: [
+        {
+            name: "Galois Theory",
+            files: [
+                "Galois_Theory_Notes",
+                "Galois theory unit 1",
+                "Galois theory unit 2",
+                "Galois theory unit 3",
+                "Galois theory unit 4"
+            ]
+        },
+        {
+            name: "Lebesgue Measure and Integration",
+            files: [
+                "LMI Unit-1",
+                "LMI Unit-2",
+                "LMI Unit-3",
+                "LMI Unit-4"
+            ]
+        },
+        {
+            name: "Complex Analysis I",
+            files: [
+                "Complex_Analysis_Complete_Note.pdf",
+                "CA_UNIT_1",
+                "CA_UNIT_2",
+                "CA_UNIT_3",
+                "CA_UNIT_4"
+            ]
+        },
+        {
+            name: "Partial Differential Equations",
+            files: [
+                "PDE_UNIT_I",
+                "PDE_UNIT_II",
+                "PDE_UNIT_III",
+                "PDE_UNIT_IV",
+                "PDE_Complete_under_20MB.pdf"
+            ]
+        },
+        {
+            name: "Topology",
+            files: [
+                "Topology Unit-1",
+                "Topology Unit-2",
+                "Topology Unit-3",
+                "Topology Unit-4",
+                "Topology_Complete_Notes"
+            ]
+        }
+    ],
+
+    3: [
+        {
+            name: "Core Subjects",
+            files: [
+                "Functional Analysis notes"
+            ],
+            coming: [
+                "Linear Algebra"
+            ]
+        },
+        {
+            name: "Elective 1",
+            files: [
+                "Mathematical Statistics Notes"
+            ],
+            coming: [
+                "Complex Analysis II"
+            ]
+        },
+        {
+            name: "Elective 2",
+            files: [],
+            coming: [
+                "Operations Research",
+                "Discrete Mathematics"
+            ]
+        },
+        {
+            name: "Other",
+            files: [],
+            coming: [
+                "Indian Knowledge System (IKS)"
+            ]
+        }
+    ],
+
+    4: [
+        {
+            name: "Integral Equations and Calculus of Variations",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Elementary Operator Theory",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Advanced Operations Research",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Analytic Number Theory",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Cryptography",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Graph Theory",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Finite Difference Methods",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Advanced Functional Analysis and Applications",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Project / Internship",
+            files: [],
+            comingSoon: true
+        },
+        {
+            name: "Research Methodology",
+            files: [],
+            comingSoon: true
+        }
+    ]
+
+};
+
+
+/* =====================================================
+   SEMESTER DISPLAY FUNCTION
+===================================================== */
+
+function showSemester(semesterNumber) {
+
+    const container = document.getElementById("semesterContent");
+
+    if (!container) return;
+
+    const subjects = semesterData[semesterNumber];
+
+    if (!subjects) {
+        container.textContent = "Semester not available.";
+        return;
+    }
+
+    container.replaceChildren();
+
+    const heading = document.createElement("div");
+    heading.className = "section-heading";
+
+    const titleArea = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.className = "section-title";
+    title.textContent = "Semester " + semesterNumber;
+
+    const description = document.createElement("p");
+    description.className = "section-description";
+    description.textContent = "Subjects and available resources";
+
+    titleArea.append(title, description);
+    heading.append(titleArea);
+    container.append(heading);
+
+    subjects.forEach((subject, index) => {
+
+        const card = document.createElement("div");
+        card.className = "subject-card";
+
+        const subjectTitle = document.createElement("h3");
+        subjectTitle.className = "subject-name";
+        subjectTitle.textContent = (index + 1) + ". " + subject.name;
+
+        card.append(subjectTitle);
+
+        if (subject.comingSoon) {
+
+            const message = document.createElement("p");
+            message.className = "subject-meta";
+            message.textContent = "Coming Soon";
+
+            card.append(message);
+
+        } else {
+
+            if (subject.files && subject.files.length > 0) {
+
+                const fileHeading = document.createElement("p");
+                fileHeading.className = "subject-meta";
+                fileHeading.textContent =
+                    "Available resource filenames:";
+
+                card.append(fileHeading);
+
+                const fileList = document.createElement("ul");
+
+                fileList.style.paddingLeft = "20px";
+                fileList.style.marginTop = "10px";
+
+                subject.files.forEach(filename => {
+
+                    const item = document.createElement("li");
+
+                    item.textContent = filename;
+                    item.style.fontSize = "12px";
+                    item.style.marginBottom = "7px";
+                    item.style.color = "var(--muted)";
+                    item.style.overflowWrap = "anywhere";
+
+                    fileList.append(item);
+
+                });
+
+                card.append(fileList);
+
+            }
+
+            if (subject.coming && subject.coming.length > 0) {
+
+                const comingHeading = document.createElement("p");
+                comingHeading.className = "subject-meta";
+                comingHeading.style.marginTop = "12px";
+                comingHeading.textContent = "Coming Soon:";
+
+                card.append(comingHeading);
+
+                subject.coming.forEach(name => {
+
+                    const comingItem = document.createElement("p");
+                    comingItem.className = "subject-meta";
+                    comingItem.textContent = "• " + name;
+
+                    card.append(comingItem);
+
+                });
+
+            }
+
+        }
+
+        container.append(card);
+
+    });
+
+    const note = document.createElement("div");
+    note.className = "info-strip";
+
+    const noteTitle = document.createElement("div");
+    noteTitle.className = "info-strip-title";
+    noteTitle.textContent = "Resource information";
+
+    const noteText = document.createElement("p");
+    noteText.className = "info-strip-text";
+    noteText.textContent =
+        "The names above are the study-resource filenames. " +
+        "They become downloadable only after their actual GitHub " +
+        "file paths are connected.";
+
+    note.append(noteTitle, noteText);
+    container.append(note);
+
+}
+
+
+/* =====================================================
+   OSmania UNIVERSITY PREVIOUS YEAR PAPERS
+===================================================== */
+
+const ouPYQData = {
+
+    1: [
+        {
+            name: "PYQ's sem-1 pure math",
+            description: "Semester 1 Pure Mathematics paper collection"
+        },
+        {
+            name: "MSC. PURE MATH SEM I PYQ'S",
+            description: "M.Sc Pure Mathematics Semester 1"
+        },
+        {
+            name: "MSC.MATH SEM I PYQ'S",
+            description: "M.Sc Mathematics Semester 1"
+        }
+    ],
+
+    2: [
+        {
+            name: "M.Sc.Mathematics II SEM PYQ's 2024",
+            description: "Second semester examination papers - 2024"
+        },
+        {
+            name: "M.Sc.Mathematics II SEM PYQ's 2025",
+            description: "Second semester examination papers - 2025"
+        },
+        {
+            name: "M.sc maths 2nd sem TOP PYQ",
+            description: "Important second semester questions"
+        },
+        {
+            name: "M.sc maths 2nd sem PDE PYQ",
+            description: "Partial Differential Equations"
+        },
+        {
+            name: "M.sc maths 2nd sem CA PYQ",
+            description: "Complex Analysis"
+        },
+        {
+            name: "M.sc maths 2nd sem LMI PYQ",
+            description: "Lebesgue Measure and Integration"
+        },
+        {
+            name: "M.sc maths 2nd sem GT PYQ",
+            description: "Galois Theory"
+        }
+    ],
+
+    3: [],
+
+    4: []
+
+};
+
+
+/* =====================================================
+   PYQ SEMESTER DISPLAY
+===================================================== */
+
+function showPYQSemester(semesterNumber) {
+
+    const container = document.getElementById("pyqContent");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const heading = document.createElement("div");
+    heading.className = "section-heading";
+
+    const headingText = document.createElement("h3");
+    headingText.className = "section-title";
+    headingText.textContent =
+        "Semester " + semesterNumber + " Papers";
+
+    heading.append(headingText);
+    container.append(heading);
+
+    const papers = ouPYQData[semesterNumber];
+
+    if (!papers || papers.length === 0) {
+
+        const message = document.createElement("div");
+        message.className = "panel";
+
+        const title = document.createElement("h3");
+        title.className = "panel-title";
+        title.textContent = "Coming Soon";
+
+        const description = document.createElement("p");
+        description.className = "muted-text";
+        description.textContent =
+            "Previous-year paper resources for this semester " +
+            "will be added when available.";
+
+        message.append(title, description);
+        container.append(message);
+
+        return;
+    }
+
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    papers.forEach((paper, index) => {
+
+        const item = document.createElement("div");
+        item.className = "pyq-item";
+
+        const number = document.createElement("span");
+        number.className = "pyq-year";
+        number.textContent = "PAPER " + (index + 1);
+
+        const name = document.createElement("div");
+        name.className = "pyq-name";
+        name.textContent = paper.name;
+
+        const description = document.createElement("p");
+        description.className = "pyq-detail";
+        description.textContent = paper.description;
+
+        item.append(number, name, description);
+        panel.append(item);
+
+    });
+
+    container.append(panel);
+
+    const note = document.createElement("div");
+    note.className = "info-strip";
+
+    note.textContent =
+        "These are catalogue entries. Connect the actual " +
+        "GitHub PDF files to enable opening and downloading.";
+
+    container.append(note);
+
+}
+
+
+/* =====================================================
+   MATERIALS AND PYQ INITIALIZATION
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const materials = document.getElementById("semesterContent");
+
+    if (materials && materials.children.length === 0) {
+        showSemester(1);
+    }
+
+});
+
+
+</script>
+
+<!-- =====================================================
+     MATHAVIX PART 3
+     ADVANCED CSIR-NET MATHEMATICAL SCIENCES QUESTION BANK
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   EXAM CONFIGURATION
+   PRACTICE MARKING SCHEME
+===================================================== */
+
+const examConfiguration = {
+
+    A: {
+        name: "Part A",
+        totalQuestions: 20,
+        maximumAttempts: 15,
+        positiveMarks: 2,
+        negativeMarks: 0.5
+    },
+
+    B: {
+        name: "Part B",
+        totalQuestions: 40,
+        maximumAttempts: 25,
+        positiveMarks: 3,
+        negativeMarks: 0.75
+    },
+
+    C: {
+        name: "Part C",
+        totalQuestions: 60,
+        maximumAttempts: 20,
+        positiveMarks: 4.75,
+        negativeMarks: 0
+    }
+
+};
+
+
+/* =====================================================
+   QUESTION BANK
+   ANSWERS ARE ZERO-BASED OPTION INDEXES
+   MULTIPLE CORRECT ANSWERS USE AN ARRAY
+===================================================== */
+
+const questionBank = [
+
+/* -----------------------------------------------------
+   PART A - GENERAL APTITUDE
+----------------------------------------------------- */
+
+{
+    id: "A001",
+    part: "A",
+    subject: "aptitude",
+    topic: "Numerical Ability",
+    difficulty: "Easy",
+    source: "Original CSIR-NET style practice",
+    question:
+        "A number is increased by 20% and then decreased by 20%. " +
+        "What is the overall percentage change?",
+
+    options: [
+        "No change",
+        "4% decrease",
+        "4% increase",
+        "2% decrease"
+    ],
+
+    answer: [1],
+
+    explanation:
+        "Take the original number as 100. After a 20% increase, " +
+        "the number becomes 120. A 20% decrease of 120 is 24. " +
+        "The final number is 96.",
+
+    steps: [
+        "Assume the original value is 100.",
+        "After a 20% increase: 100 × 1.20 = 120.",
+        "After a 20% decrease: 120 × 0.80 = 96.",
+        "Percentage change = (96 - 100)/100 × 100.",
+        "Therefore, the net change is 4% decrease."
+    ],
+
+    concept: "Successive percentage changes",
+    formula: "Final value = Initial value × (1 + a/100) × (1 + b/100)"
+},
+
+{
+    id: "A002",
+    part: "A",
+    subject: "aptitude",
+    topic: "Logical Reasoning",
+    difficulty: "Medium",
+    source: "Original CSIR-NET style practice",
+    question:
+        "If all mathematicians are logical thinkers and some logical " +
+        "thinkers are researchers, which conclusion must follow?",
+
+    options: [
+        "All researchers are mathematicians",
+        "Some mathematicians are researchers",
+        "All mathematicians are logical thinkers",
+        "No researcher is a mathematician"
+    ],
+
+    answer: [2],
+
+    explanation:
+        "The first statement directly says that every mathematician " +
+        "belongs to the group of logical thinkers. The second statement " +
+        "does not establish any necessary relationship between " +
+        "mathematicians and researchers.",
+
+    steps: [
+        "Represent mathematicians as a subset of logical thinkers.",
+        "Some logical thinkers are researchers.",
+        "The overlap with researchers is not necessarily mathematicians.",
+        "Only the original universal statement must remain true."
+    ],
+
+    concept: "Logical deduction",
+    formula: "M ⊆ L"
+},
+
+{
+    id: "A003",
+    part: "A",
+    subject: "aptitude",
+    topic: "Numerical Ability",
+    difficulty: "Medium",
+    source: "Original CSIR-NET style practice",
+    question:
+        "The average of five distinct positive integers is 12. " +
+        "If four of them are 8, 10, 13 and 15, find the fifth integer.",
+
+    options: [
+        "12",
+        "14",
+        "15",
+        "16"
+    ],
+
+    answer: [1],
+
+    explanation:
+        "The total sum of five numbers is 5 × 12 = 60. " +
+        "The sum of the known four numbers is 46. " +
+        "The remaining number is 14.",
+
+    steps: [
+        "Total sum = 5 × average.",
+        "Total sum = 5 × 12 = 60.",
+        "Known sum = 8 + 10 + 13 + 15 = 46.",
+        "Fifth integer = 60 - 46 = 14."
+    ],
+
+    concept: "Average",
+    formula: "Average = Sum of observations / Number of observations"
+},
+
+/* -----------------------------------------------------
+   PART B - REAL ANALYSIS
+----------------------------------------------------- */
+
+{
+    id: "B001",
+    part: "B",
+    subject: "real-analysis",
+    topic: "Uniform Convergence",
+    difficulty: "Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Consider the sequence of functions f_n(x) = x^n on [0,1]. " +
+        "Which statement is correct?",
+
+    options: [
+        "The sequence converges uniformly to zero on [0,1].",
+        "The sequence converges pointwise but not uniformly.",
+        "The sequence diverges at every point.",
+        "The sequence converges uniformly to one."
+    ],
+
+    answer: [1],
+
+    explanation:
+        "For 0 ≤ x < 1, x^n tends to zero. At x = 1, x^n = 1 " +
+        "for every n. Thus the pointwise limit is discontinuous. " +
+        "Every f_n is continuous, and a uniform limit of continuous " +
+        "functions on a domain must be continuous. Therefore convergence " +
+        "cannot be uniform.",
+
+    steps: [
+        "Fix x with 0 ≤ x < 1. Then lim(n→∞) x^n = 0.",
+        "At x = 1, lim(n→∞) x^n = 1.",
+        "The pointwise limit is f(x) = 0 for x < 1 and f(1) = 1.",
+        "This limiting function is discontinuous at x = 1.",
+        "Every f_n is continuous on [0,1].",
+        "A uniform limit of continuous functions is continuous.",
+        "Hence convergence is not uniform."
+    ],
+
+    concept: "Uniform convergence and continuity",
+    formula: "Uniform convergence requires sup |f_n(x)-f(x)| → 0"
+},
+
+{
+    id: "B002",
+    part: "B",
+    subject: "real-analysis",
+    topic: "Compactness",
+    difficulty: "Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Let K be a compact subset of a metric space X. " +
+        "Which statement is always true?",
+
+    options: [
+        "K is always open.",
+        "K is always bounded, but need not be closed.",
+        "K is always closed and bounded.",
+        "K is always connected."
+    ],
+
+    answer: [2],
+
+    explanation:
+        "Every compact subset of a metric space is closed and bounded. " +
+        "The converse is not always true in arbitrary metric spaces.",
+
+    steps: [
+        "A compact metric subspace is sequentially compact.",
+        "In metric spaces, compact subsets are closed.",
+        "Compact metric spaces are bounded.",
+        "Compactness does not imply connectedness."
+    ],
+
+    concept: "Compact subsets of metric spaces",
+    formula: "Compact in metric space ⇒ closed and bounded"
+},
+
+/* -----------------------------------------------------
+   PART B - LINEAR ALGEBRA
+----------------------------------------------------- */
+
+{
+    id: "B003",
+    part: "B",
+    subject: "linear-algebra",
+    topic: "Minimal Polynomial",
+    difficulty: "Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Let A = [[1,1],[0,1]]. What is the minimal polynomial of A?",
+
+    options: [
+        "x - 1",
+        "(x - 1)²",
+        "x² + 1",
+        "x² - 1"
+    ],
+
+    answer: [1],
+
+    explanation:
+        "We have A - I = [[0,1],[0,0]], which is nonzero, but " +
+        "(A - I)² = 0. Therefore the minimal polynomial is (x - 1)².",
+
+    steps: [
+        "Calculate A - I = [[0,1],[0,0]].",
+        "This matrix is not the zero matrix.",
+        "Calculate (A - I)² = [[0,0],[0,0]].",
+        "Thus (A - I)² = 0 but A - I ≠ 0.",
+        "The least-degree monic annihilating polynomial is (x - 1)²."
+    ],
+
+    concept: "Minimal polynomial and Jordan blocks",
+    formula: "m_A(x) = (x - 1)²"
+},
+
+{
+    id: "B004",
+    part: "B",
+    subject: "linear-algebra",
+    topic: "Eigenvalues",
+    difficulty: "Hard",
+    source: "Original CSIR-NET style practice",
+    question:
+        "A real symmetric matrix A has which property?",
+
+    options: [
+        "All eigenvalues are necessarily complex non-real.",
+        "A is always nilpotent.",
+        "A is diagonalizable by an orthogonal matrix.",
+        "A must be invertible."
+    ],
+
+    answer: [2],
+
+    explanation:
+        "By the spectral theorem, every real symmetric matrix admits " +
+        "an orthogonal diagonalization. Its eigenvalues are real, " +
+        "but zero eigenvalues are possible, so invertibility is not guaranteed.",
+
+    steps: [
+        "A is real and symmetric, so A transpose = A.",
+        "The real spectral theorem applies.",
+        "There exists an orthogonal matrix Q such that Q transpose A Q = D.",
+        "D is a real diagonal matrix.",
+        "Therefore A is orthogonally diagonalizable."
+    ],
+
+    concept: "Spectral theorem",
+    formula: "A = QDQᵀ"
+},
+
+/* -----------------------------------------------------
+   PART B - ABSTRACT ALGEBRA
+----------------------------------------------------- */
+
+{
+    id: "B005",
+    part: "B",
+    subject: "abstract-algebra",
+    topic: "Normal Subgroups",
+    difficulty: "Medium",
+    source: "Original CSIR-NET style practice",
+    question:
+        "Let H be a subgroup of a group G with index [G:H] = 2. " +
+        "Which statement is true?",
+
+    options: [
+        "H is always cyclic.",
+        "H is always normal in G.",
+        "H must be the trivial subgroup.",
+        "G must be abelian."
+    ],
+
+    answer: [1],
+
+    explanation:
+        "A subgroup of index 2 has exactly two left cosets and two " +
+        "right cosets. For an element outside H, both corresponding " +
+        "cosets are the complement of H. Thus left and right cosets agree.",
+
+    steps: [
+        "Since the index is 2, G is the union of H and one other coset.",
+        "Take g outside H.",
+        "The left coset gH is G minus H.",
+        "The right coset Hg is also G minus H.",
+        "For elements in H, the left and right cosets are H.",
+        "Hence gH = Hg for every g in G.",
+        "Therefore H is normal in G."
+    ],
+
+    concept: "Subgroups of index two",
+    formula: "[G:H] = 2 ⇒ H ◁ G"
+},
+
+{
+    id: "B006",
+    part: "B",
+    subject: "abstract-algebra",
+    topic: "Group Theory",
+    difficulty: "Hard",
+    source: "Original CSIR-NET style practice",
+    question:
+        "Let G be a finite group of order p², where p is prime. " +
+        "Which statement is true?",
+
+    options: [
+        "G must be non-abelian.",
+        "G must be abelian.",
+        "G must be cyclic.",
+        "G must have no nontrivial subgroup."
+    ],
+
+    answer: [1],
+
+    explanation:
+        "Every group of order p² has a nontrivial centre. Since the " +
+        "quotient by the centre has prime order in the non-abelian " +
+        "possibility, the group would be generated modulo its centre, " +
+        "which leads to commutativity. Hence every group of order p² is abelian.",
+
+    steps: [
+        "Let |G| = p².",
+        "The class equation implies that the centre Z(G) is nontrivial.",
+        "Its order is either p or p².",
+        "If |Z(G)| = p², then Z(G) = G, so G is abelian.",
+        "If |Z(G)| = p, then G/Z(G) has order p and is cyclic.",
+        "A group whose quotient by its centre is cyclic is abelian.",
+        "Therefore G is abelian."
+    ],
+
+    concept: "Finite p-groups and their centres",
+    formula: "|G| = p² ⇒ G is abelian"
+},
+
+/* -----------------------------------------------------
+   PART B - COMPLEX ANALYSIS
+----------------------------------------------------- */
+
+{
+    id: "B007",
+    part: "B",
+    subject: "complex-analysis",
+    topic: "Contour Integration",
+    difficulty: "Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Evaluate the contour integral of z^n dz over the positively " +
+        "oriented unit circle |z| = 1, where n is an integer.",
+
+    options: [
+        "0 for every integer n",
+        "2πi for every integer n",
+        "2πi if n = -1, and 0 otherwise",
+        "πi if n = -1, and 0 otherwise"
+    ],
+
+    answer: [2],
+
+    explanation:
+        "For n ≠ -1, z^n has an antiderivative on the relevant domain " +
+        "away from zero and the contour integral is zero. For n = -1, " +
+        "the integral is the standard integral of 1/z around the unit circle.",
+
+    steps: [
+        "Consider I = ∮ z^n dz.",
+        "If n ≠ -1, an antiderivative is z^(n+1)/(n+1).",
+        "The integral around a closed contour is zero in this case.",
+        "If n = -1, I = ∮ dz/z.",
+        "By the standard winding-number formula, this equals 2πi.",
+        "Therefore the stated piecewise answer follows."
+    ],
+
+    concept: "Cauchy's integral formula and winding number",
+    formula: "∮ dz/z = 2πi"
+},
+
+/* -----------------------------------------------------
+   PART B - ORDINARY DIFFERENTIAL EQUATIONS
+----------------------------------------------------- */
+
+{
+    id: "B008",
+    part: "B",
+    subject: "ode",
+    topic: "Linear Differential Equations",
+    difficulty: "Medium",
+    source: "Original CSIR-NET style practice",
+    question:
+        "Find the general solution of y'' - 3y' + 2y = 0.",
+
+    options: [
+        "C₁eˣ + C₂e²ˣ",
+        "C₁e⁻ˣ + C₂e⁻²ˣ",
+        "C₁ cos x + C₂ sin x",
+        "C₁eˣ + C₂e⁻²ˣ"
+    ],
+
+    answer: [0],
+
+    explanation:
+        "The auxiliary equation is m² - 3m + 2 = 0. " +
+        "It factors as (m - 1)(m - 2) = 0. " +
+        "The roots are 1 and 2.",
+
+    steps: [
+        "Write the auxiliary equation m² - 3m + 2 = 0.",
+        "Factor it: (m - 1)(m - 2) = 0.",
+        "Obtain roots m = 1 and m = 2.",
+        "The roots are distinct and real.",
+        "Therefore y = C₁eˣ + C₂e²ˣ."
+    ],
+
+    concept: "Constant coefficient linear ODE",
+    formula: "m² - 3m + 2 = 0"
+},
+
+/* -----------------------------------------------------
+   PART C - ADVANCED REAL ANALYSIS
+----------------------------------------------------- */
+
+{
+    id: "C001",
+    part: "C",
+    subject: "real-analysis",
+    topic: "Uniform Convergence",
+    difficulty: "Very Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Let f_n(x) = x^n on [0,1]. Select all correct statements.",
+
+    options: [
+        "f_n converges pointwise on [0,1].",
+        "The pointwise limit is continuous on [0,1].",
+        "The convergence is uniform on [0,1].",
+        "The convergence is uniform on [0,a] for every 0 < a < 1."
+    ],
+
+    answer: [0,3],
+
+    explanation:
+        "The pointwise limit is zero on [0,1) and equals one at x = 1. " +
+        "It is discontinuous at 1, so convergence is not uniform on " +
+        "[0,1]. On [0,a], where a < 1, the supremum of x^n is a^n, " +
+        "which tends to zero.",
+
+    steps: [
+        "For x in [0,1), x^n tends to 0.",
+        "At x = 1, x^n = 1 for every n.",
+        "Thus pointwise convergence holds.",
+        "The limit is discontinuous at x = 1.",
+        "Uniform convergence on [0,1] is impossible.",
+        "For 0 ≤ x ≤ a < 1, sup |x^n| = a^n.",
+        "Since a^n tends to zero, convergence on [0,a] is uniform."
+    ],
+
+    concept: "Pointwise and uniform convergence",
+    formula: "sup(0≤x≤a) |x^n| = a^n → 0"
+},
+
+/* -----------------------------------------------------
+   PART C - LINEAR ALGEBRA
+----------------------------------------------------- */
+
+{
+    id: "C002",
+    part: "C",
+    subject: "linear-algebra",
+    topic: "Idempotent Matrices",
+    difficulty: "Very Hard",
+    source: "Original CSIR-NET style practice",
+    question:
+        "Let A be a real square matrix satisfying A² = A. " +
+        "Select all necessarily true statements.",
+
+    options: [
+        "Every eigenvalue of A is either 0 or 1.",
+        "A is diagonalizable over the real numbers.",
+        "A is necessarily invertible.",
+        "The minimal polynomial divides x(x - 1)."
+    ],
+
+    answer: [0,1,3],
+
+    explanation:
+        "From A² = A, every eigenvalue λ satisfies λ² = λ, " +
+        "so λ is 0 or 1. Also x² - x annihilates A and has distinct " +
+        "roots, so the minimal polynomial has no repeated factor. " +
+        "Therefore A is diagonalizable. Invertibility is not necessary.",
+
+    steps: [
+        "Start with A² - A = 0.",
+        "Factor: A(A - I) = 0.",
+        "For an eigenvector v with eigenvalue λ, obtain λ² = λ.",
+        "Hence λ(λ - 1) = 0, so λ is 0 or 1.",
+        "The polynomial x(x - 1) annihilates A.",
+        "Its roots are distinct.",
+        "The minimal polynomial divides x(x - 1), so A is diagonalizable.",
+        "A = 0 is an example showing invertibility is not necessary."
+    ],
+
+    concept: "Idempotent operators",
+    formula: "A² = A ⇒ m_A(x) divides x(x - 1)"
+},
+
+/* -----------------------------------------------------
+   PART C - ABSTRACT ALGEBRA
+----------------------------------------------------- */
+
+{
+    id: "C003",
+    part: "C",
+    subject: "abstract-algebra",
+    topic: "Finite Groups",
+    difficulty: "Very Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Let G be a group of order p², where p is prime. " +
+        "Select all correct statements.",
+
+    options: [
+        "G is abelian.",
+        "G is necessarily cyclic.",
+        "G has a subgroup of order p.",
+        "The centre of G is nontrivial."
+    ],
+
+    answer: [0,2,3],
+
+    explanation:
+        "Every group of order p² is abelian and has nontrivial centre. " +
+        "By Cauchy's theorem, it contains an element of order p, " +
+        "giving a subgroup of order p. It need not be cyclic: " +
+        "the group C_p × C_p is a counterexample.",
+
+    steps: [
+        "The centre of every finite p-group is nontrivial.",
+        "Thus Z(G) has order at least p.",
+        "If Z(G) = G, the group is abelian.",
+        "If |Z(G)| = p, then G/Z(G) is cyclic of order p.",
+        "A group with cyclic quotient by its centre is abelian.",
+        "Cauchy's theorem gives an element of order p.",
+        "That element generates a subgroup of order p.",
+        "C_p × C_p shows that G need not be cyclic."
+    ],
+
+    concept: "Groups of prime-square order",
+    formula: "G ≅ C_(p²) or C_p × C_p"
+},
+
+/* -----------------------------------------------------
+   PART C - TOPOLOGY
+----------------------------------------------------- */
+
+{
+    id: "C004",
+    part: "C",
+    subject: "topology",
+    topic: "Compactness and Hausdorff Spaces",
+    difficulty: "Very Hard",
+    source: "Original CSIR-NET style practice",
+    question:
+        "Let X and Y be topological spaces and f:X→Y be continuous. " +
+        "Assume X is compact and Y is Hausdorff. Select all correct statements.",
+
+    options: [
+        "f(X) is compact.",
+        "f(X) is closed in Y.",
+        "If f is bijective, then f is a homeomorphism.",
+        "Every continuous function from X to Y is necessarily injective."
+    ],
+
+    answer: [0,1,2],
+
+    explanation:
+        "Continuous images of compact spaces are compact. " +
+        "Compact subsets of Hausdorff spaces are closed. " +
+        "A continuous bijection from a compact space to a Hausdorff " +
+        "space is a homeomorphism. Injectivity is not guaranteed.",
+
+    steps: [
+        "X is compact.",
+        "Continuity implies f(X) is compact.",
+        "Y is Hausdorff.",
+        "Every compact subset of a Hausdorff space is closed.",
+        "If f is bijective, it is a continuous bijection.",
+        "A continuous bijection from compact to Hausdorff has a continuous inverse.",
+        "Therefore f is a homeomorphism.",
+        "Continuity alone does not imply injectivity."
+    ],
+
+    concept: "Compactness and Hausdorff spaces",
+    formula: "Compact X + Hausdorff Y + continuous bijection ⇒ homeomorphism"
+},
+
+/* -----------------------------------------------------
+   PART C - COMPLEX ANALYSIS
+----------------------------------------------------- */
+
+{
+    id: "C005",
+    part: "C",
+    subject: "complex-analysis",
+    topic: "Liouville's Theorem",
+    difficulty: "Very Hard",
+    source: "PYQ-inspired original practice",
+    question:
+        "Let f be an entire function bounded on the complex plane. " +
+        "Select all correct statements.",
+
+    options: [
+        "f is constant.",
+        "f must be a polynomial of degree exactly one.",
+        "f is constant by Liouville's theorem.",
+        "f must have at least one zero."
+    ],
+
+    answer: [0,2],
+
+    explanation:
+        "Liouville's theorem states that every bounded entire function " +
+        "is constant. The constant need not be zero, so a zero is not guaranteed.",
+
+    steps: [
+        "f is entire on the whole complex plane.",
+        "f is bounded, so there is M such that |f(z)| ≤ M for all z.",
+        "Liouville's theorem applies.",
+        "Therefore f is constant.",
+        "The constant could be nonzero, so a zero is not guaranteed."
+    ],
+
+    concept: "Liouville's theorem",
+    formula: "Entire + bounded ⇒ constant"
+},
+
+/* -----------------------------------------------------
+   PART C - PROBABILITY
+----------------------------------------------------- */
+
+{
+    id: "C006",
+    part: "C",
+    subject: "probability",
+    topic: "Expectation and Variance",
+    difficulty: "Hard",
+    source: "Original CSIR-NET style practice",
+    question:
+        "Let X and Y be independent random variables with finite " +
+        "variances. Select all correct statements.",
+
+    options: [
+        "E(X + Y) = E(X) + E(Y).",
+        "Var(X + Y) = Var(X) + Var(Y).",
+        "E(XY) = E(X)E(Y).",
+        "Var(X - Y) = Var(X) - Var(Y)."
+    ],
+
+    answer: [0,1,2],
+
+    explanation:
+        "Linearity of expectation always holds. Independence implies " +
+        "zero covariance, so the variance of the sum or difference " +
+        "equals the sum of the variances. The proposed difference " +
+        "formula in option 4 is false.",
+
+    steps: [
+        "Expectation is linear, regardless of independence.",
+        "Thus E(X + Y) = E(X) + E(Y).",
+        "Independence gives Cov(X,Y) = 0.",
+        "Var(X + Y) = Var(X) + Var(Y) + 2Cov(X,Y).",
+        "Therefore Var(X + Y) = Var(X) + Var(Y).",
+        "For independent variables, E(XY) = E(X)E(Y).",
+        "Also Var(X - Y) = Var(X) + Var(Y), not their difference."
+    ],
+
+    concept: "Independent random variables",
+    formula: "Var(X ± Y) = Var(X) + Var(Y), when independent"
+},
+
+];
+
+
+/* =====================================================
+   QUESTION BANK INFORMATION
+===================================================== */
+
+function getQuestionBankStatistics() {
+
+    const statistics = {
+        total: questionBank.length,
+        A: 0,
+        B: 0,
+        C: 0,
+        subjects: {}
+    };
+
+    questionBank.forEach(question => {
+
+        statistics[question.part]++;
+
+        if (!statistics.subjects[question.subject]) {
+            statistics.subjects[question.subject] = 0;
+        }
+
+        statistics.subjects[question.subject]++;
+
+    });
+
+    return statistics;
+
+}
+
+
+/* =====================================================
+   QUESTION FILTERING
+===================================================== */
+
+function getFilteredQuestions(subject, part) {
+
+    return questionBank.filter(question => {
+
+        const subjectMatches =
+            subject === "all" ||
+            question.subject === subject;
+
+        const partMatches =
+            part === "all" ||
+            question.part === part;
+
+        return subjectMatches && partMatches;
+
+    });
+
+}
+
+
+/* =====================================================
+   QUESTION DISPLAY HELPERS
+===================================================== */
+
+function createQuestionTag(question) {
+
+    return [
+        question.part,
+        question.subject,
+        question.topic,
+        question.difficulty,
+        question.source
+    ].join(" | ");
+
+}
+
+
+function getCorrectAnswerText(question) {
+
+    return question.answer
+        .map(index => question.options[index])
+        .join(" ; ");
+
+}
+
+
+/* =====================================================
+   QUESTION BANK VALIDATION
+===================================================== */
+
+function validateQuestionBank() {
+
+    const errors = [];
+
+    questionBank.forEach(question => {
+
+        if (!question.id) {
+            errors.push("Question without ID");
+        }
+
+        if (!["A","B","C"].includes(question.part)) {
+            errors.push(question.id + ": Invalid part");
+        }
+
+        if (!Array.isArray(question.options) ||
+            question.options.length < 2) {
+            errors.push(question.id + ": Invalid options");
+        }
+
+        if (!Array.isArray(question.answer) ||
+            question.answer.length === 0) {
+            errors.push(question.id + ": Missing answer");
+        }
+
+        if (question.answer.some(index =>
+            !Number.isInteger(index) ||
+            index < 0 ||
+            index >= question.options.length
+        )) {
+            errors.push(question.id + ": Answer index invalid");
+        }
+
+        if (!question.explanation) {
+            errors.push(question.id + ": Missing explanation");
+        }
+
+        if (!Array.isArray(question.steps) ||
+            question.steps.length === 0) {
+            errors.push(question.id + ": Missing solution steps");
+        }
+
+    });
+
+    return {
+        valid: errors.length === 0,
+        count: questionBank.length,
+        errors: errors
+    };
+
+}
+
+
+/* =====================================================
+   QUESTION BANK SUMMARY
+===================================================== */
+
+const questionBankStats = getQuestionBankStatistics();
+
+console.info("MATHAVIX Question Bank Loaded");
+console.info("Total questions:", questionBankStats.total);
+console.info("Part A:", questionBankStats.A);
+console.info("Part B:", questionBankStats.B);
+console.info("Part C:", questionBankStats.C);
+
+const questionValidation = validateQuestionBank();
+
+if (!questionValidation.valid) {
+    console.error(
+        "Question bank validation errors:",
+        questionValidation.errors
+    );
+}
+
+
+/* =====================================================
+   TEST SESSION STATE
+   PART 4 WILL ADD THE FULL TEST ENGINE
+===================================================== */
+
+let currentTest = {
+    questions: [],
+    answers: {},
+    currentIndex: 0,
+    markedForReview: [],
+    startTime: null,
+    endTime: null,
+    timerInterval: null,
+    durationSeconds: 0,
+    submitted: false
+};
+
+
+/* =====================================================
+   QUESTION SELECTION
+===================================================== */
+
+function prepareTestQuestions(subject, part, requestedCount) {
+
+    let available = getFilteredQuestions(subject, part);
+
+    /*
+       Copy before shuffling so the original bank remains unchanged.
+    */
+
+    available = [...available];
+
+    for (let i = available.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [available[i], available[j]] =
+        [available[j], available[i]];
+
+    }
+
+    return available.slice(
+        0,
+        Math.min(requestedCount, available.length)
+    );
+
+}
+
+
+/* =====================================================
+   PART 3 COMPLETE
+===================================================== */
+
+</script>
+
+<!-- =====================================================
+     MATHAVIX PART 4
+     COMPLETE JAVASCRIPT APPLICATION ENGINE
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   1. PAGE NAVIGATION
+===================================================== */
+
+function showPage(pageId) {
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    const navItems = document.querySelectorAll(".nav-item");
+
+    navItems.forEach(item => {
+
+        item.classList.toggle(
+            "active",
+            item.dataset.page === pageId
+        );
+
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   2. DARK AND LIGHT THEME
+===================================================== */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light-theme");
+
+    const isLight =
+        document.body.classList.contains("light-theme");
+
+    const button = document.getElementById("themeToggle");
+
+    if (button) {
+        button.textContent = isLight ? "☾" : "☀";
+    }
+
+    try {
+        localStorage.setItem(
+            "mathavix-theme",
+            isLight ? "light" : "dark"
+        );
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
+
+}
+
+
+function loadSavedTheme() {
+
+    try {
+
+        const savedTheme =
+            localStorage.getItem("mathavix-theme");
+
+        if (savedTheme === "light") {
+
+            document.body.classList.add("light-theme");
+
+            const button =
+                document.getElementById("themeToggle");
+
+            if (button) {
+                button.textContent = "☾";
+            }
+
+        }
+
+    } catch (error) {
+        console.warn("Saved theme is unavailable.");
+    }
+
+}
+
+
+/* =====================================================
+   3. TEST ENGINE VARIABLES
+===================================================== */
+
+let testInterval = null;
+
+let testSecondsRemaining = 0;
+
+let testIsRunning = false;
+
+let testQuestionCount = 0;
+
+let testSubmitted = false;
+
+
+/* =====================================================
+   4. START TEST
+===================================================== */
+
+function startTest() {
+
+    if (typeof questionBank === "undefined" ||
+        !Array.isArray(questionBank)) {
+
+        alert("Question bank is not available.");
+        return;
+
+    }
+
+    const subject =
+        document.getElementById("testSubject").value;
+
+    const part =
+        document.getElementById("testPart").value;
+
+    const duration =
+        Number(document.getElementById("testDuration").value);
+
+    const requestedCount =
+        Number(document.getElementById("questionCount").value);
+
+    if (!Number.isFinite(duration) ||
+        !Number.isFinite(requestedCount) ||
+        duration <= 0 ||
+        requestedCount <= 0) {
+
+        alert("Please select valid test settings.");
+        return;
+
+    }
+
+    let selectedQuestions;
+
+    if (part === "all") {
+
+        selectedQuestions = questionBank.filter(question => {
+
+            return subject === "all" ||
+                question.subject === subject;
+
+        });
+
+        selectedQuestions = shuffleQuestions(
+            selectedQuestions
+        ).slice(0, requestedCount);
+
+    } else {
+
+        selectedQuestions = prepareTestQuestions(
+            subject,
+            part,
+            requestedCount
+        );
+
+    }
+
+    if (selectedQuestions.length === 0) {
+
+        alert(
+            "No questions are currently available for this " +
+            "subject and part. Try another selection."
+        );
+
+        return;
+
+    }
+
+    clearInterval(testInterval);
+
+    currentTest = {
+
+        questions: selectedQuestions,
+
+        answers: {},
+
+        currentIndex: 0,
+
+        markedForReview: [],
+
+        startTime: Date.now(),
+
+        endTime: null,
+
+        timerInterval: null,
+
+        durationSeconds: duration * 60,
+
+        submitted: false
+
+    };
+
+    testSecondsRemaining = duration * 60;
+
+    testQuestionCount = selectedQuestions.length;
+
+    testSubmitted = false;
+
+    testIsRunning = true;
+
+    const workspace =
+        document.getElementById("testWorkspace");
+
+    const result =
+        document.getElementById("testResult");
+
+    workspace.hidden = false;
+
+    result.hidden = true;
+
+    workspace.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    renderQuestionPalette();
+
+    renderCurrentQuestion();
+
+    updateTestTimer();
+
+    testInterval = setInterval(function () {
+
+        if (!testIsRunning || testSubmitted) {
+            clearInterval(testInterval);
+            return;
+        }
+
+        testSecondsRemaining--;
+
+        updateTestTimer();
+
+        if (testSecondsRemaining <= 0) {
+
+            clearInterval(testInterval);
+
+            alert("Time is over. Your test is being submitted.");
+
+            submitTest(true);
+
+        }
+
+    }, 1000);
+
+}
+
+
+/* =====================================================
+   5. SHUFFLE QUESTIONS
+===================================================== */
+
+function shuffleQuestions(input) {
+
+    const questions = [...input];
+
+    for (let i = questions.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [questions[i], questions[j]] =
+        [questions[j], questions[i]];
+
+    }
+
+    return questions;
+
+}
+
+
+/* =====================================================
+   6. FORMAT TIMER
+===================================================== */
+
+function formatTime(totalSeconds) {
+
+    const safeSeconds =
+        Math.max(0, Math.floor(totalSeconds));
+
+    const minutes =
+        Math.floor(safeSeconds / 60);
+
+    const seconds =
+        safeSeconds % 60;
+
+    return String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+}
+
+
+function updateTestTimer() {
+
+    const timer =
+        document.getElementById("testTimer");
+
+    if (timer) {
+
+        timer.textContent =
+            formatTime(testSecondsRemaining);
+
+        timer.style.color =
+            testSecondsRemaining <= 60
+                ? "var(--danger)"
+                : "var(--gold)";
+
+    }
+
+}
+
+
+/* =====================================================
+   7. QUESTION PALETTE
+===================================================== */
+
+function renderQuestionPalette() {
+
+    const palette =
+        document.getElementById("questionPalette");
+
+    palette.replaceChildren();
+
+    const heading = document.createElement("h3");
+
+    heading.className = "panel-title";
+
+    heading.textContent = "Question Navigation";
+
+    palette.append(heading);
+
+    const grid = document.createElement("div");
+
+    grid.className = "question-palette";
+
+    currentTest.questions.forEach((question, index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "palette-button";
+
+        button.textContent = String(index + 1);
+
+        if (hasAnswer(index)) {
+            button.classList.add("answered");
+        }
+
+        if (currentTest.markedForReview.includes(index)) {
+            button.classList.add("review");
+        }
+
+        if (index === currentTest.currentIndex) {
+            button.style.outline = "2px solid var(--gold)";
+        }
+
+        button.addEventListener("click", function () {
+
+            currentTest.currentIndex = index;
+
+            renderCurrentQuestion();
+
+            renderQuestionPalette();
+
+        });
+
+        grid.append(button);
+
+    });
+
+    palette.append(grid);
+
+}
+
+
+/* =====================================================
+   8. CHECK WHETHER QUESTION IS ANSWERED
+===================================================== */
+
+function hasAnswer(index) {
+
+    const answer = currentTest.answers[index];
+
+    return Array.isArray(answer) && answer.length > 0;
+
+}
+
+
+/* =====================================================
+   9. RENDER CURRENT QUESTION
+===================================================== */
+
+function renderCurrentQuestion() {
+
+    const workspace =
+        document.getElementById("questionWorkspace");
+
+    workspace.replaceChildren();
+
+    if (!currentTest.questions.length) {
+        return;
+    }
+
+    const index = currentTest.currentIndex;
+
+    const question = currentTest.questions[index];
+
+    const card = document.createElement("div");
+
+    card.className = "question-card";
+
+    const top = document.createElement("div");
+
+    top.className = "status-label";
+
+    top.textContent =
+        "Part " + question.part +
+        " | " + question.difficulty;
+
+    const progress = document.createElement("p");
+
+    progress.className = "muted-text";
+
+    progress.style.marginTop = "10px";
+
+    progress.textContent =
+        "Question " + (index + 1) +
+        " of " + currentTest.questions.length;
+
+    const topic = document.createElement("p");
+
+    topic.className = "subject-meta";
+
+    topic.style.marginTop = "8px";
+
+    topic.textContent =
+        question.subject + " • " + question.topic;
+
+    const text = document.createElement("div");
+
+    text.className = "question-text";
+
+    text.textContent = question.question;
+
+    const instruction = document.createElement("p");
+
+    instruction.className = "muted-text";
+
+    instruction.style.fontSize = "12px";
+
+    instruction.textContent =
+        question.part === "C"
+            ? "Select all correct options. More than one answer may be correct."
+            : "Select one correct option.";
+
+    const options = document.createElement("div");
+
+    options.className = "option-list";
+
+    const selected =
+        currentTest.answers[index] || [];
+
+    question.options.forEach((option, optionIndex) => {
+
+        const label = document.createElement("label");
+
+        label.className = "option-item";
+
+        const input = document.createElement("input");
+
+        input.type =
+            question.part === "C"
+                ? "checkbox"
+                : "radio";
+
+        input.name = "question-" + index;
+
+        input.value = String(optionIndex);
+
+        input.checked =
+            selected.includes(optionIndex);
+
+        input.addEventListener("change", function () {
+
+            saveAnswer(index, optionIndex, input.checked);
+
+        });
+
+        const optionText = document.createElement("span");
+
+        optionText.textContent =
+            String.fromCharCode(65 + optionIndex) +
+            ". " + option;
+
+        label.append(input, optionText);
+
+        options.append(label);
+
+    });
+
+    const controls = document.createElement("div");
+
+    controls.style.display = "flex";
+
+    controls.style.flexWrap = "wrap";
+
+    controls.style.gap = "9px";
+
+    controls.style.marginTop = "20px";
+
+    const previous = document.createElement("button");
+
+    previous.type = "button";
+
+    previous.className = "secondary-button";
+
+    previous.textContent = "← Previous";
+
+    previous.disabled = index === 0;
+
+    previous.addEventListener("click", function () {
+
+        moveQuestion(-1);
+
+    });
+
+    const review = document.createElement("button");
+
+    review.type = "button";
+
+    review.className = "secondary-button";
+
+    review.textContent =
+        currentTest.markedForReview.includes(index)
+            ? "Remove Review"
+            : "Mark Review";
+
+    review.addEventListener("click", toggleReview);
+
+    const next = document.createElement("button");
+
+    next.type = "button";
+
+    next.className = "primary-button";
+
+    next.textContent =
+        index === currentTest.questions.length - 1
+            ? "Last Question"
+            : "Next →";
+
+    next.disabled =
+        index === currentTest.questions.length - 1;
+
+    next.addEventListener("click", function () {
+
+        moveQuestion(1);
+
+    });
+
+    const submit = document.createElement("button");
+
+    submit.type = "button";
+
+    submit.className = "secondary-button";
+
+    submit.textContent = "Submit Test";
+
+    submit.addEventListener("click", function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to submit your test?"
+        );
+
+        if (confirmed) {
+            submitTest(false);
+        }
+
+    });
+
+    controls.append(
+        previous,
+        review,
+        next,
+        submit
+    );
+
+    card.append(
+        top,
+        progress,
+        topic,
+        text,
+        instruction,
+        options,
+        controls
+    );
+
+    workspace.append(card);
+
+}
+
+
+/* =====================================================
+   10. SAVE ANSWERS
+===================================================== */
+
+function saveAnswer(index, optionIndex, checked) {
+
+    if (testSubmitted) return;
+
+    const question = currentTest.questions[index];
+
+    let answer =
+        currentTest.answers[index] || [];
+
+    if (question.part === "C") {
+
+        if (checked && !answer.includes(optionIndex)) {
+
+            answer.push(optionIndex);
+
+        } else if (!checked) {
+
+            answer = answer.filter(
+                value => value !== optionIndex
+            );
+
+        }
+
+    } else {
+
+        answer = checked ? [optionIndex] : [];
+
+    }
+
+    currentTest.answers[index] = answer;
+
+    renderQuestionPalette();
+
+}
+
+
+/* =====================================================
+   11. MOVE BETWEEN QUESTIONS
+===================================================== */
+
+function moveQuestion(direction) {
+
+    const newIndex =
+        currentTest.currentIndex + direction;
+
+    if (newIndex < 0 ||
+        newIndex >= currentTest.questions.length) {
+        return;
+    }
+
+    currentTest.currentIndex = newIndex;
+
+    renderCurrentQuestion();
+
+    renderQuestionPalette();
+
+}
+
+
+/* =====================================================
+   12. MARK FOR REVIEW
+===================================================== */
+
+function toggleReview() {
+
+    const index = currentTest.currentIndex;
+
+    const existing =
+        currentTest.markedForReview.indexOf(index);
+
+    if (existing >= 0) {
+
+        currentTest.markedForReview.splice(existing, 1);
+
+    } else {
+
+        currentTest.markedForReview.push(index);
+
+    }
+
+    renderCurrentQuestion();
+
+    renderQuestionPalette();
+
+}
+
+
+/* =====================================================
+   13. CHECK ANSWER
+===================================================== */
+
+function isCorrectAnswer(question, userAnswer) {
+
+    if (!Array.isArray(userAnswer) ||
+        !Array.isArray(question.answer)) {
+        return false;
+    }
+
+    const user =
+        [...userAnswer].sort((a,b) => a-b);
+
+    const correct =
+        [...question.answer].sort((a,b) => a-b);
+
+    if (user.length !== correct.length) {
+        return false;
+    }
+
+    return user.every((value, index) => {
+        return value === correct[index];
+    });
+
+}
+
+
+/* =====================================================
+   14. MARKING SCHEME
+   USER'S PRACTICE CONFIGURATION
+===================================================== */
+
+function getQuestionMarks(question, userAnswer) {
+
+    const config =
+        examConfiguration[question.part];
+
+    if (!config) {
+        return 0;
+    }
+
+    if (!userAnswer || userAnswer.length === 0) {
+        return 0;
+    }
+
+    if (isCorrectAnswer(question, userAnswer)) {
+        return config.positiveMarks;
+    }
+
+    if (question.part === "C") {
+        return 0;
+    }
+
+    return -config.negativeMarks;
+
+}
+
+
+/* =====================================================
+   15. TEST RESULT CALCULATION
+===================================================== */
+
+function calculateTestResult() {
+
+    let correct = 0;
+
+    let incorrect = 0;
+
+    let unanswered = 0;
+
+    let positiveMarks = 0;
+
+    let negativeMarks = 0;
+
+    let earnedMarks = 0;
+
+    const partStats = {
+
+        A: {
+            attempted: 0,
+            correct: 0,
+            incorrect: 0,
+            marks: 0
+        },
+
+        B: {
+            attempted: 0,
+            correct: 0,
+            incorrect: 0,
+            marks: 0
+        },
+
+        C: {
+            attempted: 0,
+            correct: 0,
+            incorrect: 0,
+            marks: 0
+        }
+
+    };
+
+    currentTest.questions.forEach((question, index) => {
+
+        const answer =
+            currentTest.answers[index] || [];
+
+        const config =
+            examConfiguration[question.part];
+
+        if (!answer.length) {
+
+            unanswered++;
+
+            return;
+
+        }
+
+        partStats[question.part].attempted++;
+
+        if (isCorrectAnswer(question, answer)) {
+
+            correct++;
+
+            partStats[question.part].correct++;
+
+            positiveMarks += config.positiveMarks;
+
+            earnedMarks += config.positiveMarks;
+
+            partStats[question.part].marks +=
+                config.positiveMarks;
+
+        } else {
+
+            incorrect++;
+
+            partStats[question.part].incorrect++;
+
+            if (question.part !== "C") {
+
+                negativeMarks += config.negativeMarks;
+
+                earnedMarks -= config.negativeMarks;
+
+                partStats[question.part].marks -=
+                    config.negativeMarks;
+
+            }
+
+        }
+
+    });
+
+    const attempted = correct + incorrect;
+
+    const accuracy =
+        attempted === 0
+            ? 0
+            : (correct / attempted) * 100;
+
+    const elapsed =
+        currentTest.durationSeconds -
+        testSecondsRemaining;
+
+    return {
+
+        total: currentTest.questions.length,
+
+        attempted: attempted,
+
+        correct: correct,
+
+        incorrect: incorrect,
+
+        unanswered: unanswered,
+
+        positiveMarks: positiveMarks,
+
+        negativeMarks: negativeMarks,
+
+        earnedMarks: earnedMarks,
+
+        accuracy: accuracy,
+
+        elapsed: Math.max(0, elapsed),
+
+        partStats: partStats
+
+    };
+
+}
+
+
+/* =====================================================
+   16. SUBMIT TEST
+===================================================== */
+
+function submitTest(autoSubmitted) {
+
+    if (testSubmitted) return;
+
+    testSubmitted = true;
+
+    testIsRunning = false;
+
+    currentTest.submitted = true;
+
+    currentTest.endTime = Date.now();
+
+    clearInterval(testInterval);
+
+    const result = calculateTestResult();
+
+    showTestResults(result, autoSubmitted);
+
+}
+
+
+/* =====================================================
+   17. DISPLAY TEST RESULTS
+===================================================== */
+
+function showTestResults(result, autoSubmitted) {
+
+    const workspace =
+        document.getElementById("testWorkspace");
+
+    const resultContainer =
+        document.getElementById("testResult");
+
+    workspace.hidden = true;
+
+    resultContainer.hidden = false;
+
+    resultContainer.replaceChildren();
+
+    const heading = document.createElement("div");
+
+    heading.className = "panel";
+
+    const title = document.createElement("h2");
+
+    title.className = "section-title";
+
+    title.textContent = "Test Completed";
+
+    const message = document.createElement("p");
+
+    message.className = "muted-text";
+
+    message.textContent =
+        autoSubmitted
+            ? "Your test was automatically submitted when time expired."
+            : "Your answers have been evaluated.";
+
+    const score = document.createElement("div");
+
+    score.style.fontSize = "34px";
+
+    score.style.fontWeight = "900";
+
+    score.style.color = "var(--gold)";
+
+    score.style.marginTop = "15px";
+
+    score.textContent =
+        result.earnedMarks.toFixed(2) + " Marks";
+
+    heading.append(title, message, score);
+
+    resultContainer.append(heading);
+
+    const stats = document.createElement("div");
+
+    stats.className = "test-setup-grid";
+
+    const statItems = [
+
+        ["Total Questions", result.total],
+
+        ["Attempted", result.attempted],
+
+        ["Correct", result.correct],
+
+        ["Incorrect", result.incorrect],
+
+        ["Unanswered", result.unanswered],
+
+        ["Accuracy", result.accuracy.toFixed(1) + "%"],
+
+        ["Positive Marks", result.positiveMarks.toFixed(2)],
+
+        ["Negative Marks", result.negativeMarks.toFixed(2)],
+
+        ["Time Used", formatTime(result.elapsed)]
+
+    ];
+
+    statItems.forEach(item => {
+
+        const box = document.createElement("div");
+
+        box.className = "test-stat";
+
+        const label = document.createElement("div");
+
+        label.className = "test-stat-label";
+
+        label.textContent = item[0];
+
+        const value = document.createElement("div");
+
+        value.className = "test-stat-value";
+
+        value.textContent = item[1];
+
+        box.append(label, value);
+
+        stats.append(box);
+
+    });
+
+    resultContainer.append(stats);
+
+    const partHeading = document.createElement("h3");
+
+    partHeading.className = "panel-title";
+
+    partHeading.style.marginTop = "22px";
+
+    partHeading.textContent = "Part-wise Performance";
+
+    resultContainer.append(partHeading);
+
+    Object.entries(result.partStats).forEach(([part, data]) => {
+
+        const panel = document.createElement("div");
+
+        panel.className = "panel";
+
+        const title = document.createElement("h3");
+
+        title.className = "panel-title";
+
+        title.textContent = "Part " + part;
+
+        const detail = document.createElement("p");
+
+        detail.className = "muted-text";
+
+        detail.textContent =
+            "Attempted: " + data.attempted +
+            " | Correct: " + data.correct +
+            " | Incorrect: " + data.incorrect +
+            " | Marks: " + data.marks.toFixed(2);
+
+        panel.append(title, detail);
+
+        resultContainer.append(panel);
+
+    });
+
+    const reviewButton = document.createElement("button");
+
+    reviewButton.type = "button";
+
+    reviewButton.className = "primary-button";
+
+    reviewButton.style.marginTop = "15px";
+
+    reviewButton.textContent =
+        "View Detailed Solutions ↓";
+
+    reviewButton.addEventListener("click", function () {
+
+        renderSolutionReview(resultContainer);
+
+    });
+
+    resultContainer.append(reviewButton);
+
+    const restartButton = document.createElement("button");
+
+    restartButton.type = "button";
+
+    restartButton.className = "secondary-button";
+
+    restartButton.style.margin = "15px 0 0 10px";
+
+    restartButton.textContent = "New Test";
+
+    restartButton.addEventListener("click", function () {
+
+        resultContainer.hidden = true;
+
+        document.getElementById("testWorkspace").hidden = true;
+
+        showPage("testPage");
+
+    });
+
+    resultContainer.append(restartButton);
+
+    resultContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* =====================================================
+   18. DETAILED SOLUTION REVIEW
+===================================================== */
+
+function renderSolutionReview(container) {
+
+    const existing =
+        document.getElementById("solutionReview");
+
+    if (existing) {
+        existing.remove();
+    }
+
+    const review = document.createElement("div");
+
+    review.id = "solutionReview";
+
+    const heading = document.createElement("h2");
+
+    heading.className = "section-title";
+
+    heading.style.margin = "25px 0 15px";
+
+    heading.textContent = "Detailed Answer Review";
+
+    review.append(heading);
+
+    currentTest.questions.forEach((question, index) => {
+
+        const panel = document.createElement("div");
+
+        panel.className = "panel";
+
+        const number = document.createElement("span");
+
+        number.className = "status-label";
+
+        number.textContent =
+            "Question " + (index + 1) +
+            " | Part " + question.part;
+
+        const text = document.createElement("p");
+
+        text.className = "question-text";
+
+        text.textContent = question.question;
+
+        const userAnswer =
+            currentTest.answers[index] || [];
+
+        const userText = document.createElement("p");
+
+        userText.className = "subject-meta";
+
+        userText.textContent =
+            "Your answer: " +
+            (userAnswer.length
+                ? userAnswer.map(i => question.options[i]).join("; ")
+                : "Not answered");
+
+        const correctText = document.createElement("p");
+
+        correctText.style.color = "var(--success)";
+
+        correctText.style.marginTop = "9px";
+
+        correctText.textContent =
+            "Correct answer: " + getCorrectAnswerText(question);
+
+        const status = document.createElement("p");
+
+        status.style.fontWeight = "bold";
+
+        status.style.marginTop = "9px";
+
+        if (!userAnswer.length) {
+
+            status.textContent = "Unanswered";
+
+            status.style.color = "var(--muted)";
+
+        } else if (isCorrectAnswer(question, userAnswer)) {
+
+            status.textContent = "Correct";
+
+            status.style.color = "var(--success)";
+
+        } else {
+
+            status.textContent = "Incorrect";
+
+            status.style.color = "var(--danger)";
+
+        }
+
+        const explanationTitle = document.createElement("h4");
+
+        explanationTitle.style.marginTop = "15px";
+
+        explanationTitle.textContent = "Explanation";
+
+        const explanation = document.createElement("p");
+
+        explanation.className = "muted-text";
+
+        explanation.textContent = question.explanation;
+
+        const stepsTitle = document.createElement("h4");
+
+        stepsTitle.style.marginTop = "15px";
+
+        stepsTitle.textContent = "Step-by-Step Solution";
+
+        const steps = document.createElement("ol");
+
+        steps.style.paddingLeft = "22px";
+
+        steps.style.marginTop = "10px";
+
+        question.steps.forEach(step => {
+
+            const item = document.createElement("li");
+
+            item.textContent = step;
+
+            item.style.marginBottom = "7px";
+
+            item.style.color = "var(--muted)";
+
+            steps.append(item);
+
+        });
+
+        const concept = document.createElement("div");
+
+        concept.className = "info-strip";
+
+        concept.style.marginTop = "15px";
+
+        const conceptName = document.createElement("strong");
+
+        conceptName.textContent =
+            "Concept: " + question.concept;
+
+        const formula = document.createElement("p");
+
+        formula.className = "info-strip-text";
+
+        formula.style.marginTop = "7px";
+
+        formula.textContent =
+            "Formula / Key idea: " + question.formula;
+
+        panel.append(
+            number,
+            text,
+            userText,
+            correctText,
+            status,
+            explanationTitle,
+            explanation,
+            stepsTitle,
+            steps,
+            conceptName,
+            formula
+        );
+
+        review.append(panel);
+
+    });
+
+    container.append(review);
+
+    review.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* =====================================================
+   19. SPEED MATHS DAILY CHALLENGE
+===================================================== */
+
+const speedChallengeQuestions = [
+
+    {
+        question: "What is 25% of 240?",
+        answer: "60",
+        explanation: "25% = 1/4, so 240 ÷ 4 = 60."
+    },
+
+    {
+        question: "Calculate 15 × 15.",
+        answer: "225",
+        explanation: "15 × 15 = 225."
+    },
+
+    {
+        question: "What is the square of 19?",
+        answer: "361",
+        explanation: "19² = (20 - 1)² = 400 - 40 + 1 = 361."
+    },
+
+    {
+        question: "What is the value of 2⁵?",
+        answer: "32",
+        explanation: "2 × 2 × 2 × 2 × 2 = 32."
+    },
+
+    {
+        question: "What is the sum of the first 10 natural numbers?",
+        answer: "55",
+        explanation: "n(n+1)/2 = 10 × 11 / 2 = 55."
+    }
+
+];
+
+let speedChallengeIndex = 0;
+
+let speedChallengeScore = 0;
+
+
+function renderSpeedChallenge() {
+
+    const container =
+        document.getElementById("speedChallenge");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const question =
+        speedChallengeQuestions[speedChallengeIndex];
+
+    const title = document.createElement("h3");
+
+    title.textContent =
+        "Challenge " + (speedChallengeIndex + 1) +
+        " of " + speedChallengeQuestions.length;
+
+    const prompt = document.createElement("p");
+
+    prompt.style.margin = "12px 0";
+
+    prompt.style.fontWeight = "bold";
+
+    prompt.textContent = question.question;
+
+    const input = document.createElement("input");
+
+    input.type = "text";
+
+    input.className = "form-control";
+
+    input.placeholder = "Enter your answer";
+
+    input.id = "speedAnswer";
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "primary-button";
+
+    button.style.marginTop = "12px";
+
+    button.textContent = "Check Answer";
+
+    const feedback = document.createElement("p");
+
+    feedback.style.marginTop = "12px";
+
+    feedback.className = "muted-text";
+
+    button.addEventListener("click", function () {
+
+        const answer = input.value.trim();
+
+        if (!answer) {
+
+            feedback.textContent = "Enter your answer first.";
+
+            return;
+
+        }
+
+        if (answer === question.answer) {
+
+            speedChallengeScore++;
+
+            feedback.textContent =
+                "Correct! " + question.explanation;
+
+            feedback.style.color = "var(--success)";
+
+        } else {
+
+            feedback.textContent =
+                "Not quite. Correct answer: " +
+                question.answer + ". " +
+                question.explanation;
+
+            feedback.style.color = "var(--danger)";
+
+        }
+
+        button.disabled = true;
+
+        const next = document.createElement("button");
+
+        next.type = "button";
+
+        next.className = "secondary-button";
+
+        next.style.marginTop = "12px";
+
+        next.textContent =
+            speedChallengeIndex === speedChallengeQuestions.length - 1
+                ? "Show Final Score"
+                : "Next Challenge";
+
+        next.addEventListener("click", function () {
+
+            speedChallengeIndex++;
+
+            if (speedChallengeIndex >= speedChallengeQuestions.length) {
+
+                showSpeedChallengeResult();
+
+            } else {
+
+                renderSpeedChallenge();
+
+            }
+
+        });
+
+        container.append(next);
+
+    });
+
+    container.append(
+        title,
+        prompt,
+        input,
+        button,
+        feedback
+    );
+
+}
+
+
+function showSpeedChallengeResult() {
+
+    const container =
+        document.getElementById("speedChallenge");
+
+    container.replaceChildren();
+
+    const title = document.createElement("h3");
+
+    title.className = "panel-title";
+
+    title.textContent = "Challenge Completed!";
+
+    const score = document.createElement("p");
+
+    score.style.fontSize = "25px";
+
+    score.style.fontWeight = "900";
+
+    score.style.color = "var(--gold)";
+
+    score.textContent =
+        speedChallengeScore + " / " +
+        speedChallengeQuestions.length;
+
+    const restart = document.createElement("button");
+
+    restart.type = "button";
+
+    restart.className = "primary-button";
+
+    restart.textContent = "Try Again";
+
+    restart.style.marginTop = "15px";
+
+    restart.addEventListener("click", function () {
+
+        speedChallengeIndex = 0;
+
+        speedChallengeScore = 0;
+
+        renderSpeedChallenge();
+
+    });
+
+    container.append(title, score, restart);
+
+}
+
+
+/* =====================================================
+   20. BASIC APPLICATION INFORMATION
+===================================================== */
+
+function getMathavixAppInfo() {
+
+    return {
+
+        name: "MATHAVIX",
+
+        version: "2.0",
+
+        questionCount: questionBank.length,
+
+        semesterCount: Object.keys(semesterData).length,
+
+        pyqSemesters: Object.keys(ouPYQData).length,
+
+        examParts: ["A", "B", "C"]
+
+    };
+
+}
+
+
+/* =====================================================
+   21. APPLICATION STARTUP
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    loadSavedTheme();
+
+    renderSpeedChallenge();
+
+    console.info(
+        "MATHAVIX application initialized.",
+        getMathavixAppInfo()
+    );
+
+});
+
+
+/* =====================================================
+   22. PROGRESS AND ANSWER STORAGE
+   OPTIONAL LOCAL TEST HISTORY
+===================================================== */
+
+function saveTestHistory(result) {
+
+    const record = {
+
+        date: new Date().toISOString(),
+
+        score: result.earnedMarks,
+
+        correct: result.correct,
+
+        incorrect: result.incorrect,
+
+        unanswered: result.unanswered,
+
+        accuracy: result.accuracy
+
+    };
+
+    try {
+
+        const existing =
+            JSON.parse(
+                localStorage.getItem("mathavix-test-history") || "[]"
+            );
+
+        existing.push(record);
+
+        localStorage.setItem(
+            "mathavix-test-history",
+            JSON.stringify(existing.slice(-30))
+        );
+
+    } catch (error) {
+
+        console.warn("Test history could not be saved.");
+
+    }
+
+}
+
+
+function getTestHistory() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem("mathavix-test-history") || "[]"
+        );
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+/* =====================================================
+   23. END OF MATHAVIX JAVASCRIPT
+===================================================== */
+
+</script>
