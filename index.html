@@ -4053,25 +4053,17 @@ initializeSpeedMathsV4();
   
       };  
   
-      window.internalShowHome = function () {  
-  
-        document.getElementById("internalHome")  
-          .classList.remove("internal-hidden");  
-  
-        document.getElementById("internal1Page")  
-          .classList.add("internal-hidden");  
-  
-        document.getElementById("internal2Page")  
-          .classList.add("internal-hidden");  
-  
-      };  
-  
-      window.internalGoBackToMain = function () {
+      window.internalShowHome = function () {
+  document.getElementById("internalHome").classList.remove("internal-hidden");
+  document.getElementById("internal1Page").classList.add("internal-hidden");
+  document.getElementById("internal2Page").classList.add("internal-hidden");
+};
+
+window.internalGoBackToMain = function () {
   if (typeof window.goHome === "function") {
     window.goHome();
   } else {
-    document.getElementById("internal-examination")
-      .style.display = "none";
+    document.getElementById("internal-examination").style.display = "none";
   }
 };
 
