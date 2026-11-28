@@ -4066,21 +4066,19 @@ initializeSpeedMathsV4();
   
       };  
   
-      window.internalGoBackToMain = function () {  
-  
-        // Return to the existing MATHAVIX home page.  
-        if (typeof window.goHome === "function") {  
-          window.goHome();  
-        } else {  
-          document.getElementById("internal-examination")  
-            .classList.remove("active");  
-          document.getElementById("internal-examination")  
-            .style.display = "none";  
-        }  
-  
-      };  
-  
-    })();  
-  </script>  </section>  <!-- ================= END INTERNAL EXAMINATION ================= --> 
-  </body> 
-  </html>
+      window.internalGoBackToMain = function () {
+  if (typeof window.goHome === "function") {
+    window.goHome();
+  } else {
+    document.getElementById("internal-examination")
+      .style.display = "none";
+  }
+};
+
+})();
+
+</script>
+</section>
+
+</body>
+</html>
