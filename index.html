@@ -1677,6 +1677,7 @@ async function mx2SaveLocalDocs(group, subjectName, fileList) {
   if (!window.mxCloud || !window.mxCloud.user) return showToast("Please sign in before uploading PDFs.");
   if (!window.mxCloud.driveConnected()) return showToast("Please sign in before uploading PDFs.");
   try {
+    showToast("Uploading " + files.length + " PDF(s)...");
     for (const file of files) {
       const displayName = mx2AutoPdfLabel(subjectName, file.name);
       await window.mxCloud.uploadPdf({file, group, subjectName, displayName});
@@ -1685,7 +1686,10 @@ async function mx2SaveLocalDocs(group, subjectName, fileList) {
     await mx2RenderLocalDocs(group);
   } catch (e) {
     console.error("MATHAVIX cloud upload:", e);
-    showToast(e.message || "Upload failed. Check your sign-in and MATHAVIX cloud setup.");
+    const msg = (e && e.message === "Failed to fetch")
+      ? "Network or Worker connection failed. Check Cloudflare Worker & internet."
+      : (e?.message || "Upload failed. Check your sign-in and MATHAVIX cloud setup.");
+    showToast(msg);
   }
 }
 async function mx2RenderLocalDocs(group) {
@@ -3267,7 +3271,8 @@ function mx2RenderSearch() {}
 window.addEventListener("error", event => {
   console.error("MATHAVIX error:", event.error || event.message);
   if (event && event.target && (event.target.tagName === "IMG" || event.target.tagName === "SCRIPT" || event.target.tagName === "LINK")) return;
-  showToast("A section failed to load. Refresh and try again.");
+  const detail = (event && event.error && event.error.message) || event.message || "Unexpected error";
+  showToast("Error: " + detail);
 });
 window.addEventListener("unhandledrejection", event => {
   console.error("MATHAVIX async error:", event.reason);
