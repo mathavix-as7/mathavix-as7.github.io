@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091426">
+<meta name="description" content="MATHAVIX Mathematics Learning Platform">
+<title>MATHAVIX 2.0 - Mathematics Learning</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+/* ============================================
+   CORE THEME & LAYOUT
+============================================ */
+:root {
+    --bg: #081426;
+    --panel: #10223a;
+    --panel2: #152b46;
+    --card: #10223a;
+    --gold: #d4af37;
+    --gold2: #f3d779;
+    --text: #f5f6fa;
+    --muted: #a9b7ca;
+    --border: rgba(212,175,55,.22);
+    --soft-border: rgba(255,255,255,.12);
+    --green: #35c98b;
+    --red: #ff6577;
+    --blue: #63b8ff;
+    --shadow: 0 8px 28px rgba(0,0,0,.23);
+}
+body.light {
+    --bg: #f1f4f9;
+    --panel: #ffffff;
+    --panel2: #e9eef6;
+    --card: #ffffff;
+    --text: #17243a;
+    --muted: #617087;
+    --border: rgba(150,120,30,.25);
+    --soft-border: rgba(23,36,58,.14);
+    --shadow: 0 8px 25px rgba(20,35,60,.08);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    transition: background .2s, color .2s;
+}
+button {
+    font: inherit;
+    cursor: pointer;
+}
+.app-container {
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: auto;
+    padding-bottom: 95px;
+}
+.header {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 17px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+}
+.brand-logo {
+    height: 42px;
+    width: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(140deg, var(--gold2), var(--gold));
+    color: #17243a;
+    font-size: 23px;
+    font-weight: 900;
+}
+.brand-name {
+    color: var(--gold2);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+body.light .brand-name {
+    color: #9c7914;
+}
+.brand-caption {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--gold);
+    font-size: 18px;
+}
+.main {
+    padding: 18px;
+}
+.page {
+    display: none;
+    animation: appear .2s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   HOME PAGE
+============================================ */
+.hero {
+    padding: 26px 21px;
+    border-radius: 23px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 90% 10%, rgba(212,175,55,.22), transparent 40%),
+      linear-gradient(135deg, #142f50, #0b192b);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+body.light .hero {
+    background: linear-gradient(135deg, #e5edf9, #ffffff);
+}
+.hero-label {
+    display: inline-block;
+    color: var(--gold2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: bold;
+}
+body.light .hero-label {
+    color: #9c7914;
+}
+.hero h1 {
+    font-size: 29px;
+    margin-top: 15px;
+    line-height: 1.3;
+}
+.hero h1 span {
+    color: var(--gold2);
+}
+body.light .hero h1 span {
+    color: #b58917;
+}
+.hero p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 9px;
+    max-width: 520px;
+}
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 23px 0 14px;
+}
+.section-heading h2 {
+    font-size: 17px;
+    font-weight: 800;
+}
+.section-heading small {
+    color: var(--muted);
+    font-size: 10px;
+}
+.gold-line {
+    width: 35px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 5px;
+    margin-top: 6px;
+}
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+.home-card {
+    min-height: 155px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 16px;
+    cursor: pointer;
+    transition: .2s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.home-card:hover {
+    border-color: var(--gold);
+}
+.home-card:active {
+    transform: scale(.97);
+}
+.home-card .symbol {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--panel2);
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+.home-card h3 {
+    font-size: 13px;
+    font-weight: 800;
+}
+.home-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+.home-card .arrow {
+    position: absolute;
+    top: 14px;
+    right: 15px;
+    color: var(--gold);
+}
+.home-card:focus-visible,
+.nav-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 17px;
+    margin-bottom: 13px;
+}
+.quick-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+.quick-row:last-child {
+    border-bottom: 0;
+}
+.quick-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--panel2);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+.quick-text {
+    flex: 1;
+}
+.quick-text strong {
+    display: block;
+    font-size: 12px;
+}
+.quick-text span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+.footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 22px 0;
+}
+
+/* ============================================
+   BOTTOM NAVIGATION (5 TABS)
+============================================ */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1100px;
+    height: 72px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    z-index: 200;
+}
+.nav-button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+.nav-button .nav-icon {
+    font-size: 19px;
+}
+.nav-button .nav-label {
+    font-size: 9px;
+    font-weight: 700;
+}
+.nav-button.active {
+    color: var(--gold);
+}
+.toast {
+    position: fixed;
+    z-index: 500;
+    bottom: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    padding: 12px 17px;
+    border-radius: 12px;
+    background: #263c55;
+    color: white;
+    font-size: 12px;
+    box-shadow: var(--shadow);
+    display: none;
+    text-align: center;
+}
+.toast.show {
+    display: block;
+}
+
+/* ============================================
+   MATERIALS, INTERNALS & PYQ (MX2)
+============================================ */
+.mx2-wrapper {
+    width: 100%;
+    color: var(--text);
+}
+.mx2-heading {
+    font-size: 23px;
+    font-weight: 800;
+    margin: 8px 0 5px;
+}
+.mx2-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+.mx2-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid rgba(212,175,55,.45);
+    border-radius: 12px;
+    color: var(--gold);
+    background: rgba(212,175,55,.08);
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px 0 17px;
+}
+.mx2-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--panel);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.mx2-card:active {
+    transform: scale(.985);
+}
+.mx2-card:hover {
+    border-color: var(--gold);
+}
+.mx2-card-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    background: rgba(212,175,55,.12);
+}
+.mx2-card-info {
+    flex: 1;
+    min-width: 0;
+}
+.mx2-card-title {
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.mx2-card-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+.mx2-arrow {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+}
+.mx2-pdf {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border-radius: 13px;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--soft-border);
+    transition: .2s;
+}
+.mx2-pdf:hover {
+    transform: translateX(3px);
+}
+.mx2-pdf-icon {
+    font-size: 23px;
+    min-width: 28px;
+}
+.mx2-pdf-info {
+    flex: 1;
+    min-width: 0;
+}
+.mx2-pdf-name {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.mx2-pdf-type {
+    font-size: 11px;
+    opacity: .75;
+    margin-top: 4px;
+}
+.mx2-pdf-open {
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    color: var(--gold);
+}
+.mx2-color-1 { background: rgba(45,125,210,.14); border-left: 4px solid #3989e6; }
+.mx2-color-2 { background: rgba(25,160,120,.14); border-left: 4px solid #25b98d; }
+.mx2-color-3 { background: rgba(170,105,220,.14); border-left: 4px solid #b17be0; }
+.mx2-color-4 { background: rgba(220,145,45,.14); border-left: 4px solid #e3a33d; }
+.mx2-color-5 { background: rgba(220,75,95,.14); border-left: 4px solid #e46c7d; }
+.mx2-color-6 { background: rgba(35,165,190,.14); border-left: 4px solid #39b9d1; }
+
+.mx2-empty {
+    padding: 22px;
+    text-align: center;
+    border: 1px dashed rgba(212,175,55,.4);
+    border-radius: 14px;
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.mx2-coming {
+    display: inline-block;
+    color: var(--gold);
+    background: rgba(212,175,55,.12);
+    border-radius: 20px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 800;
+}
+.mx2-count {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 8px 0 13px;
+}
+.mx2-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(212,175,55,.08);
+    margin: 12px 0;
+}
+
+/* ============================================
+   SPEED MATHS (MX4)
+============================================ */
+.mx4-wrap {
+    width: 100%;
+    color: var(--text);
+}
+.mx4-title {
+    font-size: 23px;
+    font-weight: 850;
+    margin: 8px 0;
+}
+.mx4-muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+.mx4-panel {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+.mx4-level {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin: 9px 0;
+    border-radius: 13px;
+    border: 1px solid var(--soft-border);
+    background: var(--panel);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+.mx4-level:hover:not(:disabled) {
+    border-color: var(--gold);
+}
+.mx4-level:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+.mx4-level-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(212,175,55,.13);
+    font-size: 22px;
+}
+.mx4-level-info {
+    flex: 1;
+}
+.mx4-level-name {
+    font-size: 15px;
+    font-weight: 800;
+}
+.mx4-level-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+.mx4-tag {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 850;
+    margin-top: 3px;
+}
+.mx4-primary {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 7px 0;
+    background: linear-gradient(120deg, #b58b22, #f0d77a);
+    color: #17130a;
+    font-size: 14px;
+    font-weight: 850;
+    cursor: pointer;
+}
+.mx4-secondary {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    border: 1px solid rgba(212,175,55,.4);
+    border-radius: 12px;
+    color: var(--gold);
+    background: transparent;
+    font-weight: 750;
+    cursor: pointer;
+}
+.mx4-secondary:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.mx4-select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(212,175,55,.4);
+    background: var(--panel2);
+    color: var(--text);
+    margin: 8px 0;
+}
+.mx4-question {
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 750;
+    margin: 18px 0;
+}
+.mx4-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid var(--soft-border);
+    border-radius: 12px;
+    background: var(--panel2);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.mx4-option.selected {
+    border-color: var(--gold);
+    background: rgba(212,175,55,.12);
+}
+.mx4-option input {
+    accent-color: #d4af37;
+    margin-top: 3px;
+}
+.mx4-timer {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+.mx4-progress {
+    width: 100%;
+    height: 7px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--soft-border);
+    margin: 12px 0;
+}
+.mx4-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width .2s;
+}
+.mx4-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+.mx4-stat {
+    padding: 13px;
+    border-radius: 11px;
+    background: var(--panel2);
+    border: 1px solid var(--soft-border);
+}
+.mx4-stat strong {
+    display: block;
+    font-size: 22px;
+    color: var(--gold);
+}
+.mx4-stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+.mx4-explanation {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 9px;
+}
+.mx4-correct {
+    border-left: 4px solid #25b98d;
+}
+.mx4-wrong {
+    border-left: 4px solid #e46c7d;
+}
+.mx4-feedback {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.mx4-good {
+    background: rgba(37,185,141,.12);
+    border: 1px solid #25b98d;
+}
+.mx4-bad {
+    background: rgba(228,108,125,.1);
+    border: 1px solid #e46c7d;
+}
+
+@media (min-width: 650px) {
+    .main { padding: 28px; }
+    .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-card { min-height: 175px; padding: 19px; }
+    .hero { padding: 36px; }
+    .hero h1 { font-size: 36px; }
+}
+@media (max-width: 360px) {
+    .main { padding: 12px; }
+    .hero h1 { font-size: 24px; }
+    .brand-name { font-size: 17px; }
+    .nav-button .nav-label { font-size: 8px; }
+}
+
+
+/* ============================================
+   MATHAVIX 2.0 — EXTENDED LEARNING MODULES
+   ============================================ */
+:root{--mx2-gold:#d8b45a;--mx2-gold-soft:rgba(216,180,90,.14);--mx2-panel:var(--card,rgba(255,255,255,.045));--mx2-border:rgba(216,180,90,.24)}
+.page{animation:mx2Fade .22s ease}
+@keyframes mx2Fade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.mx2-wrap{width:100%;max-width:100%;padding-bottom:28px}
+.mx2-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:8px 0 20px}
+.mx2-heading h1,.mx2-heading h2{margin:0;color:var(--text,#fff)}
+.mx2-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mx2-gold);font-weight:800;margin-bottom:7px}
+.mx2-sub{color:var(--muted,#aaa);font-size:13px;line-height:1.65;margin-top:7px}
+.mx2-panel{background:var(--mx2-panel);border:1px solid var(--mx2-border);border-radius:17px;padding:17px;margin:13px 0}
+.mx2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mx2-tile{background:var(--mx2-panel);border:1px solid var(--mx2-border);border-radius:15px;padding:15px;min-width:0}
+.mx2-tile h3{font-size:15px;margin:7px 0;color:var(--text,#fff)}
+.mx2-tile p{font-size:12px;line-height:1.55;color:var(--muted,#aaa);margin:0}
+.mx2-chip{display:inline-flex;align-items:center;border:1px solid var(--mx2-border);background:var(--mx2-gold-soft);color:var(--mx2-gold);border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.3px}
+.mx2-btn{border:1px solid var(--mx2-border);background:var(--mx2-gold-soft);color:var(--text,#fff);border-radius:11px;padding:10px 13px;font-weight:750;font-size:12px;cursor:pointer;min-height:40px}
+.mx2-btn.primary{background:linear-gradient(135deg,#e4c477,#b88a2e);color:#17120a;border:0}
+.mx2-btn:disabled{opacity:.45;cursor:not-allowed}
+.mx2-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mx2-field{width:100%;background:var(--input-bg,rgba(255,255,255,.06));color:var(--text,#fff);border:1px solid var(--mx2-border);border-radius:11px;padding:11px 12px;font:inherit;font-size:13px;outline:none}
+.mx2-field:focus{border-color:var(--mx2-gold);box-shadow:0 0 0 3px var(--mx2-gold-soft)}
+.mx2-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.mx2-tab{white-space:nowrap;border:1px solid var(--mx2-border);background:transparent;color:var(--muted,#aaa);border-radius:99px;padding:9px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.mx2-tab.active{background:var(--mx2-gold);color:#17120a;border-color:var(--mx2-gold)}
+.mx2-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--mx2-border)}
+.mx2-row:last-child{border-bottom:0}
+.mx2-row strong{font-size:13px;color:var(--text,#fff)}
+.mx2-row small{display:block;color:var(--muted,#aaa);font-size:11px;margin-top:4px;line-height:1.45}
+.mx2-progress{height:8px;background:rgba(140,140,140,.2);border-radius:99px;overflow:hidden;margin:10px 0}
+.mx2-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b88a2e,#f0d58d);border-radius:99px;transition:width .2s}
+.mx2-question{font-size:16px;line-height:1.65;font-weight:750;color:var(--text,#fff);margin:14px 0}
+.mx2-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--mx2-border);border-radius:12px;margin:8px 0;cursor:pointer;color:var(--text,#fff);font-size:13px;line-height:1.5}
+.mx2-option:has(input:checked){background:var(--mx2-gold-soft);border-color:var(--mx2-gold)}
+.mx2-option input{accent-color:#d8b45a;margin-top:3px}
+.mx2-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.mx2-stat{padding:12px;border-radius:12px;background:var(--mx2-gold-soft);border:1px solid var(--mx2-border)}
+.mx2-stat b{display:block;font-size:20px;color:var(--mx2-gold)}
+.mx2-stat span{font-size:10px;color:var(--muted,#aaa)}
+.mx2-note{font-size:11px;line-height:1.6;color:var(--muted,#aaa)}
+.mx2-check{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--mx2-border);font-size:12px;color:var(--text,#fff)}
+.mx2-check input{accent-color:#d8b45a;margin-top:2px}
+.mx2-empty{padding:22px;text-align:center;color:var(--muted,#aaa);border:1px dashed var(--mx2-border);border-radius:14px;font-size:12px;line-height:1.6}
+.mx2-review-item{padding:13px 0;border-bottom:1px solid var(--mx2-border)}
+.mx2-review-item:last-child{border-bottom:0}
+.mx2-correct{color:#42bd83}.mx2-wrong{color:#f07878}
+@media(min-width:700px){.mx2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mx2-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mx2-panel{padding:21px}}
+@media(max-width:380px){.mx2-grid{grid-template-columns:1fr}.mx2-heading{display:block}.mx2-heading .mx2-chip{margin-top:8px}}
+
+</style>
+</head>
+
+<body>
+<div class="app-container">
+
+  <header class="header">
+    <div class="brand" onclick="showPage('homePage')">
+      <div class="brand-logo">M</div>
+      <div>
+        <div class="brand-name">MATHAVIX</div>
+        <div class="brand-caption">MATHEMATICS LEARNING · VERSION 2.0</div>
+      </div>
+    </div>
+    <button class="icon-button" id="themeToggle" aria-label="Toggle theme">☀</button>
+  </header>
+
+  <main class="main" id="mainContent">
+
+    <!-- HOME -->
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <span class="hero-label">✦ M.SC MATHEMATICS</span>
+        <h1>Welcome to <span>MATHAVIX</span></h1>
+        <p>
+          Your complete learning platform for M.Sc Mathematics,
+          internal exams, previous papers and mathematical
+          problem-solving practice.
+        </p>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Explore MATHAVIX</h2>
+          <div class="gold-line"></div>
+        </div>
+        <small>Choose your section</small>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-card" data-open="materialsPage" role="button" tabindex="0">
+          <span class="arrow">↗</span>
+          <div class="symbol">📚</div>
+          <h3>Study Materials</h3>
+          <p>Semester-wise subjects, notes and PDF files.</p>
+        </div>
+
+        <div class="home-card" data-open="internalPage" role="button" tabindex="0">
+          <span class="arrow">↗</span>
+          <div class="symbol">🏛️</div>
+          <h3>Internal Exams</h3>
+          <p>OU M.Sc Mathematics Internal 1 &amp; 2 papers.</p>
+        </div>
+
+        <div class="home-card" data-open="testPage" role="button" tabindex="0">
+          <span class="arrow">↗</span>
+          <div class="symbol">📝</div>
+          <h3>Online Test Series</h3>
+          <p>Practice tests, timed quizzes and score reports.</p>
+        </div>
+
+        <div class="home-card" data-open="speedPage" role="button" tabindex="0">
+          <span class="arrow">↗</span>
+          <div class="symbol">⚡</div>
+          <h3>Speed Maths</h3>
+          <p>Timed practice from Easy to Expert.</p>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Your Learning Centre</h2>
+          <div class="gold-line"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="quick-row">
+          <div class="quick-icon">🎓</div>
+          <div class="quick-text">
+            <strong>M.Sc Mathematics</strong>
+            <span>Semester-wise academic resources</span>
+          </div>
+        </div>
+        <div class="quick-row">
+          <div class="quick-icon">🏛️</div>
+          <div class="quick-text">
+            <strong>Internal &amp; Semester Papers</strong>
+            <span>OU M.Sc Mathematics assessments &amp; PYQs</span>
+          </div>
+        </div>
+        <div class="quick-row">
+          <div class="quick-icon">⚡</div>
+          <div class="quick-text">
+            <strong>Speed and Accuracy</strong>
+            <span>Build confidence with regular practice</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        MATHAVIX 2.0 · Learn More. Think Better. Achieve More.
+      </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section class="page" id="materialsPage">
+      <div id="materialsContent"></div>
+    </section>
+
+    <!-- INTERNAL EXAMS -->
+    <section class="page" id="internalPage">
+      <div id="internalContent"></div>
+      <div class="mx2-panel" id="externalExamShortcut">
+        <div class="mx2-kicker">SEMESTER EXAM SUPPORT</div>
+        <h3>External Examination Preparation</h3>
+        <p class="mx2-sub">Plan unit-wise revision for your M.Sc Mathematics external examinations.</p>
+        <button class="mx2-btn primary" onclick="mx2OpenExternal()">Open External Exam Planner →</button>
+      </div>
+    </section>
+
+    <!-- SPEED MATHS -->
+    <section class="page" id="speedPage">
+      <div id="speedContent"></div>
+    </section>
+
+    <!-- ONLINE TEST SERIES -->
+    <section class="page" id="testPage"><div id="testContent"></div></section>
+
+    <!-- EXTERNAL EXAM PLANNER -->
+    <section class="page" id="externalPage"><div id="externalContent"></div></section>
+
+    <!-- PYQ -->
+    <section class="page" id="pyqPage">
+      <div id="pyqContent"></div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottomNavigation">
+    <button class="nav-button active" data-open="homePage">
+      <span class="nav-icon">⌂</span>
+      <span class="nav-label">Home</span>
+    </button>
+
+    <button class="nav-button" data-open="materialsPage">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Materials</span>
+    </button>
+
+    <button class="nav-button" data-open="internalPage">
+      <span class="nav-icon">🏛️</span>
+      <span class="nav-label">Internals</span>
+    </button>
+
+    <button class="nav-button" data-open="testPage">
+      <span class="nav-icon">📝</span>
+      <span class="nav-label">Test</span>
+    </button>
+
+    <button class="nav-button" data-open="pyqPage">
+      <span class="nav-icon">📄</span>
+      <span class="nav-label">PYQ</span>
+    </button>
+
+    <button class="nav-button" data-open="speedPage">
+      <span class="nav-icon">⚡</span>
+      <span class="nav-label">Speed</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="appToast"></div>
+
+</div>
+
+<script>
+/* ============================================
+   1. SHARED NAVIGATION & THEME
+============================================ */
+const MATHAVIX = {
+  currentPage: "homePage",
+  history: ["homePage"]
+};
+
+const pageIds = [
+  "homePage",
+  "materialsPage",
+  "internalPage",
+  "speedPage",
+  "testPage",
+  "externalPage",
+  "pyqPage"
+];
+
+function showPage(pageId, saveHistory = true) {
+  if (!pageIds.includes(pageId)) return;
+
+  pageIds.forEach(id => {
+    const page = document.getElementById(id);
+    if (page) page.classList.remove("active");
+  });
+
+  const selected = document.getElementById(pageId);
+  if (selected) selected.classList.add("active");
+
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.classList.toggle("active", button.dataset.open === pageId);
+  });
+
+  MATHAVIX.currentPage = pageId;
+
+  if (saveHistory) {
+    MATHAVIX.history.push(pageId);
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-open]").forEach(element => {
+  element.addEventListener("click", () => {
+    showPage(element.dataset.open);
+  });
+
+  if (element.classList.contains("home-card")) {
+    element.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showPage(element.dataset.open);
+      }
+    });
+  }
+});
+
+function goBackPage(defaultPage = "homePage") {
+  if (MATHAVIX.history.length > 1) {
+    MATHAVIX.history.pop();
+    const previous = MATHAVIX.history[MATHAVIX.history.length - 1];
+    showPage(previous, false);
+  } else {
+    showPage(defaultPage);
+  }
+}
+
+/* THEME SWITCH */
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+  themeToggle.textContent = theme === "light" ? "☾" : "☀";
+  try {
+    localStorage.setItem("mathavix-theme", theme);
+  } catch (error) {}
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("light") ? "dark" : "light";
+  setTheme(nextTheme);
+});
+
+try {
+  const savedTheme = localStorage.getItem("mathavix-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    setTheme(savedTheme);
+  }
+} catch (error) {
+  setTheme("dark");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("appToast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(window.mathavixToastTimer);
+  window.mathavixToastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+window.addEventListener("keydown", event => {
+  if (event.key === "Escape" && MATHAVIX.currentPage !== "homePage") {
+    goBackPage();
+  }
+});
+
+/* ============================================
+   2. STUDY MATERIALS, INTERNALS & PYQ DATA
+============================================ */
+const MATHAVIX_MATERIALS_V2 = {
+  1: [
+    {
+      name: "Abstract Algebra",
+      icon: "📘",
+      files: [
+        "Abstract Algebra Unit 1.pdf",
+        "Abstract Algebra Unit 2.pdf",
+        "Abstract Algebra Unit 3.pdf",
+        "Abstract Algebra Unit 4.pdf",
+        "Abstract Algebra textBook.pdf",
+        "Abstract_Algebra_Complete_Notes.pdf",
+        "Osmania University Paper I Abstract Algebra Internal II.pdf"
+      ]
+    },
+    {
+      name: "Mathematical Analysis",
+      icon: "📐",
+      files: [
+        "Mathematical Analysis Complete Note.pdf",
+        "Mathematical_Analysis_Unit_1.pdf",
+        "Mathematical_Analysis_Unit_2.pdf",
+        "Mathematical_Analysis_Unit_3.pdf",
+        "Mathematical_Analysis_Unit_4.pdf",
+        "Walter_Rudin_Principles_of_mathematical_analysis_McGraw_Hill_1976.pdf",
+        "Osmania University Paper II Mathematical Analysis Internal II.pdf"
+      ]
+    },
+    {
+      name: "Ordinary Differential Equations",
+      icon: "📊",
+      files: [
+        "Ordinary Differential Equations Complete Note.pdf",
+        "ODE_Unit_1.pdf",
+        "ODE_Unit_2.pdf",
+        "ODE_Unit_3.pdf",
+        "ODE_Unit_4.pdf",
+        "Osmania University Paper III Ordinary Differential Equations Internal II.pdf"
+      ]
+    },
+    {
+      name: "Numerical Analysis",
+      icon: "🧮",
+      files: [
+        "Mahinder_Kumar_Jain,_S_R_K_Iyengar,_R_K_Jain_Numerical_methods_problems.pdf",
+        "NA UNIT 1.pdf",
+        "NA UNIT 2.pdf",
+        "NA UNIT 3.pdf",
+        "NA UNIT 4.pdf",
+        "Osmania University Paper IV Numerical Analysis Internal II.pdf"
+      ]
+    },
+    {
+      name: "Elementary Number Theory",
+      icon: "🔢",
+      files: [
+        "Elementary Number Theory Complete Notes.pdf",
+        "ENT_Unit_1.pdf",
+        "ENT_Unit_2.pdf",
+        "ENT_Unit_3.pdf",
+        "ENT_Unit_4.pdf",
+        "Osmania University Paper V Elementary Number Theory Internal II.pdf"
+      ]
+    }
+  ],
+  2: [
+    {
+      name: "Galois Theory",
+      icon: "📘",
+      files: [
+        "Galois_Theory_Notes.pdf",
+        "Galois theory unit 1.pdf",
+        "Galois theory unit 2.pdf",
+        "Galois theory unit 3.pdf",
+        "Galois theory unit 4.pdf"
+      ]
+    },
+    {
+      name: "Lebesgue Measure and Integration",
+      icon: "📐",
+      files: [
+        "LMI Unit-1.pdf",
+        "LMI Unit-2.pdf",
+        "LMI Unit-3.pdf",
+        "LMI Unit-4.pdf"
+      ]
+    },
+    {
+      name: "Complex Analysis I",
+      icon: "🌀",
+      files: [
+        "Complex_Analysis_Complete_Note.pdf",
+        "CA_UNIT_1.pdf",
+        "CA_UNIT_2.pdf",
+        "CA_UNIT_3.pdf",
+        "CA_UNIT_4.pdf"
+      ]
+    },
+    {
+      name: "Partial Differential Equations",
+      icon: "📈",
+      files: [
+        "PDE_Complete_under_20MB.pdf",
+        "PDE_UNIT_I.pdf",
+        "PDE_UNIT_II.pdf",
+        "PDE_UNIT_III.pdf",
+        "PDE_UNIT_IV.pdf"
+      ]
+    },
+    {
+      name: "Topology",
+      icon: "🔷",
+      files: [
+        "Topology_Complete_Notes.pdf",
+        "Topology Unit-1.pdf",
+        "Topology Unit-2.pdf",
+        "Topology Unit-3.pdf",
+        "Topology Unit-4.pdf"
+      ]
+    }
+  ],
+  3: [
+    { name: "Functional Analysis", icon: "📘", files: ["Functional analysis notes.pdf"] },
+    { name: "Linear Algebra", icon: "📐", files: [], coming: true },
+    { name: "Complex Analysis II", icon: "🌀", files: [], coming: true },
+    { name: "Mathematical Statistics", icon: "📊", files: ["Mathematical Statistics Notes.pdf"] },
+    { name: "Operations Research", icon: "📈", files: [], coming: true },
+    { name: "Discrete Mathematics", icon: "🔢", files: [], coming: true },
+    { name: "Indian Knowledge System", icon: "📚", files: [], coming: true }
+  ],
+  4: [
+    { name: "Integral Equations and Calculus of Variations", icon: "📘", files: [], coming: true },
+    { name: "Elementary Operator Theory", icon: "📐", files: [], coming: true },
+    { name: "Advanced Operations Research", icon: "📊", files: [], coming: true },
+    { name: "Analytic Number Theory", icon: "🔢", files: [], coming: true },
+    { name: "Cryptography", icon: "🔐", files: [], coming: true },
+    { name: "Graph Theory", icon: "🔷", files: [], coming: true },
+    { name: "Finite Difference Methods", icon: "📈", files: [], coming: true },
+    { name: "Advanced Functional Analysis and Applications", icon: "📚", files: [], coming: true },
+    { name: "Project / Internship", icon: "🎓", files: [], coming: true },
+    { name: "Research Methodology", icon: "📝", files: [], coming: true }
+  ]
+};
+
+const MATHAVIX_PYQ_V2 = {
+  1: [
+    "PYQ's sem-1 pure math.pdf",
+    "MSC. PURE MATH SEM I PYQ'S.pdf",
+    "MSC.MATH SEM I PYQ'S.pdf"
+  ],
+  2: [
+    "M.Sc.Mathematics II SEM PYQ's 2024.pdf",
+    "M.Sc.Mathematics II SEM PYQ's 2025.pdf",
+    "M.sc maths 2nd sem TOP PYQ.pdf",
+    "M.sc maths 2nd sem CA PYQ.pdf",
+    "M.sc maths 2nd sem GT PYQ.pdf",
+    "M.sc maths 2nd sem LMI PYQ.pdf",
+    "M.sc maths 2nd sem PDE PYQ.pdf"
+  ],
+  3: [],
+  4: []
+};
+
+const MATHAVIX_INTERNALS = {
+  internal1: {
+    title: "Internal 1",
+    subtitle: "Semester 1 – Question Papers",
+    files: [
+      { subject: "Abstract Algebra", file: "Abstract Algebra 1st Internal.png", type: "Image · PNG" },
+      { subject: "Mathematical Analysis", file: "Mathematical Analysis 1st Internal.png", type: "Image · PNG" },
+      { subject: "Ordinary Differential Equations", file: "ODE 1st Internal.jpg", type: "Image · JPG" },
+      { subject: "Numerical Analysis", file: "NA 1st Internal.jpg", type: "Image · JPG" },
+      { subject: "Elementary Number Theory", file: "ENT 1st Internal.jpg", type: "Image · JPG" }
+    ]
+  },
+  internal2: {
+    title: "Internal 2",
+    subtitle: "Semester 1 – Question Papers",
+    files: [
+      { subject: "Abstract Algebra", file: "Osmania University Paper I Abstract Algebra Internal II.pdf", type: "PDF document" },
+      { subject: "Mathematical Analysis", file: "Osmania University Paper II Mathematical Analysis Internal II.pdf", type: "PDF document" },
+      { subject: "Ordinary Differential Equations", file: "Osmania University Paper III Ordinary Differential Equations Internal II.pdf", type: "PDF document" },
+      { subject: "Numerical Analysis", file: "Osmania University Paper IV Numerical Analysis Internal II.pdf", type: "PDF document" },
+      { subject: "Elementary Number Theory", file: "Osmania University Paper V Elementary Number Theory Internal II.pdf", type: "PDF document" }
+    ]
+  }
+};
+
+function mx2Escape(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function mx2FileURL(filename) {
+  return "./" + encodeURIComponent(filename);
+}
+
+function mx2BackButton(action, label) {
+  return `<button class="mx2-back" type="button" onclick="${action}">← ${mx2Escape(label)}</button>`;
+}
+
+/* ============================================
+   3. STUDY MATERIALS VIEWS
+============================================ */
+function renderSemesterScreen() {
+  const container = document.getElementById("materialsContent");
+  if (!container) return;
+
+  let html = `
+    <div class="mx2-wrapper">
+      <div class="mx2-heading">Study Materials</div>
+      <div class="mx2-subtitle">Select your M.Sc Mathematics semester.</div>
+  `;
+
+  for (let semester = 1; semester <= 4; semester++) {
+    const subjectCount = MATHAVIX_MATERIALS_V2[semester].length;
+    html += `
+      <button class="mx2-card" type="button" onclick="openMaterialSemesterV2(${semester})">
+        <div class="mx2-card-icon">🎓</div>
+        <div class="mx2-card-info">
+          <div class="mx2-card-title">Semester ${semester}</div>
+          <div class="mx2-card-desc">${subjectCount} subjects available</div>
+        </div>
+        <div class="mx2-arrow">›</div>
+      </button>
+    `;
+  }
+
+  html += `
+      <div class="mx2-note">
+        Select a semester, then select a subject to view only the PDFs belonging to that subject.
+      </div>
+    </div>
+  `;
+  container.innerHTML = html;
+}
+
+function openMaterialSemesterV2(semester) {
+  const container = document.getElementById("materialsContent");
+  const subjects = MATHAVIX_MATERIALS_V2[semester];
+  if (!container || !subjects) return;
+
+  let html = `
+    <div class="mx2-wrapper">
+      ${mx2BackButton("renderSemesterScreen()", "All Semesters")}
+      <div class="mx2-heading">Semester ${semester}</div>
+      <div class="mx2-subtitle">Select a subject to view its PDF files.</div>
+  `;
+
+  subjects.forEach((subject, index) => {
+    const count = subject.files.length;
+    html += `
+      <button class="mx2-card" type="button" onclick="openMaterialSubjectV2(${semester},${index})">
+        <div class="mx2-card-icon">${subject.icon}</div>
+        <div class="mx2-card-info">
+          <div class="mx2-card-title">${mx2Escape(subject.name)}</div>
+          <div class="mx2-card-desc">
+            ${subject.coming ? '<span class="mx2-coming">COMING SOON</span>' : count + " PDF file(s)"}
+          </div>
+        </div>
+        <div class="mx2-arrow">›</div>
+      </button>
+    `;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function openMaterialSubjectV2(semester, subjectIndex) {
+  const container = document.getElementById("materialsContent");
+  const subject = MATHAVIX_MATERIALS_V2[semester]?.[subjectIndex];
+  if (!container || !subject) return;
+
+  let html = `
+    <div class="mx2-wrapper">
+      ${mx2BackButton(`openMaterialSemesterV2(${semester})`, "Back to Subjects")}
+      <div class="mx2-heading">${mx2Escape(subject.name)}</div>
+      <div class="mx2-subtitle">Semester ${semester} · Subject PDFs</div>
+  `;
+
+  if (subject.coming) {
+    html += `
+      <div class="mx2-empty">
+        <div style="font-size:35px">📚</div>
+        <h3>Coming Soon</h3>
+        Study materials for this subject will be added here.
+      </div>
+    `;
+  } else if (subject.files.length === 0) {
+    html += `<div class="mx2-empty">No PDF files have been added for this subject yet.</div>`;
+  } else {
+    html += `<div class="mx2-count">${subject.files.length} PDF file(s)</div>`;
+    subject.files.forEach((filename, index) => {
+      const colour = (index % 6) + 1;
+      html += `
+        <a class="mx2-pdf mx2-color-${colour}"
+           href="${mx2Escape(mx2FileURL(filename))}"
+           target="_blank"
+           rel="noopener"
+           aria-label="Open ${mx2Escape(filename)}">
+          <div class="mx2-pdf-icon">📄</div>
+          <div class="mx2-pdf-info">
+            <div class="mx2-pdf-name">${mx2Escape(filename)}</div>
+            <div class="mx2-pdf-type">PDF document</div>
+          </div>
+          <div class="mx2-pdf-open">OPEN ↗</div>
+        </a>
+      `;
+    });
+  }
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ============================================
+   4. INTERNAL EXAMINATION VIEWS
+============================================ */
+function renderInternalHome() {
+  const container = document.getElementById("internalContent");
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="mx2-wrapper">
+      ${mx2BackButton("showPage('homePage')", "Back to Home")}
+      <div class="mx2-heading">Internal Examination</div>
+      <div class="mx2-subtitle">OU M.Sc Mathematics · Semester 1 Question Papers</div>
+
+      <button class="mx2-card" type="button" onclick="openInternalExam('internal1')">
+        <div class="mx2-card-icon">📝</div>
+        <div class="mx2-card-info">
+          <div class="mx2-card-title">Internal 1</div>
+          <div class="mx2-card-desc">Semester 1 question papers</div>
+        </div>
+        <div class="mx2-arrow">›</div>
+      </button>
+
+      <button class="mx2-card" type="button" onclick="openInternalExam('internal2')">
+        <div class="mx2-card-icon">📋</div>
+        <div class="mx2-card-info">
+          <div class="mx2-card-title">Internal 2</div>
+          <div class="mx2-card-desc">Semester 1 question papers</div>
+        </div>
+        <div class="mx2-arrow">›</div>
+      </button>
+
+      <div class="mx2-note">
+        MATHAVIX · Study Smart, Achieve More.
+      </div>
+    </div>
+  `;
+}
+
+function openInternalExam(examKey) {
+  const container = document.getElementById("internalContent");
+  const exam = MATHAVIX_INTERNALS[examKey];
+  if (!container || !exam) return;
+
+  let html = `
+    <div class="mx2-wrapper">
+      ${mx2BackButton("renderInternalHome()", "Back to Internals")}
+      <div class="mx2-heading">${mx2Escape(exam.title)}</div>
+      <div class="mx2-subtitle">${mx2Escape(exam.subtitle)}</div>
+      <div class="mx2-count">${exam.files.length} paper(s) available</div>
+  `;
+
+  exam.files.forEach((item, index) => {
+    const colour = (index % 6) + 1;
+    html += `
+      <a class="mx2-pdf mx2-color-${colour}"
+         href="${mx2Escape(mx2FileURL(item.file))}"
+         target="_blank"
+         rel="noopener">
+        <div class="mx2-pdf-icon">📄</div>
+        <div class="mx2-pdf-info">
+          <div class="mx2-pdf-name">${index + 1}. ${mx2Escape(item.subject)}</div>
+          <div class="mx2-pdf-type">${mx2Escape(item.file)} · ${mx2Escape(item.type)}</div>
+        </div>
+        <div class="mx2-pdf-open">OPEN ↗</div>
+      </a>
+    `;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ============================================
+   5. PYQ VIEWS
+============================================ */
+function renderPYQScreen() {
+  const container = document.getElementById("pyqContent");
+  if (!container) return;
+
+  let html = `
+    <div class="mx2-wrapper">
+      <div class="mx2-heading">Previous Year Question Papers</div>
+      <div class="mx2-subtitle">Osmania University M.Sc Mathematics PYQs.</div>
+  `;
+
+  for (let semester = 1; semester <= 4; semester++) {
+    const count = MATHAVIX_PYQ_V2[semester].length;
+    html += `
+      <button class="mx2-card" type="button" onclick="openPYQSemesterV2(${semester})">
+        <div class="mx2-card-icon">📝</div>
+        <div class="mx2-card-info">
+          <div class="mx2-card-title">Semester ${semester} PYQs</div>
+          <div class="mx2-card-desc">${count ? count + " question paper(s)" : "Coming Soon"}</div>
+        </div>
+        <div class="mx2-arrow">›</div>
+      </button>
+    `;
+  }
+
+  html += `
+      <div class="mx2-note">
+        These are university examination papers.
+      </div>
+    </div>
+  `;
+  container.innerHTML = html;
+}
+
+function openPYQSemesterV2(semester) {
+  const container = document.getElementById("pyqContent");
+  const files = MATHAVIX_PYQ_V2[semester];
+  if (!container || !files) return;
+
+  let html = `
+    <div class="mx2-wrapper">
+      ${mx2BackButton("renderPYQScreen()", "All PYQ Semesters")}
+      <div class="mx2-heading">Semester ${semester} PYQs</div>
+      <div class="mx2-subtitle">Select a question paper to open it.</div>
+  `;
+
+  if (files.length === 0) {
+    html += `
+      <div class="mx2-empty">
+        <div style="font-size:35px">📝</div>
+        <h3>Coming Soon</h3>
+        Papers for this semester have not been added yet.
+      </div>
+    `;
+  } else {
+    html += `<div class="mx2-count">${files.length} paper(s) available</div>`;
+    files.forEach((filename, index) => {
+      const colour = (index % 6) + 1;
+      html += `
+        <a class="mx2-pdf mx2-color-${colour}"
+           href="${mx2Escape(mx2FileURL(filename))}"
+           target="_blank"
+           rel="noopener">
+          <div class="mx2-pdf-icon">📑</div>
+          <div class="mx2-pdf-info">
+            <div class="mx2-pdf-name">${mx2Escape(filename)}</div>
+            <div class="mx2-pdf-type">University question paper · PDF</div>
+          </div>
+          <div class="mx2-pdf-open">OPEN ↗</div>
+        </a>
+      `;
+    });
+  }
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+/* ============================================
+   6. SPEED MATHS
+============================================ */
+const MX4_QUESTIONS = [
+  /* EASY */
+  { id: "E001", level: "Easy", topic: "Percentages", q: "Find 25% of 240.", o: ["40", "50", "60", "80"], a: 2, e: "25% = 1/4. Therefore 240 ÷ 4 = 60." },
+  { id: "E002", level: "Easy", topic: "Ratio", q: "Divide 60 in the ratio 2:3. What is the smaller part?", o: ["20", "24", "30", "36"], a: 1, e: "Total parts = 2+3 = 5. One part = 60/5 = 12. Smaller part = 2×12 = 24." },
+  { id: "E003", level: "Easy", topic: "Average", q: "Find the average of 12, 18, 20 and 30.", o: ["18", "19", "20", "22"], a: 2, e: "Average = (12+18+20+30)/4 = 80/4 = 20." },
+  { id: "E004", level: "Easy", topic: "Number System", q: "Find the HCF of 24 and 36.", o: ["6", "8", "12", "18"], a: 2, e: "The greatest common divisor of 24 and 36 is 12." },
+  { id: "E005", level: "Easy", topic: "Simplification", q: "Evaluate 48 ÷ 6 × 2.", o: ["4", "8", "16", "24"], a: 2, e: "Division and multiplication have equal precedence, so calculate left to right: 48/6 × 2 = 16." },
+  { id: "E006", level: "Easy", topic: "Profit and Loss", q: "An article costs ₹500 and is sold for ₹600. Find the profit percentage.", o: ["10%", "15%", "20%", "25%"], a: 2, e: "Profit = 600−500 = 100. Profit percentage = (100/500)×100 = 20%." },
+  { id: "E007", level: "Easy", topic: "Algebra", q: "If 3x + 5 = 20, find x.", o: ["3", "4", "5", "6"], a: 2, e: "3x = 15, so x = 5." },
+  { id: "E008", level: "Easy", topic: "Time and Work", q: "A person completes a job in 10 days. What fraction of the job is completed in one day at a constant rate?", o: ["1/5", "1/10", "1/15", "1/20"], a: 1, e: "One day's work = 1/10 of the total work." },
+  /* MEDIUM */
+  { id: "M001", level: "Medium", topic: "Percentages", q: "A price increases by 20% and then decreases by 20%. What is the net percentage change?", o: ["No change", "4% increase", "4% decrease", "8% decrease"], a: 2, e: "Take 100 as the original price. After increase it is 120. After a 20% decrease it is 96. Net decrease = 4%." },
+  { id: "M002", level: "Medium", topic: "Ratio", q: "If a:b = 3:4 and b:c = 2:5, find a:c.", o: ["3:5", "3:10", "6:5", "4:15"], a: 1, e: "Make b equal: a:b = 3:4 and b:c = 2:5 = 4:10. Thus a:c = 3:10." },
+  { id: "M003", level: "Medium", topic: "Average", q: "The average of 5 numbers is 24. If one number 30 is removed, find the average of the remaining 4 numbers.", o: ["21.5", "22", "22.5", "23"], a: 2, e: "Total = 5×24 = 120. Remaining sum = 120−30 = 90. Average = 90/4 = 22.5." },
+  { id: "M004", level: "Medium", topic: "Time and Work", q: "A can complete a job in 12 days and B in 18 days. How many days will they take together?", o: ["6", "7.2", "8", "9"], a: 1, e: "Combined daily work = 1/12+1/18 = 5/36. Time = 36/5 = 7.2 days." },
+  { id: "M005", level: "Medium", topic: "Speed and Distance", q: "A car travels 150 km in 2.5 hours. Find its average speed.", o: ["50 km/h", "55 km/h", "60 km/h", "65 km/h"], a: 2, e: "Speed = distance/time = 150/2.5 = 60 km/h." },
+  { id: "M006", level: "Medium", topic: "Algebra", q: "If x + 1/x = 5, find x² + 1/x².", o: ["21", "23", "25", "27"], a: 1, e: "Squaring gives x²+2+1/x² = 25. Therefore the required value is 23." },
+  { id: "M007", level: "Medium", topic: "Probability", q: "A fair die is thrown once. What is the probability of obtaining a prime number?", o: ["1/3", "1/2", "2/3", "5/6"], a: 1, e: "Prime outcomes are 2, 3 and 5. Probability = 3/6 = 1/2." },
+  { id: "M008", level: "Medium", topic: "Number System", q: "Find the least positive number divisible by 12, 15 and 20.", o: ["30", "45", "60", "120"], a: 2, e: "LCM(12,15,20) = 60." },
+  /* HARD */
+  { id: "H001", level: "Hard", topic: "Percentages", q: "A number is increased by 25%. By what percentage must the new number be decreased to get the original number?", o: ["15%", "20%", "25%", "30%"], a: 1, e: "Take original number as 100. New number = 125. Required decrease = 25/125 × 100 = 20%." },
+  { id: "H002", level: "Hard", topic: "Time and Work", q: "A and B together complete a job in 8 days. A alone completes it in 12 days. How long does B alone take?", o: ["18 days", "20 days", "24 days", "30 days"], a: 2, e: "B's daily work = 1/8−1/12 = 1/24. Therefore B takes 24 days." },
+  { id: "H003", level: "Hard", topic: "Probability", q: "Two fair dice are thrown. What is the probability that their sum is 8?", o: ["1/6", "5/36", "1/9", "7/36"], a: 1, e: "Favourable pairs are (2,6), (3,5), (4,4), (5,3), (6,2). Probability = 5/36." },
+  { id: "H004", level: "Hard", topic: "Algebra", q: "If x−y = 3 and xy = 10, find x²+y².", o: ["19", "25", "29", "31"], a: 2, e: "(x−y)² = x²+y²−2xy. Thus 9 = x²+y²−20, giving 29." },
+  { id: "H005", level: "Hard", topic: "Matrices and Determinants", q: "Find the determinant of the matrix [[2,3],[1,4]].", o: ["3", "5", "8", "11"], a: 1, e: "Determinant = 2×4−3×1 = 5." },
+  { id: "H006", level: "Hard", topic: "Calculus", q: "Evaluate the derivative of x² sin x.", o: ["2x cos x", "2x sin x + x² cos x", "x² cos x", "2x sin x − x² cos x"], a: 1, e: "Using the product rule, derivative = 2x sin x + x² cos x." },
+  { id: "H007", level: "Hard", topic: "Series", q: "Find the sum of the first 20 positive integers.", o: ["190", "200", "210", "220"], a: 2, e: "Sum = n(n+1)/2 = 20×21/2 = 210." },
+  { id: "H008", level: "Hard", topic: "Numerical Methods", q: "Using one Newton-Raphson iteration with x₀ = 2 for f(x)=x²−2, find x₁.", o: ["1.25", "1.4", "1.5", "1.75"], a: 2, e: "x₁ = x₀−f(x₀)/f'(x₀) = 2−2/4 = 1.5." },
+  /* EXPERT */
+  { id: "X001", level: "Expert", topic: "Probability", q: "A random variable X has mean 4 and variance 9. Find E[(X−4)²].", o: ["4", "9", "13", "16"], a: 1, e: "Variance is E[(X−E(X))²]. Since E(X)=4, the required value is 9." },
+  { id: "X002", level: "Expert", topic: "Linear Algebra", q: "A 3×3 matrix has eigenvalues 2, 2 and 5, counted with algebraic multiplicity. What is its determinant?", o: ["9", "15", "20", "25"], a: 2, e: "The determinant equals the product of eigenvalues: 2×2×5 = 20." },
+  { id: "X003", level: "Expert", topic: "Calculus", q: "Evaluate the integral from 0 to 1 of 2x dx.", o: ["1/2", "1", "2", "4"], a: 1, e: "The antiderivative is x². Evaluating from 0 to 1 gives 1." },
+  { id: "X004", level: "Expert", topic: "Number System", q: "What is the remainder when 7¹⁰⁰ is divided by 6?", o: ["0", "1", "3", "5"], a: 1, e: "7 is congruent to 1 modulo 6. Therefore 7¹⁰⁰ is congruent to 1 modulo 6." },
+  { id: "X005", level: "Expert", topic: "Matrices and Determinants", q: "If A is an invertible 2×2 matrix with det(A)=3, find det(2A).", o: ["6", "9", "12", "18"], a: 2, e: "For a 2×2 matrix, det(kA)=k² det(A). Thus det(2A)=4×3=12." },
+  { id: "X006", level: "Expert", topic: "Series", q: "An arithmetic progression has first term 5 and common difference 3. Find its 20th term.", o: ["59", "60", "62", "65"], a: 2, e: "aₙ = a+(n−1)d = 5+19×3 = 62." }
+];
+
+const MX4_LEVELS = {
+  Easy: { icon: "🟢", description: "Foundation and basic calculations", seconds: 300 },
+  Medium: { icon: "🔵", description: "Intermediate problem solving", seconds: 600 },
+  Hard: { icon: "🟣", description: "Advanced calculations and reasoning", seconds: 900 },
+  Expert: { icon: "🏆", description: "Challenging mathematical problems", seconds: 1200 }
+};
+
+const MX4_PASS_PERCENT = 80;
+const MX4_STORAGE_KEY = "mathavix_speed_progress_v1";
+
+let MX4_CURRENT_LEVEL = "Easy";
+let MX4_CURRENT_QUESTIONS = [];
+let MX4_CURRENT_INDEX = 0;
+let MX4_ANSWERS = {};
+let MX4_TIME = 0;
+let MX4_TIMER = null;
+let MX4_SUBMITTED = false;
+let MX4_TOPIC = "All";
+
+function mx4LoadProgress() {
+  try {
+    const saved = localStorage.getItem(MX4_STORAGE_KEY);
+    const parsed = saved ? JSON.parse(saved) : null;
+    if (parsed && typeof parsed === "object" && Array.isArray(parsed.unlocked)) {
+      return parsed;
+    }
+  } catch (error) {}
+  return { unlocked: ["Easy"], completed: {}, best: {} };
+}
+
+let MX4_PROGRESS = mx4LoadProgress();
+
+function mx4SaveProgress() {
+  try {
+    localStorage.setItem(MX4_STORAGE_KEY, JSON.stringify(MX4_PROGRESS));
+  } catch (error) {}
+}
+
+function mx4Unlocked(level) {
+  return MX4_PROGRESS.unlocked.includes(level);
+}
+
+function mx4FormatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function mx4Shuffle(array) {
+  const result = array.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function renderSpeedHomeV4() {
+  const box = document.getElementById("speedContent");
+  if (!box) return;
+
+  const levels = Object.keys(MX4_LEVELS);
+  let html = `
+    <div class="mx4-wrap">
+      <div class="mx4-title">⚡ Speed Maths</div>
+      <div class="mx4-muted">Improve your calculation speed and mathematical problem-solving skills.</div>
+
+      <div class="mx4-panel">
+        <div class="mx4-tag">YOUR PROGRESS</div>
+        <div class="mx4-stats" style="margin-top:10px">
+          <div class="mx4-stat"><strong>${MX4_PROGRESS.unlocked.length}/4</strong><span>Levels unlocked</span></div>
+          <div class="mx4-stat"><strong>80%</strong><span>Required to pass</span></div>
+        </div>
+      </div>
+
+      <div class="mx4-title" style="font-size:17px">Select Your Level</div>
+  `;
+
+  levels.forEach(level => {
+    const config = MX4_LEVELS[level];
+    const unlocked = mx4Unlocked(level);
+    const best = MX4_PROGRESS.best[level];
+
+    html += `
+      <button class="mx4-level" ${unlocked ? "" : "disabled"} onclick="mx4StartLevel('${level}')">
+        <div class="mx4-level-icon">${config.icon}</div>
+        <div class="mx4-level-info">
+          <div class="mx4-level-name">${level}</div>
+          <div class="mx4-level-desc">${config.description}</div>
+          <div class="mx4-tag">
+            ${unlocked ? (best !== undefined ? "Best: " + best + "%" : "UNLOCKED") : "🔒 LOCKED"}
+          </div>
+        </div>
+        <div>${unlocked ? "›" : "🔒"}</div>
+      </button>
+    `;
+  });
+
+  html += `
+      <div class="mx4-panel">
+        <div class="mx4-tag">TOPIC-WISE PRACTICE</div>
+        <p class="mx4-muted">Practise one topic at a time without level restrictions.</p>
+        <select class="mx4-select" id="mx4Topic">
+          <option value="All">All Topics</option>
+          ${[...new Set(MX4_QUESTIONS.map(q => q.topic))].map(topic =>
+            `<option value="${mx2Escape(topic)}">${mx2Escape(topic)}</option>`
+          ).join("")}
+        </select>
+        <button class="mx4-primary" onclick="mx4StartTopic()">Start Topic Practice</button>
+      </div>
+
+      <div class="mx4-muted">
+        Level unlocking requires at least 80% accuracy. Your progress is saved on this device and browser.
+      </div>
+    </div>
+  `;
+
+  box.innerHTML = html;
+}
+
+function mx4StartLevel(level) {
+  if (!MX4_LEVELS[level] || !mx4Unlocked(level)) {
+    showToast("Complete the previous level first.");
+    return;
+  }
+  MX4_CURRENT_LEVEL = level;
+  MX4_TOPIC = "All";
+  const pool = MX4_QUESTIONS.filter(q => q.level === level);
+  mx4BeginTest(pool, MX4_LEVELS[level].seconds);
+}
+
+function mx4StartTopic() {
+  const select = document.getElementById("mx4Topic");
+  if (!select) return;
+  MX4_TOPIC = select.value;
+  MX4_CURRENT_LEVEL = "Topic";
+  const pool = MX4_QUESTIONS.filter(q => MX4_TOPIC === "All" || q.topic === MX4_TOPIC);
+  if (!pool.length) {
+    showToast("No questions available for this topic.");
+    return;
+  }
+  mx4BeginTest(pool, Math.max(300, pool.length * 60));
+}
+
+function mx4BeginTest(pool, seconds) {
+  if (MX4_TIMER) clearInterval(MX4_TIMER);
+  MX4_CURRENT_QUESTIONS = mx4Shuffle(pool);
+  MX4_CURRENT_INDEX = 0;
+  MX4_ANSWERS = {};
+  MX4_TIME = seconds;
+  MX4_SUBMITTED = false;
+
+  renderMX4Question();
+
+  MX4_TIMER = setInterval(() => {
+    if (MX4_SUBMITTED) {
+      clearInterval(MX4_TIMER);
+      return;
+    }
+    MX4_TIME--;
+    const timer = document.getElementById("mx4Timer");
+    if (timer) timer.textContent = mx4FormatTime(MX4_TIME);
+    if (MX4_TIME <= 0) mx4Submit(true);
+  }, 1000);
+}
+
+function renderMX4Question() {
+  const box = document.getElementById("speedContent");
+  if (!box) return;
+
+  const q = MX4_CURRENT_QUESTIONS[MX4_CURRENT_INDEX];
+  const total = MX4_CURRENT_QUESTIONS.length;
+  const selected = MX4_ANSWERS[q.id];
+  const answered = Object.keys(MX4_ANSWERS).length;
+  const progress = (answered / total) * 100;
+
+  box.innerHTML = `
+    <div class="mx4-wrap">
+      <button class="mx4-secondary" onclick="mx4Exit()">← Exit Speed Maths</button>
+
+      <div class="mx4-panel">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+          <span class="mx4-tag">${mx2Escape(MX4_CURRENT_LEVEL)}</span>
+          <span class="mx4-timer" id="mx4Timer">${mx4FormatTime(MX4_TIME)}</span>
+        </div>
+
+        <div class="mx4-progress">
+          <div class="mx4-progress-fill" style="width:${progress}%"></div>
+        </div>
+
+        <div class="mx4-muted">Question ${MX4_CURRENT_INDEX + 1} of ${total} · ${mx2Escape(q.topic)}</div>
+        <div class="mx4-question">${mx2Escape(q.q)}</div>
+
+        ${q.o.map((option, index) => `
+          <label class="mx4-option ${selected === index ? "selected" : ""}">
+            <input type="radio"
+              name="mx4Answer"
+              value="${index}"
+              ${selected === index ? "checked" : ""}
+              onchange="mx4Select(${index})">
+            <span><b>${String.fromCharCode(65 + index)}.</b> ${mx2Escape(option)}</span>
+          </label>
+        `).join("")}
+      </div>
+
+      <div class="mx4-panel">
+        <div class="mx4-muted">Answered: ${answered} / ${total}</div>
+        <div style="display:flex;gap:8px">
+          <button class="mx4-secondary" onclick="mx4Previous()" ${MX4_CURRENT_INDEX === 0 ? "disabled" : ""}>Previous</button>
+          <button class="mx4-primary" onclick="mx4Next()">${MX4_CURRENT_INDEX === total - 1 ? "Finish" : "Next"}</button>
+        </div>
+        <button class="mx4-primary" onclick="mx4Submit(false)">Submit Test</button>
+      </div>
+    </div>
+  `;
+}
+
+function mx4Select(index) {
+  const q = MX4_CURRENT_QUESTIONS[MX4_CURRENT_INDEX];
+  MX4_ANSWERS[q.id] = index;
+  renderMX4Question();
+}
+
+function mx4Next() {
+  if (MX4_CURRENT_INDEX < MX4_CURRENT_QUESTIONS.length - 1) {
+    MX4_CURRENT_INDEX++;
+    renderMX4Question();
+  } else {
+    mx4Submit(false);
+  }
+}
+
+function mx4Previous() {
+  if (MX4_CURRENT_INDEX > 0) {
+    MX4_CURRENT_INDEX--;
+    renderMX4Question();
+  }
+}
+
+function mx4Exit() {
+  if (!confirm("Exit this test? Your current answers will be lost.")) return;
+  if (MX4_TIMER) clearInterval(MX4_TIMER);
+  MX4_SUBMITTED = true;
+  renderSpeedHomeV4();
+}
+
+function mx4Calculate() {
+  let correct = 0, wrong = 0, unanswered = 0;
+
+  MX4_CURRENT_QUESTIONS.forEach(q => {
+    const answer = MX4_ANSWERS[q.id];
+    if (answer === undefined) unanswered++;
+    else if (answer === q.a) correct++;
+    else wrong++;
+  });
+
+  const total = MX4_CURRENT_QUESTIONS.length;
+  const accuracy = total ? Math.round((correct / total) * 100) : 0;
+  return { correct, wrong, unanswered, total, accuracy };
+}
+
+function mx4Submit(autoSubmit) {
+  if (MX4_SUBMITTED) return;
+  if (!autoSubmit && !confirm("Submit your Speed Maths test?")) return;
+
+  MX4_SUBMITTED = true;
+  if (MX4_TIMER) clearInterval(MX4_TIMER);
+
+  const result = mx4Calculate();
+
+  if (MX4_CURRENT_LEVEL !== "Topic") {
+    const level = MX4_CURRENT_LEVEL;
+    const oldBest = MX4_PROGRESS.best[level] || 0;
+    MX4_PROGRESS.best[level] = Math.max(oldBest, result.accuracy);
+
+    if (result.accuracy >= MX4_PASS_PERCENT) {
+      const order = ["Easy", "Medium", "Hard", "Expert"];
+      const next = order[order.indexOf(level) + 1];
+      if (next && !MX4_PROGRESS.unlocked.includes(next)) {
+        MX4_PROGRESS.unlocked.push(next);
+      }
+      MX4_PROGRESS.completed[level] = true;
+    }
+    mx4SaveProgress();
+  }
+
+  renderMX4Result(result, autoSubmit);
+}
+
+function renderMX4Result(result, autoSubmit) {
+  const box = document.getElementById("speedContent");
+  if (!box) return;
+
+  let nextMessage = "";
+  if (MX4_CURRENT_LEVEL !== "Topic") {
+    const order = ["Easy", "Medium", "Hard", "Expert"];
+    const next = order[order.indexOf(MX4_CURRENT_LEVEL) + 1];
+
+    if (result.accuracy >= MX4_PASS_PERCENT && next) {
+      nextMessage = `<div class="mx4-feedback mx4-good">🎉 Congratulations! ${next} level is now unlocked.</div>`;
+    } else if (result.accuracy >= MX4_PASS_PERCENT) {
+      nextMessage = `<div class="mx4-feedback mx4-good">🏆 You have completed all four levels!</div>`;
+    } else {
+      nextMessage = `<div class="mx4-feedback mx4-bad">You need at least 80% accuracy to unlock the next level. Practise and try again.</div>`;
+    }
+  }
+
+  let html = `
+    <div class="mx4-wrap">
+      <div class="mx4-title">Your Result</div>
+      <div class="mx4-panel">
+        <div class="mx4-tag">${autoSubmit ? "TIME COMPLETED" : "TEST SUBMITTED"}</div>
+        <div style="font-size:38px;font-weight:900;color:var(--gold)">${result.accuracy}%</div>
+        <div class="mx4-muted">Accuracy</div>
+      </div>
+
+      <div class="mx4-stats">
+        <div class="mx4-stat"><strong>${result.correct}</strong><span>Correct</span></div>
+        <div class="mx4-stat"><strong>${result.wrong}</strong><span>Incorrect</span></div>
+        <div class="mx4-stat"><strong>${result.unanswered}</strong><span>Unanswered</span></div>
+        <div class="mx4-stat"><strong>${result.total}</strong><span>Total questions</span></div>
+      </div>
+
+      ${nextMessage}
+
+      <div class="mx4-title" style="font-size:17px;margin-top:20px">Answer Explanations</div>
+  `;
+
+  MX4_CURRENT_QUESTIONS.forEach((q, index) => {
+    const user = MX4_ANSWERS[q.id];
+    const isCorrect = user === q.a;
+
+    html += `
+      <div class="mx4-panel ${isCorrect ? "mx4-correct" : "mx4-wrong"}">
+        <div class="mx4-muted">Question ${index + 1} · ${mx2Escape(q.topic)}</div>
+        <div class="mx4-question">${mx2Escape(q.q)}</div>
+        <div class="mx4-muted">
+          Your answer: ${user === undefined ? "Not answered" : String.fromCharCode(65 + user) + ". " + mx2Escape(q.o[user])}
+        </div>
+        <div class="mx4-muted">
+          Correct answer: ${String.fromCharCode(65 + q.a)}. ${mx2Escape(q.o[q.a])}
+        </div>
+        <div class="mx4-explanation"><b>Explanation:</b> ${mx2Escape(q.e)}</div>
+      </div>
+    `;
+  });
+
+  html += `<button class="mx4-primary" onclick="renderSpeedHomeV4()">Back to Speed Maths</button></div>`;
+  box.innerHTML = html;
+}
+
+/* ============================================
+   7. INITIALIZE ALL SECTIONS
+============================================ */
+showPage("homePage", false);
+renderSemesterScreen();
+renderInternalHome();
+renderPYQScreen();
+renderSpeedHomeV4();
+
+
+/* =========================================================
+   MATHAVIX 2.0 — TEST SERIES, CSIR-NET STARTER PRACTICE,
+   EXTERNAL EXAM PLANNER, SEARCH, FAVOURITES & PROGRESS
+   All question items below are original practice questions,
+   not represented as official CSIR-NET previous-year questions.
+========================================================= */
+const MX2 = {
+  version: "2.0",
+  testMode: "partA",
+  activeQuestions: [],
+  answers: {},
+  current: 0,
+  startedAt: 0,
+  secondsLeft: 0,
+  timer: null,
+  result: null,
+  externalSemester: "1",
+  searchText: "",
+  favourites: new Set(),
+  progress: {}
+};
+
+function mx2StoreRead(key, fallback) {
+  try {
+    const raw = localStorage.getItem("mathavix-v2-" + key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (error) { return fallback; }
+}
+function mx2StoreWrite(key, value) {
+  try { localStorage.setItem("mathavix-v2-" + key, JSON.stringify(value)); }
+  catch (error) { showToast("Storage is unavailable in this browser."); }
+}
+function mx2OpenExternal() { showPage("externalPage"); mx2RenderExternal(); }
+function mx2Safe(text) {
+  return String(text ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function mx2PageHeader(kicker, title, description, back="homePage") {
+  return `<div class="mx2-wrap"><div class="mx2-heading"><div><div class="mx2-kicker">${mx2Safe(kicker)}</div><h1>${mx2Safe(title)}</h1><p class="mx2-sub">${mx2Safe(description)}</p></div><span class="mx2-chip">MATHAVIX 2.0</span></div></div>`;
+}
+
+/* External examination planner */
+const MX2_EXTERNAL_SUBJECTS = {
+  "1": ["Abstract Algebra", "Mathematical Analysis", "Ordinary Differential Equations", "Numerical Analysis", "Elementary Number Theory"],
+  "2": ["Galois Theory", "Lebesgue Measure and Integration", "Complex Analysis I", "Partial Differential Equations", "Topology"],
+  "3": ["Functional Analysis", "Mathematical Statistics", "Linear Algebra", "Complex Analysis II", "Operations Research", "Discrete Mathematics", "Indian Knowledge System"],
+  "4": ["Integral Equations and Calculus of Variations", "Elementary Operator Theory", "Advanced Operations Research", "Analytic Number Theory", "Cryptography", "Graph Theory", "Finite Difference Methods", "Advanced Functional Analysis and Applications", "Project / Internship", "Research Methodology"]
+};
+function mx2RenderExternal() {
+  const host = document.getElementById("externalContent"); if (!host) return;
+  const sem = MX2.externalSemester;
+  const subjects = MX2_EXTERNAL_SUBJECTS[sem] || [];
+  const checked = mx2StoreRead("external-checklist", {});
+  const total = subjects.length * 4;
+  let done = 0;
+  subjects.forEach((subject, i) => [1,2,3,4].forEach(unit => { if (checked[`${sem}-${i}-${unit}`]) done++; }));
+  const percent = total ? Math.round(done / total * 100) : 0;
+  host.innerHTML = mx2PageHeader("EXTERNAL EXAM PREPARATION", "External Exam Planner", "Track your four-unit revision subject by subject.", "internalPage") + `
+    <div class="mx2-panel"><div class="mx2-row"><div><strong>Semester ${sem} revision progress</strong><small>${done} of ${total} unit checklists completed</small></div><b>${percent}%</b></div><div class="mx2-progress"><span style="width:${percent}%"></span></div></div>
+    <div class="mx2-tabs">${[1,2,3,4].map(n=>`<button class="mx2-tab ${sem===String(n)?'active':''}" onclick="mx2SetExternalSemester('${n}')">Semester ${n}</button>`).join("")}</div>
+    <div class="mx2-panel"><div class="mx2-kicker">UNIT-WISE CHECKLIST</div><p class="mx2-note">Tick a unit after completing its notes, examples and practice problems. Your progress is saved on this device.</p>
+    ${subjects.map((subject,i)=>`<div class="mx2-row"><div><strong>${mx2Safe(subject)}</strong><small>Semester ${sem} · Subject ${i+1}</small></div><span class="mx2-chip">${[1,2,3,4].filter(u=>checked[`${sem}-${i}-${u}`]).length}/4 units</span></div>
+    ${[1,2,3,4].map(unit=>`<label class="mx2-check"><input type="checkbox" ${checked[`${sem}-${i}-${unit}`]?'checked':''} onchange="mx2ToggleExternal('${sem}-${i}-${unit}',this.checked)"><span>Unit ${unit} — revise theory, worked examples and exercise problems</span></label>`).join("")}`).join("")}</div>
+    <div class="mx2-panel"><h3>External exam study routine</h3><div class="mx2-row"><div><strong>1. Understand the unit</strong><small>Read definitions, statements and important results.</small></div><span>📘</span></div><div class="mx2-row"><div><strong>2. Practise proofs</strong><small>Write proofs step by step without looking at notes.</small></div><span>✍️</span></div><div class="mx2-row"><div><strong>3. Solve problems</strong><small>Attempt examples and previous examination questions.</small></div><span>🧠</span></div><div class="mx2-row"><div><strong>4. Revise actively</strong><small>Keep a short formula, theorem and mistake notebook.</small></div><span>🔁</span></div></div>`;
+}
+function mx2SetExternalSemester(sem) { MX2.externalSemester=String(sem); mx2RenderExternal(); }
+function mx2ToggleExternal(key, value) { const data=mx2StoreRead("external-checklist",{}); data[key]=!!value; mx2StoreWrite("external-checklist",data); mx2RenderExternal(); }
+
+/* Original starter question bank. Each question includes its own explanation. */
+const MX2_QUESTIONS = {
+  partA: [
+    {id:"A01",q:"If 20% of a number is 36, what is the number?",o:["120","150","180","200"],a:2,e:"Let the number be x. Then 0.20x = 36, so x = 180."},
+    {id:"A02",q:"A train travels 180 km in 3 hours. What is its average speed?",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"Average speed = distance/time = 180/3 = 60 km/h."},
+    {id:"A03",q:"The mean of 4, 8, 10 and x is 9. Find x.",o:["12","14","15","16"],a:1,e:"(4+8+10+x)/4 = 9. Thus 22+x=36 and x=14."},
+    {id:"A04",q:"A price is increased by 10% and then decreased by 10%. The net change is:",o:["No change","1% decrease","1% increase","2% decrease"],a:1,e:"For an initial 100, the new value is 110×0.9=99, a 1% decrease."},
+    {id:"A05",q:"If 3 workers complete a task in 12 days, how many days would 4 equally efficient workers take?",o:["8","9","10","16"],a:1,e:"Total work = 3×12 = 36 worker-days. 36/4 = 9 days."},
+    {id:"A06",q:"Find the next term: 2, 6, 12, 20, 30, ...",o:["36","40","42","44"],a:2,e:"Terms are n(n+1): 1×2, 2×3, 3×4, 4×5, 5×6. Next is 6×7=42."},
+    {id:"A07",q:"A fair die is rolled once. What is the probability of getting an even number?",o:["1/6","1/3","1/2","2/3"],a:2,e:"Even outcomes are 2, 4 and 6: 3 favourable outcomes out of 6."},
+    {id:"A08",q:"If x:y = 3:5 and x+y=64, find y.",o:["24","32","40","48"],a:2,e:"Eight equal parts make 64, so one part is 8. y=5×8=40."},
+    {id:"A09",q:"What is the simple interest on ₹2,000 at 5% per annum for 3 years?",o:["₹200","₹250","₹300","₹350"],a:2,e:"SI = PRT/100 = 2000×5×3/100 = ₹300."},
+    {id:"A10",q:"If the median of 3, 7, 9, 11, 15 is considered, it is:",o:["7","9","11","15"],a:1,e:"The middle value in the ordered list of five observations is 9."},
+    {id:"A11",q:"A number leaves remainder 2 when divided by 5. Which can be that number?",o:["21","22","24","25"],a:1,e:"22 = 5×4 + 2."},
+    {id:"A12",q:"If 2x + 7 = 19, then x equals:",o:["5","6","7","8"],a:1,e:"2x=12, hence x=6."},
+    {id:"A13",q:"The ratio of 45 minutes to 2 hours is:",o:["3:4","3:8","4:3","8:3"],a:1,e:"Convert to minutes: 45:120 = 3:8."},
+    {id:"A14",q:"A bag has 4 red and 6 blue balls. Probability of drawing a red ball is:",o:["1/5","2/5","3/5","4/5"],a:1,e:"There are 4 red balls among 10 total, so probability is 4/10=2/5."},
+    {id:"A15",q:"Find the compound amount on ₹1000 at 10% per year for 2 years, compounded annually.",o:["₹1100","₹1200","₹1210","₹1220"],a:2,e:"Amount = 1000(1.1)^2 = ₹1210."}
+  ],
+  partB: [
+    {id:"B01",q:"If f(x)=x²−3x+2, then f(2) is:",o:["0","1","2","4"],a:0,e:"f(2)=4−6+2=0."},
+    {id:"B02",q:"The determinant of [[2,1],[3,4]] is:",o:["5","8","11","−5"],a:0,e:"The determinant is 2·4−1·3=5."},
+    {id:"B03",q:"The eigenvalues of the diagonal matrix diag(2,−1,4) are:",o:["1, 2, 4","2, −1, 4","−2, 1, 4","0, 2, 4"],a:1,e:"For a diagonal matrix, its diagonal entries are its eigenvalues."},
+    {id:"B04",q:"The derivative of sin x is:",o:["−sin x","cos x","−cos x","tan x"],a:1,e:"Using the standard derivative formula, d(sin x)/dx=cos x."},
+    {id:"B05",q:"The order of the cyclic group Z₈ is:",o:["4","6","8","16"],a:2,e:"Z₈ has eight residue classes, so its order is 8."},
+    {id:"B06",q:"The series Σ(1/n²), n≥1, is:",o:["Divergent","Absolutely convergent","Conditionally convergent","Oscillatory"],a:1,e:"It is a p-series with p=2>1, hence convergent; all terms are nonnegative."},
+    {id:"B07",q:"The rank of the zero matrix of size 3×4 is:",o:["0","1","3","4"],a:0,e:"The zero matrix has no nonzero rows or columns, so its rank is zero."},
+    {id:"B08",q:"A group of prime order is:",o:["Always cyclic","Never cyclic","Always non-abelian","Always infinite"],a:0,e:"Every group of prime order is cyclic."},
+    {id:"B09",q:"The radius of convergence of Σxⁿ/n! is:",o:["0","1","e","∞"],a:3,e:"The ratio test gives |x|/(n+1)→0 for every fixed x, so the radius is infinite."},
+    {id:"B10",q:"If A is invertible, then det(A) is:",o:["0","1 only","Nonzero","Negative"],a:2,e:"A square matrix is invertible exactly when its determinant is nonzero."},
+    {id:"B11",q:"The solution of dy/dx=3x² with y(0)=2 is:",o:["x³+2","3x+2","x²+2","x³"],a:0,e:"Integrating gives y=x³+C. Using y(0)=2 gives C=2."},
+    {id:"B12",q:"The identity element e in a group satisfies:",o:["ea=a only","ae=a only","ea=ae=a","e=a for all a"],a:2,e:"A group identity is both a left and right identity."},
+    {id:"B13",q:"The integral ∫₀¹ x² dx equals:",o:["1/2","1/3","1/4","1"],a:1,e:"An antiderivative is x³/3. Evaluating from 0 to 1 gives 1/3."},
+    {id:"B14",q:"The characteristic polynomial of a 2×2 matrix A is:",o:["det(A−λI)","det(A+λI)","trace(A)","rank(A)"],a:0,e:"The characteristic polynomial is conventionally det(A−λI)."},
+    {id:"B15",q:"Every compact subset of R is:",o:["Open","Closed and bounded","Only bounded","Only open"],a:1,e:"By the Heine–Borel theorem, compact subsets of R are exactly closed and bounded sets."}
+  ],
+  partC: [
+    {id:"C01",multi:true,q:"Select all statements that are true for a finite-dimensional vector space V.",o:["Every linearly independent set can be extended to a basis.","Every spanning set contains a basis.","All bases have the same cardinality.","A basis must contain the zero vector."],a:[0,1,2],e:"The first three are standard basis theorems. A basis cannot contain the zero vector because it would be linearly dependent."},
+    {id:"C02",multi:true,q:"For a subgroup H of a group G, select the true statements.",o:["The identity of G belongs to H.","H is closed under the operation.","Every subgroup is normal.","H is itself a group under the inherited operation."],a:[0,1,3],e:"A subgroup is a group under the inherited operation. Not every subgroup is normal."},
+    {id:"C03",multi:true,q:"Select the true statements about a convergent sequence in a metric space.",o:["Its limit is unique.","It is bounded.","Every subsequence converges to the same limit.","It must be monotone."],a:[0,1,2],e:"Convergent sequences in metric spaces have unique limits, are bounded, and all subsequences converge to that limit. Monotonicity is not required."},
+    {id:"C04",multi:true,q:"For a real symmetric matrix, select all true statements.",o:["All eigenvalues are real.","It is orthogonally diagonalizable.","Eigenvectors for distinct eigenvalues are orthogonal.","Its determinant must be positive."],a:[0,1,2],e:"The spectral theorem gives the first three properties. The determinant may be negative or zero."},
+    {id:"C05",multi:true,q:"Select all true statements about continuous functions on [a,b].",o:["They are bounded.","They attain a maximum and minimum.","They are uniformly continuous.","They are always differentiable."],a:[0,1,2],e:"These follow from compactness of [a,b]. Continuity does not imply differentiability."},
+    {id:"C06",multi:true,q:"For a polynomial p over a field, select the true statements.",o:["A nonzero polynomial of degree n has at most n roots.","A polynomial of degree n has exactly n distinct roots.","The product of two nonzero polynomials over a field is nonzero.","Every polynomial over every field splits into linear factors over that same field."],a:[0,2],e:"The root bound and integral-domain property hold. Distinct roots may be fewer than n, and splitting may require an extension field."},
+    {id:"C07",multi:true,q:"Select all true statements about an inner product space.",o:["||v||²=⟨v,v⟩.","The Cauchy–Schwarz inequality holds.","Orthogonal nonzero vectors are linearly independent.","Every pair of vectors is orthogonal."],a:[0,1,2],e:"The norm identity, Cauchy–Schwarz inequality and independence of orthogonal nonzero vectors hold."},
+    {id:"C08",multi:true,q:"Select all true statements about a convergent numerical series Σaₙ.",o:["Its terms tend to zero.","Its sequence of partial sums converges.","The terms must be positive.","The series is Cauchy in its partial sums."],a:[0,1,3],e:"Convergence of a series means convergence of partial sums, which are Cauchy; necessarily aₙ→0. Positivity is not required."},
+    {id:"C09",multi:true,q:"For a linear transformation T:V→W, select all true statements.",o:["The kernel is a subspace of V.","The image is a subspace of W.","T is injective exactly when ker(T)={0}.","T is always surjective."],a:[0,1,2],e:"Kernel and image are subspaces, and trivial kernel characterizes injectivity. Surjectivity is not automatic."},
+    {id:"C10",multi:true,q:"Select all true statements about a normal subgroup N of G.",o:["Left and right cosets coincide.","The quotient G/N is a group.","Every subgroup of G is normal.","Conjugation by elements of G preserves N."],a:[0,1,3],e:"These are equivalent consequences/characterizations of normality. Other subgroups need not be normal."}
+  ]
+};
+
+
+/* =========================================================
+   MATHAVIX CSIR-NET MATHEMATICAL SCIENCES QUESTION BANK
+   1,000 original practice questions: 200 Part A, 400 Part B,
+   400 Part C. These are generated practice items, not official PYQs.
+========================================================= */
+function mx2ChoiceQuestion(id, q, correct, wrong, explanation, rotate=0, topic="") {
+  const values=[String(correct),...wrong.map(String)];
+  const unique=[...new Set(values)];
+  while(unique.length<4) unique.push(String(Number(unique[unique.length-1])+1));
+  const opts=unique.slice(0,4);
+  const answer=rotate%4;
+  const right=opts.splice(0,1)[0]; opts.splice(answer,0,right);
+  return {id,q,o:opts,a:answer,e:explanation,topic};
+}
+function mx2BuildPartA(count) {
+  const out=[];
+  for(let i=0;i<count;i++){
+    const k=i+1, type=i%10;
+    let q,correct,wrong,e,topic;
+    if(type===0){const p=5+(k%10)*5, n=100+k*7, v=n*p/100; q=`Find ${p}% of ${n}.`;correct=v;wrong=[v+5,v-5,v+10];e=`${p}% of ${n} = ${n} × ${p}/100 = ${v}.`;topic="Percentages";}
+    else if(type===1){const a=2+k%6,b=3+(k*3)%7,total=(a+b)*(5+k%12),v=total*b/(a+b);q=`The ratio of x:y is ${a}:${b} and x+y=${total}. Find y.`;correct=v;wrong=[v+a,v-b,v+2*a];e=`There are ${a+b} equal parts. One part is ${total}/${a+b}; y is ${b} such parts, giving ${v}.`;topic="Ratio and Proportion";}
+    else if(type===2){const t=2+k%8,s=30+k*4,d=t*s;q=`A vehicle covers ${d} km in ${t} hours. Find its average speed.`;correct=`${s} km/h`;wrong=[`${s+5} km/h`,`${s-5} km/h`,`${s+10} km/h`];e=`Average speed = distance/time = ${d}/${t} = ${s} km/h.`;topic="Time, Speed and Distance";}
+    else if(type===3){const a=4+k%9,b=7+(k*2)%11,c=8+k%10,mean=10+k%15,x=4*mean-a-b-c;q=`The mean of ${a}, ${b}, ${c} and x is ${mean}. Find x.`;correct=x;wrong=[x+2,x-2,x+4];e=`The total must be 4 × ${mean} = ${4*mean}. Thus x = ${4*mean} − ${a} − ${b} − ${c} = ${x}.`;topic="Averages";}
+    else if(type===4){const P=500+k*100,R=2+k%9,T=1+k%5,v=P*R*T/100;q=`Find the simple interest on ₹${P} at ${R}% per annum for ${T} years.`;correct=`₹${v}`;wrong=[`₹${v+P/100}`,`₹${v- P/100}`,`₹${v+2*P/100}`];e=`SI = PRT/100 = ${P} × ${R} × ${T}/100 = ₹${v}.`;topic="Simple Interest";}
+    else if(type===5){const red=2+k%8,blue=3+(k*3)%9,g=red/(red+blue);q=`A bag contains ${red} red and ${blue} blue balls. What is the probability of drawing a red ball?`;correct=`${red}/${red+blue}`;wrong=[`${blue}/${red+blue}`,`${red}/${blue}`,`${blue}/${red}`];e=`Favourable outcomes / total outcomes = ${red}/(${red}+${blue}) = ${red}/${red+blue}.`;topic="Probability";}
+    else if(type===6){const a=2+k%8,b=3+k%9,x=2+k%12,c=a*x+b;q=`Solve the equation ${a}x + ${b} = ${c}.`;correct=x;wrong=[x+1,x-1,x+2];e=`Subtract ${b}: ${a}x=${c-b}. Divide by ${a}; x=${x}.`;topic="Algebra";}
+    else if(type===7){const a=2+k%9,d=2+k%6,n=5+k%7,v=a+(n-1)*d;q=`An arithmetic progression begins ${a}, ${a+d}, ${a+2*d}, ... . Find its ${n}th term.`;correct=v;wrong=[v+d,v-d,v+2*d];e=`The nth term is a+(n−1)d = ${a}+(${n}−1)×${d} = ${v}.`;topic="Number Series";}
+    else if(type===8){const workers=2+k%7,days=6+k%10,newWorkers=workers+2,v=workers*days/newWorkers;q=`${workers} workers finish a job in ${days} days. How many days will ${newWorkers} equally efficient workers take?`;correct=String(v);wrong=[String(v+1),String(v-1),String(v+2)];e=`Total work = ${workers}×${days} = ${workers*days} worker-days. Required days = ${workers*days}/${newWorkers} = ${v}.`;topic="Time and Work";}
+    else {const side=3+k%15,v=side*side;q=`Find the area of a square whose side is ${side} cm.`;correct=`${v} cm²`;wrong=[`${v+side} cm²`,`${4*side} cm²`,`${v- side} cm²`];e=`Area of a square = side² = ${side}² = ${v} cm².`;topic="Mensuration";}
+    out.push(mx2ChoiceQuestion(`A${String(k+15).padStart(3,'0')}`,q,correct,wrong,e,i,topic));
+  }
+  return out;
+}
+function mx2BuildPartB(count) {
+  const out=[];
+  for(let i=0;i<count;i++){
+    const k=i+1, type=i%20; let q,c,w,e,t;
+    if(type===0){const a=1+k%8,b=2+k%7,c0=1+(k*3)%9,d=2+(k*5)%8,v=a*d-b*c0;q=`Compute the determinant of [[${a}, ${b}], [${c0}, ${d}]].`;c=v;w=[v+1,v-1,v+2];e=`The determinant is ad−bc = ${a}×${d}−${b}×${c0} = ${v}.`;t="Linear Algebra";}
+    else if(type===1){const n=2+k%7,x=1+k%5,v=n*Math.pow(x,n-1);q=`If f(x)=x^${n}, find f′(${x}).`;c=v;w=[v+n,v-1,v+n*x];e=`By the power rule, f′(x)=${n}x^${n-1}; at x=${x}, the value is ${v}.`;t="Calculus";}
+    else if(type===2){const n=1+k%7,v=1/(n+1);q=`Evaluate ∫₀¹ x^${n} dx.`;c=v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');w=[(v+0.1).toFixed(4),(v/2).toFixed(4),(v*2).toFixed(4)];e=`An antiderivative is x^(${n+1})/${n+1}; evaluation from 0 to 1 gives 1/${n+1} = ${v}.`;t="Real Analysis";}
+    else if(type===3){const a=1+k%9,b=2+(k*3)%9,c0=3+(k*5)%9;q=`What are the eigenvalues of the diagonal matrix diag(${a}, ${b}, ${c0})?`;c=`${a}, ${b}, ${c0}`;w=[`${a+b}, ${b}, ${c0}`,`${-a}, ${b}, ${c0}`,`0, ${b}, ${c0}`];e=`For a diagonal matrix, the diagonal entries are precisely its eigenvalues.`;t="Linear Algebra";}
+    else if(type===4){const n=2+k%8;q=`What is the rank of the ${n}×${n} identity matrix?`;c=n;w=[n-1,n+1,1];e=`The identity matrix has n linearly independent columns; its rank is ${n}.`;t="Linear Algebra";}
+    else if(type===5){const n=3+k%17;q=`What is the order of the cyclic group ℤ${n}?`;c=n;w=[n-1,n+1,2*n];e=`The residue classes modulo ${n} form a group with exactly ${n} elements.`;t="Abstract Algebra";}
+    else if(type===6){const p=2+k%5;q=`The series Σ 1/n^${p}, n≥1, is:`;c="Convergent";w=["Divergent","Conditionally convergent","Oscillatory"];e=`This is a p-series with p=${p}>1, so it converges.`;t="Real Analysis";}
+    else if(type===7){const n=2+k%8;q=`Find the radius of convergence of Σ xⁿ/${n}ⁿ.`;c=String(n);w=["0","1",String(n*n)];e=`The nth root test gives lim |aₙ|^(1/n)=1/${n}; hence R=${n}.`;t="Complex Analysis";}
+    else if(type===8){const m=1+k%8,c0=2+k%9,v=m+c0;q=`Solve y′=${m}x^${m-1} with y(0)=${c0}.`;c=`x^${m}+${c0}`;w=[`${m}x+${c0}`,`x^${m-1}+${c0}`,`x^${m}`];e=`Integrating gives y=x^${m}+C. The initial condition gives C=${c0}.`;t="Ordinary Differential Equations";}
+    else if(type===9){const n=2+k%8;q=`A nonzero polynomial of degree ${n} over a field can have at most how many distinct roots?`;c=n;w=[n-1,n+1,2*n];e=`A nonzero polynomial over a field has at most its degree many distinct roots.`;t="Abstract Algebra";}
+    else if(type===10){const a=2+k%9,b=1+k%7;q=`For A=diag(${a},${b}), what is tr(A)?`;c=a+b;w=[a*b,a-b,2*(a+b)];e=`The trace is the sum of diagonal entries: ${a}+${b}=${a+b}.`;t="Linear Algebra";}
+    else if(type===11){const n=2+k%7,r=1+k%n;q=`A linear map T:ℝ^${n}→W has rank ${r}. What is dim ker(T)?`;c=n-r;w=[n,n+r,r];e=`By rank–nullity, dim ker(T)+rank(T)=dim domain=${n}; hence nullity=${n-r}.`;t="Linear Algebra";}
+    else if(type===12){q=`Which property characterizes compact subsets of ℝ?`;c="Closed and bounded";w=["Open and bounded","Closed only","Bounded only"];e=`By the Heine–Borel theorem, a subset of ℝ is compact exactly when it is closed and bounded.`;t="Topology";}
+    else if(type===13){const n=2+k%9;q=`Evaluate limₓ→${n} (x²−${n*n})/(x−${n}).`;c=2*n;w=[n, n*n, 0];e=`Factor x²−${n*n}=(x−${n})(x+${n}); the limit is 2${n}=${2*n}.`;t="Real Analysis";}
+    else if(type===14){const a=1+k%8,b=1+(k*2)%8;q=`For z=${a}+${b}i, find |z|².`;c=a*a+b*b;w=[a+b,a*a-b*b,2*a*b];e=`|z|²=a²+b²=${a*a}+${b*b}=${a*a+b*b}.`;t="Complex Analysis";}
+    else if(type===15){const n=2+k%8;q=`What is the coefficient of x^${n} in the Taylor series of eˣ about 0?`;c=`1/${n}!`;w=[String(n),`1/${n}`,`${n}!`];e=`eˣ=Σ xⁿ/n!, so the coefficient of x^${n} is 1/${n}!.`;t="Complex Analysis";}
+    else if(type===16){const a=1+k%9,b=1+(k*3)%9;q=`The order of the differential equation y triple-prime + ${a}y-prime + ${b}y = 0 is:`;c=3;w=[1,2,b];e=`The highest derivative present is the third derivative, so the order is 3.`;t="Differential Equations";}
+    else if(type===17){const n=2+k%9;q=`If A is an n×n invertible matrix, what is rank(A)?`;c=n;w=[n-1,1,0];e=`An invertible n×n matrix has n linearly independent columns; its rank is n.`;t="Linear Algebra";}
+    else if(type===18){const p=3+k%7,a=1+k%(p-1);q=`What is the remainder when ${a*p+1} is divided by ${p}?`;c=1;w=[0,2,p-1];e=`${a*p+1}=${a}×${p}+1, so the remainder is 1.`;t="Number Theory";}
+    else {const n=2+k%8;q=`How many terms are in the sequence 1, 2, …, ${n}?`;c=n;w=[n-1,n+1,2*n];e=`The integers from 1 through ${n}, inclusive, contain ${n} terms.`;t="Discrete Mathematics";}
+    out.push(mx2ChoiceQuestion(`B${String(k+15).padStart(3,'0')}`,q,c,w,e,i,t));
+  }
+  return out;
+}
+function mx2BuildPartC(count) {
+  const out=[];
+  const templates=[
+    k=>({q:`Let V be a vector space of dimension ${k+2}. Select the true statements.`,o:["Every linearly independent set can be extended to a basis.","Every basis has exactly the same number of vectors.","A basis contains the zero vector.","Every spanning set contains a basis."],a:[0,1,3],e:"The basis extension and extraction theorems hold in finite-dimensional vector spaces; a basis cannot contain zero."}),
+    k=>({q:`For a real symmetric ${2+k%4}×${2+k%4} matrix A, select the true statements.`,o:["All eigenvalues are real.","A is orthogonally diagonalizable.","Eigenvectors belonging to distinct eigenvalues are orthogonal.","The determinant must be positive."],a:[0,1,2],e:"The spectral theorem gives real eigenvalues and orthogonal diagonalization. The determinant may be negative or zero."}),
+    k=>({q:`For a continuous function on the closed interval [${k},${k+1}], select the true statements.`,o:["It is bounded.","It attains a maximum and a minimum.","It is uniformly continuous.","It must be differentiable."],a:[0,1,2],e:"These follow from compactness of a closed bounded interval. Continuity does not imply differentiability."}),
+    k=>({q:`Let G be a group of order ${2*(k+2)}. Select statements that are true for every subgroup H≤G.`,o:["H contains the identity of G.","H is closed under the group operation.","H must be normal in G.","H is a group under the inherited operation."],a:[0,1,3],e:"Every subgroup is itself a group and contains the identity; subgroups need not be normal."}),
+    k=>({q:`For a convergent sequence (xₙ) in a metric space, select the true statements.`,o:["Its limit is unique.","It is bounded.","Every subsequence converges to the same limit.","It must be monotone."],a:[0,1,2],e:"Convergent sequences in metric spaces are bounded, have unique limits, and all subsequences share the limit; monotonicity is unnecessary."}),
+    k=>({q:`For a polynomial p over a field with degree ${k+2}, select the true statements.`,o:[`A nonzero p has at most ${k+2} distinct roots.`,"The product of nonzero polynomials is nonzero.","Every polynomial splits over its coefficient field.","Polynomial division by a nonzero polynomial is possible."],a:[0,1,3],e:"The root bound, integral-domain property and division algorithm hold. Splitting may require a field extension."}),
+    k=>({q:`In an inner product space, select all true statements.`,o:["The norm satisfies ||v||²=⟨v,v⟩.","The Cauchy–Schwarz inequality holds.","A set of mutually orthogonal nonzero vectors is linearly independent.","Every two vectors are orthogonal."],a:[0,1,2],e:"The norm identity, Cauchy–Schwarz inequality and independence of orthogonal nonzero vectors are standard results."}),
+    k=>({q:`For a linear transformation T:V→W, select the true statements.`,o:["ker(T) is a subspace of V.","im(T) is a subspace of W.","T is injective iff ker(T)={0}.","T must be surjective."],a:[0,1,2],e:"Kernel and image are subspaces; trivial kernel is equivalent to injectivity. Surjectivity is not automatic."}),
+    k=>({q:`For a normal subgroup N of a group G, select the true statements.`,o:["Left and right cosets of N coincide.","G/N is a group.","Every subgroup of G is normal.","gNg⁻¹=N for every g∈G."],a:[0,1,3],e:"These are characterizations and consequences of normality; other subgroups need not be normal."}),
+    k=>({q:`For a convergent series Σaₙ, select the necessary properties.`,o:["aₙ→0.","The partial sums converge.","The terms must be positive.","The partial sums form a Cauchy sequence."],a:[0,1,3],e:"Series convergence means convergence of partial sums; these are Cauchy and the terms tend to zero. Positivity is not required."}),
+    k=>({q:`For an invertible n×n matrix A with n=${k+2}, select the true statements.`,o:["det(A)≠0.","rank(A)=n.","The columns of A are linearly independent.","The null space contains a nonzero vector."],a:[0,1,2],e:"Invertibility is equivalent to nonzero determinant, full rank and independent columns; the null space is trivial."}),
+    k=>({q:`For a compact metric space X, select the true statements.`,o:["Every open cover has a finite subcover.","Every sequence has a convergent subsequence.","Every continuous real-valued function on X is bounded.","X must be countably infinite."],a:[0,1,2],e:"Compactness gives the finite subcover property and sequential compactness in metric spaces; continuous images are compact and bounded."}),
+    k=>({q:`For a field F, select the true statements.`,o:["F has a multiplicative identity distinct from 0.","Every nonzero element has a multiplicative inverse.","Multiplication is commutative.","F has zero divisors."],a:[0,1,2],e:"A field is a commutative ring with identity in which every nonzero element is invertible; it has no zero divisors."}),
+    k=>({q:`For a differentiable function f on an interval, select the true statements.`,o:["Differentiability implies continuity.","Continuity implies differentiability.","The derivative has the Darboux property.","A derivative need not be continuous."],a:[0,2,3],e:"Differentiability implies continuity; derivatives have the intermediate value property but may be discontinuous."}),
+    k=>({q:`For a finite group G of order ${2*(k+2)}, select the statements that are always true.`,o:["The order of every element divides |G|.","G has an identity element.","Every element has an inverse.","G must be abelian."],a:[0,1,2],e:"Lagrange's theorem and the group axioms give the first three; finite groups need not be abelian."}),
+    k=>({q:`For a complex number z, select the true identities.`,o:["z·conjugate(z)=|z|².","|zw|=|z||w|.","|z+w|≤|z|+|w|.","|z+w|=|z|+|w| for all z,w."],a:[0,1,2],e:"The modulus identities and triangle inequality hold; equality in the triangle inequality is not universal."}),
+    k=>({q:`For a metric d on a set X, select the required axioms.`,o:["d(x,y)≥0.","d(x,y)=0 iff x=y.","d(x,z)≤d(x,y)+d(y,z).","d(x,y) may be negative."],a:[0,1,2],e:"Non-negativity, identity of indiscernibles and the triangle inequality are metric axioms."}),
+    k=>({q:`For a uniformly convergent sequence of functions fₙ on E, select the true statements.`,o:["It is pointwise convergent on E.","It is bounded uniformly in n at each fixed point.","A uniform limit of continuous functions is continuous.","Every pointwise convergent sequence is uniformly convergent."],a:[0,1,2],e:"Uniform convergence implies pointwise convergence; uniform limits preserve continuity. The converse is false."}),
+    k=>({q:`For a diagonalizable linear operator T on a finite-dimensional complex vector space, select the true statements.`,o:["There is a basis of eigenvectors.","Its matrix is diagonal in an eigenbasis.","Its minimal polynomial has no repeated linear factor.","It must have distinct eigenvalues."],a:[0,1,2],e:"Diagonalizability is equivalent to an eigenbasis and a minimal polynomial with distinct linear factors; eigenvalues may repeat."}),
+    k=>({q:`For a differentiable solution of y′+${k+1}y=0, select the true statements.`,o:["The equation is linear.","It is a first-order differential equation.","y=0 is a solution.","Every solution is constant."],a:[0,1,2],e:"It is first-order and linear, and the zero function solves it. Nonzero solutions are exponential, not constant."})
+  ];
+  for(let i=0;i<count;i++){
+    const k=i+1, b=templates[i%templates.length](k), id=`C${String(k+10).padStart(3,'0')}`;
+    out.push({id,multi:true,q:b.q,o:b.o,a:b.a,e:b.e,topic:["Linear Algebra","Abstract Algebra","Real Analysis","Topology","Complex Analysis","Functional Analysis"][i%6]});
+  }
+  return out;
+}
+MX2_QUESTIONS.partA.push(...mx2BuildPartA(185));
+MX2_QUESTIONS.partB.push(...mx2BuildPartB(385));
+MX2_QUESTIONS.partC.push(...mx2BuildPartC(390));
+const MX2_BANK_TOTAL = MX2_QUESTIONS.partA.length + MX2_QUESTIONS.partB.length + MX2_QUESTIONS.partC.length;
+function mx2ShuffleQuestions(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function mx2RenderTestHome() {
+  const host=document.getElementById("testContent"); if(!host)return;
+  const stats=mx2StoreRead("test-stats",{attempts:0,best:0,last:null});
+  host.innerHTML=mx2PageHeader("PRACTICE & ASSESSMENT","Online Test Series","Choose a practice section, attempt original questions and review step-by-step explanations.")+`
+    <div class="mx2-stat-grid"><div class="mx2-stat"><b>${stats.attempts||0}</b><span>Tests attempted</span></div><div class="mx2-stat"><b>${stats.best||0}%</b><span>Best accuracy</span></div><div class="mx2-stat"><b>${stats.last??"—"}</b><span>Last score</span></div><div class="mx2-stat"><b>${MX2_BANK_TOTAL}</b><span>Original CSIR-NET practice questions</span></div></div>
+    <div class="mx2-panel"><div class="mx2-kicker">SELECT YOUR TEST</div><div class="mx2-grid">
+      <div class="mx2-tile"><span class="mx2-chip">APTITUDE</span><h3>Part A Practice</h3><p>200-question bank · random 15-question test. +2 correct, −0.5 incorrect. Maximum 15 attempts.</p><div class="mx2-btn-row"><button class="mx2-btn primary" onclick="mx2StartTest('partA')">Start Part A</button></div></div>
+      <div class="mx2-tile"><span class="mx2-chip">MATHEMATICS</span><h3>Part B Practice</h3><p>400-question bank · random 25-question test. +3 correct, −0.75 incorrect. Maximum 25 attempts.</p><div class="mx2-btn-row"><button class="mx2-btn primary" onclick="mx2StartTest('partB')">Start Part B</button></div></div>
+      <div class="mx2-tile"><span class="mx2-chip">MULTI-SELECT · HARD</span><h3>Part C Practice</h3><p>400-question bank · random 20-question test. +4.75 only for an exact match; no negative marking. Maximum 20 attempts.</p><div class="mx2-btn-row"><button class="mx2-btn primary" onclick="mx2StartTest('partC')">Start Part C</button></div></div>
+    </div></div>
+    <div class="mx2-panel"><div class="mx2-kicker">QUESTION BANK OVERVIEW</div><h3>1,000-question CSIR-NET practice bank</h3><p class="mx2-sub">The question bank now contains 1,000 original practice questions: 200 Part A, 400 Part B and 400 Part C. Each test draws a fresh random set. These are practice questions, not official previous-year questions.</p><span class="mx2-chip">1,000 QUESTIONS AVAILABLE</span></div>
+    <div class="mx2-panel"><div class="mx2-kicker">IMPORTANT</div><p class="mx2-note">These are original generated practice questions, including parameter-based variations, for learning. They are not official CSIR-NET questions or verified previous-year questions. Part C uses exact multi-select matching.</p></div>`;
+}
+function mx2StartTest(mode) {
+  if(!MX2_QUESTIONS[mode]||!MX2_QUESTIONS[mode].length)return;
+  const limits={partA:15,partB:25,partC:20};
+  const durations={partA:25*60,partB:35*60,partC:40*60};
+  const shuffled=mx2ShuffleQuestions(MX2_QUESTIONS[mode]);
+  MX2.testMode=mode;MX2.activeQuestions=shuffled.slice(0,limits[mode]).map(q=>({...q}));MX2.answers={};MX2.current=0;MX2.startedAt=Date.now();
+  MX2.secondsLeft=durations[mode];MX2.result=null;
+  mx2RenderQuestion();
+  clearInterval(MX2.timer);MX2.timer=setInterval(()=>{MX2.secondsLeft--;const t=document.getElementById("mx2Timer");if(t)t.textContent=mx2Time(MX2.secondsLeft);if(MX2.secondsLeft<=0)mx2SubmitTest(true);},1000);
+}
+function mx2Time(n){n=Math.max(0,n|0);return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
+function mx2RenderQuestion(){
+  const host=document.getElementById("testContent");if(!host)return;
+  const q=MX2.activeQuestions[MX2.current];if(!q)return;
+  const mode=MX2.testMode,part=mode.toUpperCase(),chosen=MX2.answers[q.id]??(q.multi?[]:null);
+  const selected=Array.isArray(chosen)?chosen:[chosen];
+  const label=q.multi?"Select all correct options":"Select one option";
+  host.innerHTML=`<div class="mx2-wrap"><div class="mx2-heading"><div><div class="mx2-kicker">${part} · PRACTICE TEST</div><h1>Question ${MX2.current+1} of ${MX2.activeQuestions.length}</h1><p class="mx2-sub">${label}</p></div><span class="mx2-chip" id="mx2Timer">${mx2Time(MX2.secondsLeft)}</span></div>
+    <div class="mx2-progress"><span style="width:${(MX2.current+1)/MX2.activeQuestions.length*100}%"></span></div>
+    <div class="mx2-panel"><div class="mx2-row"><span class="mx2-chip">${q.id}</span><small>${q.multi?"Multi-select":"Single answer"}</small></div><div class="mx2-question">${mx2Safe(q.q)}</div>
+    ${q.o.map((option,i)=>`<label class="mx2-option"><input type="${q.multi?'checkbox':'radio'}" name="mx2-answer" value="${i}" ${selected.includes(i)?'checked':''} onchange="mx2Choose(${i},${q.multi})"><span><b>${String.fromCharCode(65+i)}.</b> ${mx2Safe(option)}</span></label>`).join("")}
+    <div class="mx2-btn-row"><button class="mx2-btn" onclick="mx2PreviousQuestion()" ${MX2.current===0?'disabled':''}>← Previous</button><button class="mx2-btn primary" onclick="mx2NextQuestion()">${MX2.current===MX2.activeQuestions.length-1?'Review & Submit':'Next →'}</button><button class="mx2-btn" onclick="mx2SubmitTest(false)">Submit test</button></div></div>
+    <div class="mx2-panel"><div class="mx2-row"><div><strong>Attempted</strong><small>${Object.keys(MX2.answers).length} of ${MX2.activeQuestions.length}</small></div><strong>${Math.round(Object.keys(MX2.answers).length/MX2.activeQuestions.length*100)}%</strong></div></div></div>`;
+}
+function mx2Choose(index,multi){const q=MX2.activeQuestions[MX2.current];if(!q)return;if(multi){let a=MX2.answers[q.id]||[];a=a.includes(index)?a.filter(x=>x!==index):[...a,index];MX2.answers[q.id]=a;}else{MX2.answers[q.id]=index;} }
+function mx2PreviousQuestion(){if(MX2.current>0){MX2.current--;mx2RenderQuestion();}}
+function mx2NextQuestion(){if(MX2.current<MX2.activeQuestions.length-1){MX2.current++;mx2RenderQuestion();}else{mx2SubmitTest(false);}}
+function mx2SameSet(a,b){return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&[...a].sort().every((v,i)=>v===[...b].sort()[i]);}
+function mx2SubmitTest(auto){clearInterval(MX2.timer);const mode=MX2.testMode;let score=0,correct=0,wrong=0,attempted=0;const scheme=mode==="partA"?{right:2,wrong:-.5,max:15}:mode==="partB"?{right:3,wrong:-.75,max:25}:{right:4.75,wrong:0,max:20};
+  const review=MX2.activeQuestions.map(q=>{const answer=MX2.answers[q.id];const has=Array.isArray(answer)?answer.length>0:answer!==undefined&&answer!==null;if(has)attempted++;const ok=q.multi?mx2SameSet(answer||[],q.a):answer===q.a;if(ok){correct++;score+=scheme.right;}else if(has){wrong++;score+=scheme.wrong;}return{q,answer,ok,has};});
+  MX2.result={mode,score:Number(score.toFixed(2)),correct,wrong,attempted,unattempted:review.length-attempted,review,auto};
+  const stats=mx2StoreRead("test-stats",{attempts:0,best:0,last:null});stats.attempts++;stats.best=Math.max(stats.best,Math.round(correct/review.length*100));stats.last=Number(score.toFixed(2));mx2StoreWrite("test-stats",stats);mx2RenderResult();
+}
+function mx2RenderResult(){const host=document.getElementById("testContent");if(!host||!MX2.result)return;const r=MX2.result;const accuracy=r.attempted?Math.round(r.correct/r.attempted*100):0;
+  host.innerHTML=mx2PageHeader("TEST RESULT",`${r.mode.toUpperCase()} Result`,r.auto?"Time ended. Your answers were submitted automatically.":"Your practice test has been submitted.")+`
+    <div class="mx2-stat-grid"><div class="mx2-stat"><b>${r.score}</b><span>Score</span></div><div class="mx2-stat"><b>${r.correct}</b><span>Correct</span></div><div class="mx2-stat"><b>${r.wrong}</b><span>Wrong</span></div><div class="mx2-stat"><b>${r.unattempted}</b><span>Unattempted</span></div></div>
+    <div class="mx2-panel"><div class="mx2-row"><strong>Accuracy on attempted questions</strong><b>${accuracy}%</b></div><div class="mx2-progress"><span style="width:${accuracy}%"></span></div><p class="mx2-note">Score uses the selected practice section's marking scheme. Review every explanation below before attempting another test.</p><button class="mx2-btn primary" onclick="mx2RenderTestHome()">Back to Test Series</button></div>
+    <div class="mx2-panel"><div class="mx2-kicker">ANSWER REVIEW</div>${r.review.map((item,i)=>`<div class="mx2-review-item"><div class="mx2-row"><strong>Q${i+1}. ${mx2Safe(item.q.id)}</strong><b class="${item.ok?'mx2-correct':item.has?'mx2-wrong':''}">${item.ok?'Correct':item.has?'Incorrect':'Not attempted'}</b></div><p class="mx2-sub">${mx2Safe(item.q.q)}</p><p class="mx2-note">Correct answer: <b>${(item.q.multi?item.q.a:item.q.a).map?item.q.a.map(x=>String.fromCharCode(65+x)).join(", "):String.fromCharCode(65+item.q.a)}</b></p><p class="mx2-note">${mx2Safe(item.q.e)}</p></div>`).join("")}</div>`;
+}
+
+/* Search across visible study material labels and filenames */
+function mx2RenderSearch() {
+  const existing=document.getElementById("mx2SearchPanel");if(existing)return;
+  const panel=document.createElement("div");panel.id="mx2SearchPanel";panel.className="mx2-panel";
+  panel.innerHTML=`<div class="mx2-kicker">QUICK FIND</div><input class="mx2-field" id="mx2SearchInput" type="search" placeholder="Search subjects, notes or PDF names…" oninput="mx2SearchMaterials(this.value)"><div id="mx2SearchResults" class="mx2-note" style="margin-top:10px">Type at least two letters to search available study resources.</div>`;
+  const home=document.querySelector("#homePage .hero");if(home)home.insertAdjacentElement("afterend",panel);
+}
+function mx2SearchMaterials(value){const out=document.getElementById("mx2SearchResults");if(!out)return;const q=String(value||"").trim().toLowerCase();if(q.length<2){out.textContent="Type at least two letters to search available study resources.";return;}
+  const found=[];const data=typeof MATHAVIX_MATERIALS_V2!=="undefined"?MATHAVIX_MATERIALS_V2:{};
+  Object.entries(data).forEach(([sem,subjects])=>(subjects||[]).forEach((subject,si)=>{const name=subject.name||subject.subject||"Subject";if(name.toLowerCase().includes(q))found.push({sem,name,si,file:null});(subject.files||[]).forEach(file=>{const filename=typeof file==="string"?file:(file.name||file.filename||"");if(filename.toLowerCase().includes(q))found.push({sem,name,si,file:filename});});}));
+  out.innerHTML=found.length?found.slice(0,20).map(x=>`<div class="mx2-row"><div><strong>${mx2Safe(x.name)}</strong><small>Semester ${mx2Safe(x.sem)}${x.file?' · '+mx2Safe(x.file):''}</small></div><button class="mx2-btn" onclick="showPage('materialsPage')">Open</button></div>`).join(""):`<div class="mx2-empty">No matching resource was found in the current materials list.</div>`;
+}
+
+/* Favourites and lightweight learner dashboard */
+function mx2LoadFavourites(){MX2.favourites=new Set(mx2StoreRead("favourites",[]));}
+function mx2ToggleFavourite(key){if(MX2.favourites.has(key))MX2.favourites.delete(key);else MX2.favourites.add(key);mx2StoreWrite("favourites",[...MX2.favourites]);showToast(MX2.favourites.has(key)?"Added to favourites":"Removed from favourites");}
+function mx2RenderDashboard(){const stats=mx2StoreRead("test-stats",{attempts:0,best:0,last:null});const done=mx2StoreRead("external-checklist",{});const count=Object.values(done).filter(Boolean).length;return `<div class="mx2-panel"><div class="mx2-kicker">YOUR LEARNING SNAPSHOT</div><div class="mx2-stat-grid"><div class="mx2-stat"><b>${stats.attempts||0}</b><span>Tests attempted</span></div><div class="mx2-stat"><b>${stats.best||0}%</b><span>Best accuracy</span></div><div class="mx2-stat"><b>${count}</b><span>Units checked</span></div><div class="mx2-stat"><b>${MX2.favourites.size}</b><span>Favourites</span></div></div></div>`;}
+
+/* Add quick search and learning snapshot without replacing existing content. */
+mx2LoadFavourites();
+mx2RenderSearch();
+const homeHero=document.querySelector("#homePage .hero");
+if(homeHero){const dash=document.createElement("div");dash.id="mx2Dashboard";dash.innerHTML=mx2RenderDashboard();homeHero.insertAdjacentElement("afterend",dash);}
+const mx2OriginalShowPage=showPage;
+showPage=function(pageId,saveHistory=true){mx2OriginalShowPage(pageId,saveHistory);if(pageId==="testPage")mx2RenderTestHome();if(pageId==="externalPage")mx2RenderExternal();if(pageId==="homePage"){const d=document.getElementById("mx2Dashboard");if(d)d.innerHTML=mx2RenderDashboard();}};
+
+</script>
+</body>
+</html>
