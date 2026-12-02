@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091426">
+<title>MATHAVIX 3.0 — Complete Combined CSIR-NET PYQs &amp; Test Series</title>
+<style>
+:root {
+  --bg: #081426;
+  --panel: #10223a;
+  --panel2: #152b46;
+  --gold: #d4af37;
+  --gold2: #f3d779;
+  --text: #f5f6fa;
+  --muted: #a9b7ca;
+  --border: rgba(212,175,55,.24);
+  --soft: rgba(255,255,255,.12);
+  --green: #35c98b;
+  --red: #ff6577;
+}
+body.light {
+  --bg: #f1f4f9;
+  --panel: #ffffff;
+  --panel2: #e9eef6;
+  --text: #17243a;
+  --muted: #617087;
+  --border: rgba(150,120,30,.25);
+  --soft: rgba(23,36,58,.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 18px; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--bg); z-index: 50;
+}
+.brand { font-size: 20px; font-weight: 900; color: var(--gold2); letter-spacing: 1px; cursor: pointer; }
+.btn {
+  border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+  border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #161208; border: 0;
+}
+.btn.active { background: var(--gold); color: #161208; }
+.hero {
+  margin: 18px 0; padding: 24px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--panel);
+}
+.hero h1 { font-size: 26px; margin-bottom: 8px; }
+.hero p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.section-title { font-size: 19px; font-weight: 800; margin: 22px 0 12px; color: var(--gold2); }
+.year-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px;
+}
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; margin-bottom: 14px;
+}
+.month-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.file-link {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 14px; margin: 8px 0; border-radius: 12px;
+  background: var(--panel2); border: 1px solid var(--soft);
+  color: var(--text); text-decoration: none; font-size: 13px;
+}
+.badge-none {
+  display: inline-block; padding: 5px 10px; border-radius: 99px;
+  background: rgba(255,101,119,.15); color: var(--red); font-size: 11px; font-weight: 800;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.q-box { margin: 14px 0; font-size: 16px; line-height: 1.6; font-weight: 700; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  margin: 8px 0; border-radius: 12px; background: var(--panel2);
+  border: 1px solid var(--soft); cursor: pointer; font-size: 14px;
+}
+.opt input { margin-top: 3px; accent-color: var(--gold); }
+.muted { color: var(--muted); font-size: 12px; }
+.sol-box {
+  margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  background: rgba(53,201,139,.1); border: 1px solid rgba(53,201,139,.35); font-size: 13px;
+}
+@media (max-width: 600px) {
+  .month-grid { grid-template-columns: 1fr; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" onclick="renderHome()">MATHAVIX 3.0 · COMBINED</div>
+  <button class="btn" onclick="toggleTheme()">Theme</button>
+</header>
+<main class="wrap" id="appRoot"></main>
+
+<script>
+const ARCHIVE_DATA = {"2015": {"June": {"note": "June 2015 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "June 2015 · Booklet A (PYQ)", "file": "aeb3fbcf-1410-4f0d-83e3-e9340b9aa092_20190715153850194mathA_June2015.pdf"}, {"title": "June 2015 · Booklet B (PYQ)", "file": "479620e6-e3c4-4405-8cfb-61f05fdfa95a_20190715153909171mathB_June2015.pdf"}, {"title": "June 2015 · Booklet C (PYQ)", "file": "138663f4-0f64-494c-8bdc-13d9811f396a_20190715153801125mathCHN_June2015.pdf"}], "keys": [{"title": "June 2015 · Set A Final Answer Key", "file": "373a8baa-6d06-4250-84ca-9e915afab5b6_20190715154146655mathkey_June2015-1.pdf"}, {"title": "June 2015 · Set B Final Answer Key", "file": "8904539b-ae47-4774-944c-8432145845e2_20190715154146655mathkey_June2015-2.pdf"}, {"title": "June 2015 · Set C Final Answer Key", "file": "a1e08234-21d9-462a-a959-4655916397cf_MATH SET C.pdf"}]}, "December": {"note": "December 2015 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "December 2015 · Booklet A (PYQ)", "file": "175fcdb1-cdbc-4c15-8579-f4b5613fb1d4_20190716100059087mathA_Dec2015.pdf"}, {"title": "December 2015 · Booklet B (PYQ)", "file": "21bef685-d80a-4804-a000-de8be2ac8d98_20190716100110917mathB_Dec2015.pdf"}, {"title": "December 2015 · Booklet C (PYQ)", "file": "c3070ab1-5ceb-42e5-bab0-28147f831a3c_20190716100124393mathC_Dec2015.pdf"}], "keys": [{"title": "December 2015 · Booklet A Final Answer Key", "file": "a1c7e4b9-4b1b-43fc-bb85-3c639693b117_20190716094633501mathkey_Dec2015-1.pdf"}, {"title": "December 2015 · Booklet B Final Answer Key", "file": "eea4c854-7829-4099-baa0-6375711c3570_20190716094633501mathkey_Dec2015-2.pdf"}, {"title": "December 2015 · Booklet C Final Answer Key", "file": "095329c0-e1fd-426d-a489-13473b4b42b2_20190716094633501mathkey_Dec2015-3.pdf"}]}}, "2016": {"June": {"note": "June 2016 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "June 2016 · Booklet A (PYQ)", "file": "4a4908b7-33c7-4668-9de4-e609f6dff54b_20190715144819324mathA_June2016.pdf"}, {"title": "June 2016 · Booklet B (PYQ)", "file": "0282a22a-06e9-4050-8ad8-05f3411336a2_MATHS SET B.pdf - Mail (chandni.kumari@csir.res.in).pdf"}, {"title": "June 2016 · Booklet C (PYQ)", "file": "02dc9eb6-6011-4439-8c65-a14ce80a6539_20190715144839100mathC_June2016.pdf"}], "keys": [{"title": "June 2016 · Set A Final Answer Key", "file": "a3b9ba5f-9ef1-4c48-b238-862d743a1122_20190715144136160Mathkey_June2016-1.pdf"}, {"title": "June 2016 · Set B Final Answer Key", "file": "15b36667-e312-436e-822d-493fb6be2568_20190715144136160Mathkey_June2016-2.pdf"}, {"title": "June 2016 · Set C Final Answer Key", "file": "73788362-3af9-4205-bf34-c63fbb46ab0f_20190715144136160Mathkey_June2016-3.pdf"}]}, "December": {"note": "December 2016 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "December 2016 · Booklet A (PYQ)", "file": "db0a5f18-60c4-40c2-8ffa-0aca934ce385_20190715141452792mathA_Dec2016.pdf"}, {"title": "December 2016 · Booklet B (PYQ)", "file": "90636ed5-3df7-4278-a32d-7a3f9becdd89_20190715141505563mathB_Dec2016.pdf"}, {"title": "December 2016 · Booklet C (PYQ)", "file": "1a2465fa-a14f-4007-a296-ea0d3145b2c7_20190715141519657mathC_Dec2016.pdf"}], "keys": [{"title": "December 2016 · Set A Final Answer Key", "file": "533a8e1c-43d0-4309-af34-dc5403481a61_20190715143502023Mathkey_Dec2016-1.pdf"}, {"title": "December 2016 · Set B Final Answer Key", "file": "e9b135ab-4d1d-4620-af55-cee15c09dcf0_20190715143502023Mathkey_Dec2016-2.pdf"}, {"title": "December 2016 · Set C Final Answer Key", "file": "511cf90d-da97-44b1-a922-5cd20d5b92d2_20190715143502023Mathkey_Dec2016-3.pdf"}]}}, "2017": {"June": {"note": "June 2017 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "June 2017 · Booklet A (PYQ)", "file": "ca1d8fc4-99a1-4520-9f04-9b6c3c3fdff7_20190712142027881mathA_June2017.pdf"}, {"title": "June 2017 · Booklet B (PYQ)", "file": "0146b421-83a1-4cff-bcd1-ebd8674de64c_20190712142039262mathB_June2017.pdf"}, {"title": "June 2017 · Booklet C (PYQ)", "file": "992a3a3e-70fb-42c7-9df0-7fab9818619d_20190712142052578mathC_June2017.pdf"}], "keys": [{"title": "June 2017 · Set A Final Answer Key", "file": "0cda9597-21f7-471e-9d1f-ab50dd3175af_20190710104026385Mathkey_June2017-1.pdf"}, {"title": "June 2017 · Set B Final Answer Key", "file": "9b673ec8-fe8d-4642-8140-30e8e9aa4705_20190710104026385Mathkey_June2017-2.pdf"}, {"title": "June 2017 · Set C Final Answer Key", "file": "56072dc8-ffaf-4369-acd4-5d304631763c_20190710104026385Mathkey_June2017-3.pdf"}]}, "December": {"note": "December 2017 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "December 2017 · Booklet A (PYQ)", "file": "128fd50f-7d45-4f66-8ac8-3b398de712bc_20190710103539182mathA_Dec2017.pdf"}, {"title": "December 2017 · Booklet B (PYQ)", "file": "86f0dace-bfa3-40bb-84ff-b40d7b7c2044_20190710103548549mathB_Dec2017.pdf"}, {"title": "December 2017 · Booklet C (PYQ)", "file": "eb87d330-9200-484b-beae-5c79f8e861b0_20190710103556958mathC_Dec2017.pdf"}], "keys": [{"title": "December 2017 · Set A Final Answer Key", "file": "5c1bb904-3fe0-4dee-971d-c8b769a7b90f_20190710101257766Mathkey_Dec2017-1.pdf"}, {"title": "December 2017 · Set B Final Answer Key", "file": "1e550dff-f6de-4317-aec5-75aaaeddb706_20190710101257766Mathkey_Dec2017-2.pdf"}, {"title": "December 2017 · Set C Final Answer Key", "file": "5fa21fb6-1e43-443e-9a54-83526b7695f5_20190710101257766Mathkey_Dec2017-3.pdf"}]}}, "2018": {"June": {"note": "June 2018 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "June 2018 · Booklet A (PYQ)", "file": "018efe4c-4350-4aee-a63c-ce79ce617662_20190705160435567mathA_June2018.pdf"}, {"title": "June 2018 · Booklet B (PYQ)", "file": "0026bac1-f82f-4c17-adde-e9f1201ae092_20190724133125509mathB_June2018.pdf"}, {"title": "June 2018 · Booklet C (PYQ)", "file": "0c3e76e9-7a35-460e-89a1-8757a2abebbf_20190724133139809mathC_June2018.pdf"}], "keys": [{"title": "June 2018 · Set A Final Answer Key", "file": "1e6955d0-fc62-4e63-ba74-b4c215445290_20190705150956755Mathkey_June2018-1.pdf"}, {"title": "June 2018 · Set B Final Answer Key", "file": "ebb04c46-5a7b-4075-b393-e6e70f08be6b_20190705150956755Mathkey_June2018-2.pdf"}, {"title": "June 2018 · Set C Final Answer Key", "file": "d2604c27-cc3d-4b73-a8f8-0b68f5251de0_20190705150956755Mathkey_June2018-3.pdf"}]}, "December": {"note": "December 2018 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "December 2018 · Booklet A (PYQ)", "file": "e2ad90eb-c34a-4246-927d-f09b81bf8503_20190705142006547mathA_Dec2018.pdf"}, {"title": "December 2018 · Booklet B (PYQ)", "file": "e0da0290-c8eb-405c-b352-fe008799d9b2_20190705160050227mathB_Dec2018.pdf"}, {"title": "December 2018 · Booklet C (PYQ)", "file": "f1bc612b-cbec-44b5-8842-610e9b5fc983_20190705160105616mathC_Dec2018.pdf"}], "keys": [{"title": "December 2018 · Set A Final Answer Key", "file": "c5483c1d-d04d-4492-827e-473f25f26e44_20190705125617005MathkeyFinal_Dec2018-1.pdf"}, {"title": "December 2018 · Set B Final Answer Key", "file": "0204a752-9a87-4a45-a620-00db3543a739_20190705125617005MathkeyFinal_Dec2018-2.pdf"}, {"title": "December 2018 · Set C Final Answer Key", "file": "593fe131-0113-4fa0-b154-2fee58a6c4f4_20190705125617005MathkeyFinal_Dec2018-3.pdf"}]}}, "2019": {"June": {"note": "June 2019 session (Booklets A, B, C & Answer Keys A, B, C).", "pyqs": [{"title": "June 2019 · Booklet A (PYQ)", "file": "0d4ddd68-ed22-4636-9acf-abd2afa79743_20210702125541970math_science_A.pdf"}, {"title": "June 2019 · Booklet B (PYQ)", "file": "c712ace7-118e-46e9-9862-672ed88b1c79_20210702125552490Math_Sciences_B.pdf"}, {"title": "June 2019 · Booklet C (PYQ)", "file": "b65cb835-7050-419b-bca8-b0d58ed08211_20210702125603625Math_Sciences_C.pdf"}], "keys": [{"title": "June 2019 · Set A Final Answer Key", "file": "a6ec2a09-ad2d-45a0-b472-6b7591f91ffb_20210702130853973FINAL_KEYS_JUNE_2019_Mathematical_Sciences-1.pdf"}, {"title": "June 2019 · Set B Final Answer Key", "file": "b2dae3e8-c505-47fb-ab73-c1cb83b1ed1b_20210702130853973FINAL_KEYS_JUNE_2019_Mathematical_Sciences-2.pdf"}, {"title": "June 2019 · Set C Final Answer Key", "file": "226a12d4-c91f-4e29-8d41-84a47514978f_20210702130853973FINAL_KEYS_JUNE_2019_Mathematical_Sciences-3.pdf"}]}, "December": {"note": "No Record Available for December 2019.", "pyqs": [], "keys": []}}, "2020": {"June": {"note": "No Record Available for June 2020.", "pyqs": [], "keys": []}, "December": {"note": "CSIR-NET 2020 shifts (26 Nov 2020 Shift 2 & 30 Nov 2020 Shift 2).", "pyqs": [{"title": "26 Nov 2020 Shift 2 (PYQ)", "file": "3a6aa912-2b5e-4207-98de-f07321a6778e_Mathematical Science 26NOV20.pdf"}, {"title": "30 Nov 2020 Shift 2 (PYQ)", "file": "2140382d-a6ef-45bb-a35b-756b991dd559_Mathematical Science 30NOV20.pdf"}], "keys": [{"title": "26 Nov 2020 Shift 2 Answer Key", "file": "ff3d3dd7-fc9e-4748-b987-c972c2d896c5_Mathematical science anskey.pdf"}, {"title": "30 Nov 2020 Shift 2 Answer Key", "file": "2d53fff7-bddd-4b3a-82d6-73113416f7b5_Mathematical science 30  nov.pdf"}]}}, "2021": {"June": {"note": "June 2021 Cycle (Exam held 16 Feb 2022 Shift 1).", "pyqs": [{"title": "June 2021 Cycle · 16 Feb 2022 Shift 1 (PYQ)", "file": "96cd3835-60fa-4b3b-aca2-978c828f45c5_MATHEMATICAL SCIENCE 16FEB22.pdf"}], "keys": [{"title": "June 2021 Cycle · Final Answer Key", "file": "36722dcc-5d4c-420d-860a-622d215d3481_FINAL ANSWER KEYS JUNE-2021 ALL SUBJECTS-3.pdf"}]}, "December": {"note": "No Record Available for December 2021.", "pyqs": [], "keys": []}}, "2022": {"June": {"note": "June 2022 Cycle (Exam held 16 Sept 2022 Shift 2).", "pyqs": [{"title": "June 2022 Cycle · 16 Sept 2022 Shift 2 (PYQ)", "file": "12674f06-1a49-4982-a768-e57d7ab27512_MATHEMATICAL SCIENCES 16SEPT22.pdf"}], "keys": [{"title": "June 2022 Cycle · Final Answer Key", "file": "e1027303-e171-4f5d-9c52-cb8a8ddc2d65_FINAL ANSWER KEY JUNE-2022 ALL SUBJECTS-3.pdf"}]}, "December": {"note": "No Record Available for December 2022.", "pyqs": [], "keys": []}}, "2023": {"June": {"note": "June 2023 (Exam Date 07-06-2023 · Afternoon / 15:00–18:00).", "pyqs": [{"title": "June 2023 · 07 June 2023 Afternoon (PYQ)", "file": "8cb31f95-8eab-4c74-8b8f-b530964e85d4_MATHEMATICAL SCIENCE 7JUNE2023.pdf"}], "keys": [{"title": "June 2023 · 07-06-2023 (15:00–18:00) Final Answer Key", "file": "2f0cc8e5-59d1-41db-b479-74d94ab000d7_FINAL ANSWER KEY DEC-22 JUNE-2023 ALL SUBJECTS-5.pdf"}]}, "December": {"note": "December 2023 (Exam Date 28 Dec 2023 Morning).", "pyqs": [{"title": "December 2023 · 28 Dec 2023 Morning (PYQ)", "file": "79caba1a-ac67-4909-9784-a5607f0f0260_Mathematical Science 28DEC23_compressed.pdf"}], "keys": [{"title": "December 2023 · Final Answer Key", "file": "dabd4cbf-f9b6-419a-b074-840ef5ae131c_FINAL ANSWER KEY DECEMBER-2023 ALL SUBJECTS-5.pdf"}]}}, "2024": {"June": {"note": "June 2024 (Exam Date 25 Jul 2024).", "pyqs": [{"title": "June 2024 · 25 Jul 2024 (PYQ)", "file": "1a8d458d-9311-46d0-ad56-3bba4a9367f3_MATHEMATICAL SCIENCES 25JUL24.pdf"}], "keys": [{"title": "June 2024 · Final Answer Key", "file": "a19a7ef0-3014-4d53-aab8-0f39cfc4b7ce_FINAL ANSWER KEY JUNE-2024 ALL SUBJECTS-3.pdf"}]}, "December": {"note": "December 2024 Cycle (28 Feb 2025 Shift 1 & 02 Mar 2025 Shift 1).", "pyqs": [{"title": "Dec 2024 Cycle · 28 Feb 2025 Shift 1 (PYQ)", "file": "85f4792b-b006-4c0c-b6a1-1caa30819622_Math Science 28FEB25.pdf"}, {"title": "Dec 2024 Cycle · 02 Mar 2025 Shift 1 (PYQ)", "file": "8554a815-51d5-46c1-ad7b-6909d203ce73_Math Science 2MAR25.pdf"}], "keys": [{"title": "Dec 2024 Cycle · 28 Feb 2025 Shift 1 Answer Key", "file": "b1097ba5-4edf-4375-919d-94579381f4e0_FINAL ANSWER KEY DECEMBER-2024 ALL SUBJECTS-2.pdf"}, {"title": "Dec 2024 Cycle · 02 Mar 2025 Shift 1 Answer Key", "file": "ec471c60-0085-4580-8db1-cca2d0b4cea0_FINAL ANSWER KEY DECEMBER-2024 ALL SUBJECTS-7.pdf"}]}}, "2025": {"June": {"note": "June 2025 (Exam Date 28 Jul 2025 Shift 2).", "pyqs": [{"title": "June 2025 · 28 Jul 2025 Shift 2 (PYQ)", "file": "15c055b0-72d7-4ff2-949c-93d68a8879d9_MATHEMATICAL SCIENCES 28JUL25.pdf"}], "keys": [{"title": "June 2025 · Final Answer Key", "file": "cd41d807-7b94-4e29-8a28-22e9fffd0ff2_FINAL ANSWER KEY JUNE-2025 ALL SUBJECTS-4.pdf"}]}, "December": {"note": "December 2025 (Exam Date 18 Dec 2025 Shift 2).", "pyqs": [{"title": "December 2025 · 18 Dec 2025 Shift 2 (PYQ)", "file": "6c3517bb-ec5a-44ae-ae2c-27e6d9d219ae_Mathematical Sciences QP DEC 2025.pdf"}], "keys": [{"title": "December 2025 · Final Answer Key", "file": "c1077e57-7892-43b3-878c-7c4ee5f04b10_FINAL ANSWER KEYS DECEMBER-2025 ALL SUBJECTS-4.pdf"}]}}, "2026": {"June": {"note": "June 2026 (Test Date 17/07/2026, 3:00 PM – 6:00 PM Response Sheet).", "pyqs": [{"title": "June 2026 · 17/07/2026 Response Sheet (PYQ)", "file": "2026 NET June.pdf"}], "keys": []}, "December": {"note": "No Record Available yet for December 2026.", "pyqs": [], "keys": []}}};
+const MERGED_ARCHIVES = [{"label": "Merged Archive #1 (983 pages · 2015–2020 Booklets & Keys)", "file": "ilovepdf_merged-2.pdf", "pages": 983}, {"label": "Merged Archive #2 (682 pages · 2017–2020 Papers & Keys)", "file": "ilovepdf_merged.pdf", "pages": 682}, {"label": "Merged Archive #3 (488 pages · 2017 Booklets 4C/4B/4A)", "file": "ilovepdf_merged-1.pdf", "pages": 488}];
+const QUESTIONS = {"partA": [{"id": "A_2026_01", "part": "A", "subject": "Part A General Aptitude", "topic": "Direction Sense · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "There are four towns P, Q, R and T. Q is to the South-West of P, R is to the East of Q and South-East of P and T is to the North of R in line with Q, P. In which direction of P is T located?", "o": ["South-East", "North", "North-East", "East"], "a": 2, "multi": false, "e": "With P at (0,0), Q is in the third quadrant, R is East of Q and South-East of P, and T is North of R along the line through Q and P (first quadrant), so T is North-East of P."}, {"id": "A_2026_02", "part": "A", "subject": "Part A General Aptitude", "topic": "Simple Interest · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "A certain sum of money becomes double of itself in 5 years at simple rate of interest. In how many years will it become 16 times of itself at the same rate of simple interest?", "o": ["80", "70", "75", "90"], "a": 2, "multi": false, "e": "Principal increases by 1× every 5 years (20% p.a.). To gain 15× in interest, time = 15 × 5 = 75 years."}, {"id": "A_2026_03", "part": "A", "subject": "Part A General Aptitude", "topic": "Entropy & Physical Processes · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "In which of the following, entropy will decrease?", "o": ["Water is boiled", "Sugar is dissolved in water", "Ice is heated to melt", "Egg is boiled in water"], "a": 3, "multi": false, "e": "Boiling water, dissolving sugar, and melting ice increase molecular disorder; boiling an egg denatures and coagulates soluble proteins into a more ordered/rigid structure."}, {"id": "A_2026_04", "part": "A", "subject": "Part A General Aptitude", "topic": "Ratio & Proportions · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "There are two numbers such that the difference between them is 10 and their ratio is 5:3. Find the product of these two numbers.", "o": ["150", "375", "275", "80"], "a": 1, "multi": false, "e": "Numbers are 5k and 3k with 2k = 10 ⇒ k = 5, so the numbers are 25 and 15; product = 25 × 15 = 375."}, {"id": "A_2026_05", "part": "A", "subject": "Part A General Aptitude", "topic": "Logical Weighing · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Suppose there are '9' identical gold-coins out of which 8 coins have same weight. One of the coin is counterfeit and weighs slightly less than other coins. You have a classical balance scale for weighing. What is the minimum number of weighings required to definitively isolate and identify the counterfeit coin?", "o": ["3", "4", "2", "8"], "a": 2, "multi": false, "e": "Split into three groups of 3: 1st weighing identifies which group of 3 has the lighter coin; 2nd weighing on two coins from that group isolates it."}, {"id": "A_2025_06", "part": "A", "subject": "Part A General Aptitude", "topic": "Combinatorics · CSIR-NET June 2025", "exam": "CSIR-NET JUNE 2025", "q": "In a room of $12$ people, every person shakes hands once with every other person. How many total handshakes take place?", "o": ["$24$", "$66$", "$72$", "$132$"], "a": 1, "multi": false, "e": "Total handshakes $= \\binom{12}{2} = \\frac{12 \\times 11}{2} = 66$."}, {"id": "A_2025_07", "part": "A", "subject": "Part A General Aptitude", "topic": "Clock Angles · CSIR-NET June 2025", "exam": "CSIR-NET JUNE 2025", "q": "What is the angle between the hour hand and the minute hand of a clock at $3:30$?", "o": ["$60^\\circ$", "$75^\\circ$", "$90^\\circ$", "$105^\\circ$"], "a": 1, "multi": false, "e": "Angle $= |30(3) - 5.5(30)| = |90 - 165| = 75^\\circ$."}, {"id": "A_2025_08", "part": "A", "subject": "Part A General Aptitude", "topic": "Number Theory & Units Digit · CSIR-NET Dec 2025", "exam": "CSIR-NET DEC 2025", "q": "What is the units digit of $3^{47} \\times 7^{19}$?", "o": ["$1$", "$3$", "$7$", "$9$"], "a": 0, "multi": false, "e": "$3^{47} \\equiv 3^3 \\equiv 7 \\pmod{10}$ and $7^{19} \\equiv 7^3 \\equiv 3 \\pmod{10}$; $7 \\times 3 = 21 \\equiv 1 \\pmod{10}$."}], "partB": [{"id": "B_2026_21", "part": "B", "subject": "Mathematical Statistics", "topic": "Sufficient Statistics · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Let $X_i$ be independent random variables following exponential distribution with mean $\\frac{1}{i\\theta}$, $i=1,2,3$ and $\\theta>0$ is unknown. Which of the following statements is true?", "o": ["$3X_1 + 3X_2 + 3X_3$ is sufficient estimator for $\\theta$", "$X_1 + 2X_2 + 3X_3$ is sufficient estimator for $\\theta$", "$3X_1 + 2X_2 + X_3$ is sufficient estimator for $\\theta$", "$X_1 + \\frac{1}{2}X_2 + \\frac{1}{3}X_3$ is sufficient estimator for $\\theta$"], "a": 1, "multi": false, "e": "Joint pdf is proportional to $\\theta^3 \\exp(-\\theta(X_1 + 2X_2 + 3X_3))$, so $X_1 + 2X_2 + 3X_3$ is sufficient for $\\theta$ by the Factorization Theorem."}, {"id": "B_2026_23", "part": "B", "subject": "Linear Algebra", "topic": "Nilpotent Transformations & Rank · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Let $P_{30}(\\mathbb{R})$ be the vector space of all real polynomials of degree less than or equal to 30. Let $T:P_{30}(\\mathbb{R})\\to P_{30}(\\mathbb{R})$ be a linear transformation such that $T^2 = 0$. Then, the maximum possible value of $\\operatorname{rank}(T)$ is", "o": ["8", "15", "24", "31"], "a": 1, "multi": false, "e": "Since $T^2 = 0$, $\\operatorname{rank}(T) + \\operatorname{nullity}(T) = 31$ and $\\operatorname{rank}(T) \\le \\operatorname{nullity}(T)$, so $\\max \\operatorname{rank}(T) = 15$."}, {"id": "B_2026_24", "part": "B", "subject": "Numerical Analysis", "topic": "Gauss-Seidel Iteration Matrix · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Let $x, b$ and $c$ be $3\\times 1$ real matrices and $A = \\begin{pmatrix} 4 & 2 & -1 \\\\ 1 & 5 & 3 \\\\ 2 & 2 & 5 \\end{pmatrix}$. Let the Gauss-Seidel iterative scheme for solving the system of linear equations $Ax = b$ be $x^{(k+1)} = Gx^{(k)} + c$, $k=0,1,2,\\dots$. Then the trace of the iteration matrix $G$ is", "o": ["$\\frac{33}{50}$", "$\\frac{27}{50}$", "$\\frac{23}{50}$", "$\\frac{13}{50}$"], "a": 0, "multi": false, "e": "For $G = (D-L)^{-1}U$, the diagonal entries sum to $\\operatorname{tr}(G) = \\frac{33}{50}$."}, {"id": "B_2025_01", "part": "B", "subject": "Linear Algebra", "topic": "Idempotent Matrices · CSIR-NET June 2025", "exam": "CSIR-NET JUNE 2025", "q": "Let $P$ be an $n \\times n$ real idempotent matrix ($P^2 = P$) of rank $r$. Which statement is always true?", "o": ["$\\operatorname{tr}(P) = r$ and eigenvalues of $P$ are in $\\{0, 1\\}$", "$\\operatorname{tr}(P) = n$ always", "$P$ is always invertible", "All eigenvalues of $P$ are strictly positive"], "a": 0, "multi": false, "e": "Eigenvalues of an idempotent matrix are $0$ or $1$, and $\\operatorname{tr}(P) = \\operatorname{rank}(P) = r$."}, {"id": "B_2024_01", "part": "B", "subject": "Linear Algebra", "topic": "Real Symmetric Matrices · CSIR-NET Dec 2024", "exam": "CSIR-NET DEC 2024", "q": "Which statement is true for every real symmetric matrix $A$?", "o": ["All eigenvalues of $A$ are purely imaginary", "$A$ is orthogonally diagonalizable with real eigenvalues", "Every eigenvalue of $A$ has algebraic multiplicity $1$", "$\\det(A) > 0$ always"], "a": 1, "multi": false, "e": "By the Real Spectral Theorem, every real symmetric matrix is orthogonally diagonalizable and has real eigenvalues."}, {"id": "B_2023_01", "part": "B", "subject": "Linear Algebra", "topic": "Rank of Outer Product · CSIR-NET Dec 2023", "exam": "CSIR-NET DEC 2023", "q": "Let $u = (1, 2, -1)^T \\in \\mathbb{R}^3$ and $v = (2, 0, 3) \\in \\mathbb{R}^{1 \\times 3}$. What is the rank of the $3 \\times 3$ matrix $A = uv$?", "o": ["$0$", "$1$", "$2$", "$3$"], "a": 1, "multi": false, "e": "Since $u \\neq 0$ and $v \\neq 0$, every column of $A = uv$ is a scalar multiple of $u$, giving $\\operatorname{rank}(A) = 1$."}], "partC": [{"id": "C_2026_61", "part": "C", "subject": "Linear Algebra", "topic": "Minimal Polynomial & Powers · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Let $A$ be an $n\\times n$ matrix with real entries and $\\mu(x)$ be the minimal polynomial of $A$. Which of the following statements is/are true?", "o": ["If $\\mu(x) = x^2 + 1$, then $A^4 = I$", "If $\\mu(x) = x^2 + x$, then $A^8 = I$", "If $\\mu(x) = x^2 - x + 1$, then $A^6 = I$", "If $\\mu(x) = x^2 + x + 1$, then $A^3 = I$"], "a": [0, 2, 3], "multi": true, "e": "$A^2 = -I \\Rightarrow A^4 = I$ (1 true); $(x^2-x+1)(x+1) = x^3+1 \\Rightarrow A^6 = I$ (3 true); $(x^2+x+1)(x-1) = x^3-1 \\Rightarrow A^3 = I$ (4 true)."}, {"id": "C_2026_62", "part": "C", "subject": "Mathematical Statistics", "topic": "Bayes Classifier · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Consider two populations $\\pi_1, \\pi_2$ with associated densities $f_1(x) = 1$, $0<x<1$ and $f_2(x) = 6x(1-x)$, $0<x<1$, respectively. The prior probabilities of $\\pi_1$ and $\\pi_2$ are equal. For the Bayes classifier under 0-1 loss function, which of the following statements is/are true?", "o": ["Classify $x$ to $\\pi_2$ if and only if $x \\in \\left(\\frac{3-\\sqrt{3}}{6}, \\frac{3+\\sqrt{3}}{6}\\right)$", "Classify $x$ to $\\pi_2$ if and only if $x \\in \\left(\\frac{3+\\sqrt{3}}{6}, 1\\right)$", "Classify $x$ to $\\pi_1$ if and only if $x \\in \\left(0, \\frac{3+\\sqrt{3}}{6}\\right)$", "The probability of misclassifying $x$ to $\\pi_2$ is $\\frac{1}{\\sqrt{3}}$"], "a": [0, 3], "multi": true, "e": "$6x(1-x) > 1 \\iff x \\in \\left(\\frac{3-\\sqrt{3}}{6}, \\frac{3+\\sqrt{3}}{6}\\right)$, and the interval width is $\\frac{2\\sqrt{3}}{6} = \\frac{1}{\\sqrt{3}}$."}, {"id": "C_2026_63", "part": "C", "subject": "Operations Research", "topic": "Linear Programming Feasible Region · CSIR-NET June 2026", "exam": "CSIR-NET JUNE 2026 (17/07/2026)", "q": "Consider the linear programming problem (LPP): Maximize/Minimize $z = x_1 + 2x_2 + x_3$ subject to $3x_1 + x_2 + x_3 \\le 4$, $2x_2 - x_3 \\ge 2$, $x_1 + 5x_3 \\le 0$, $x_1, x_2, x_3 \\ge 0$. Which of the following statements is/are true?", "o": ["(0, 1, 0) is a vertex of the feasible region of the LPP", "(0, 3, 0) is a point in the feasible region of the LPP", "The minimum value of the LPP is 2", "The maximum value of the LPP is 8"], "a": [0, 2], "multi": true, "e": "With $x_1, x_3 \\ge 0$ and $x_1 + 5x_3 \\le 0$, we get $x_1 = x_3 = 0$ and $1 \\le x_2 \\le 4$; $(0,1,0)$ is a vertex with minimum $z = 2$."}]};
+
+let state = {
+  view: "home",
+  year: null,
+  month: null,
+  testMode: "partA",
+  qIndex: 0,
+  answers: {},
+  submitted: false
+};
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function typeset() {
+  if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+    window.MathJax.typesetPromise().catch(() => {});
+  }
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+function renderHome() {
+  state.view = "home";
+  state.year = null;
+  state.month = null;
+  const years = Object.keys(ARCHIVE_DATA).sort();
+  const root = document.getElementById("appRoot");
+  root.innerHTML = `
+    <section class="hero">
+      <h1>MATHAVIX CSIR-NET PYQs (2015–2026) &amp; Test Series</h1>
+      <p>Complete combined hub with 77 individual PDFs + 3 merged archive PDFs (2,153 pages) and interactive Part A, Part B, Part C &amp; Full Mock practice.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <button class="btn primary" onclick="openTestSeries('partA')">Part A Test</button>
+        <button class="btn primary" onclick="openTestSeries('partB')">Part B Test</button>
+        <button class="btn primary" onclick="openTestSeries('partC')">Part C Test</button>
+        <button class="btn primary" onclick="openTestSeries('full')">Part A+B+C Full Mock</button>
+      </div>
+    </section>
+
+    <div class="section-title">CSIR NET PYQs · Year-Wise (2015 to 2026)</div>
+    <div class="card">
+      <div class="year-grid">
+        ${years.map(y => `
+          <button class="btn" style="padding:14px 10px;text-align:center" onclick="openYear('${y}')">
+            <div style="font-size:16px;font-weight:900">${y}</div>
+            <div class="muted" style="margin-top:4px">June · Dec</div>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="section-title">Merged Archive PDFs (2,153 Pages)</div>
+    <div class="card">
+      ${MERGED_ARCHIVES.map(m => `
+        <a class="file-link" href="./${encodeURIComponent(m.file)}" target="_blank" rel="noopener">
+          <span><b>${esc(m.label)}</b><br><span class="muted">${esc(m.file)} · ${m.pages} pages</span></span>
+          <span style="color:var(--gold2);font-weight:800">OPEN ↗</span>
+        </a>
+      `).join("")}
+    </div>
+  `;
+}
+
+function openYear(yr) {
+  state.view = "year";
+  state.year = String(yr);
+  state.month = null;
+  const yrObj = ARCHIVE_DATA[state.year] || {};
+  const root = document.getElementById("appRoot");
+  root.innerHTML = `
+    <button class="btn" onclick="renderHome()">← Back to Years (2015–2026)</button>
+    <div class="section-title">Year ${esc(state.year)} · Select Month</div>
+    <div class="month-grid">
+      ${["June", "December"].map(m => {
+        const info = yrObj[m] || { note: "No Record Available", pyqs: [], keys: [] };
+        const totalFiles = (info.pyqs?.length || 0) + (info.keys?.length || 0);
+        return `
+          <div class="card" style="cursor:pointer" onclick="openMonth('${state.year}', '${m}')">
+            <div style="font-size:18px;font-weight:900;margin-bottom:6px">${m} ${esc(state.year)}</div>
+            <div class="muted">${esc(info.note || "No Record Available")}</div>
+            <div style="margin-top:10px">
+              ${totalFiles ? `<span class="btn active" style="padding:5px 10px;font-size:12px">${totalFiles} PDF(s) Available →</span>` : `<span class="badge-none">No Record Available</span>`}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function openMonth(yr, mo) {
+  state.view = "month";
+  state.year = String(yr);
+  state.month = mo;
+  const info = ARCHIVE_DATA[state.year]?.[mo] || { note: "No Record Available", pyqs: [], keys: [] };
+  const pyqs = info.pyqs || [];
+  const keys = info.keys || [];
+  const root = document.getElementById("appRoot");
+
+  root.innerHTML = `
+    <button class="btn" onclick="openYear('${state.year}')">← Back to ${esc(state.year)} Months</button>
+    <div class="section-title">${esc(mo)} ${esc(state.year)} · PYQ &amp; Answer Key</div>
+    <p class="muted" style="margin-bottom:12px">${esc(info.note || "")}</p>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0">PYQ Section (Question Papers)</div>
+      ${pyqs.length ? pyqs.map(p => `
+        <a class="file-link" href="./${encodeURIComponent(p.file)}" target="_blank" rel="noopener">
+          <span><b>${esc(p.title)}</b><br><span class="muted">${esc(p.file)}</span></span>
+          <span style="color:var(--gold2);font-weight:800">OPEN ↗</span>
+        </a>
+      `).join("") : `<div class="badge-none">No Record Available</div>`}
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0">Answer Key Section</div>
+      ${keys.length ? keys.map(k => `
+        <a class="file-link" href="./${encodeURIComponent(k.file)}" target="_blank" rel="noopener">
+          <span><b>${esc(k.title)}</b><br><span class="muted">${esc(k.file)}</span></span>
+          <span style="color:var(--gold2);font-weight:800">OPEN ↗</span>
+        </a>
+      `).join("") : `<div class="badge-none">No Record Available</div>`}
+    </div>
+  `;
+}
+
+function getTestPool(mode) {
+  if (mode === "partA") return QUESTIONS.partA;
+  if (mode === "partB") return QUESTIONS.partB;
+  if (mode === "partC") return QUESTIONS.partC;
+  return [...QUESTIONS.partA, ...QUESTIONS.partB, ...QUESTIONS.partC];
+}
+
+function openTestSeries(mode) {
+  state.view = "test";
+  state.testMode = mode;
+  state.qIndex = 0;
+  state.answers = {};
+  state.submitted = false;
+  renderTestView();
+}
+
+function selectOption(qid, idx, isMulti) {
+  if (!isMulti) {
+    state.answers[qid] = idx;
+  } else {
+    const cur = new Set(Array.isArray(state.answers[qid]) ? state.answers[qid] : []);
+    if (cur.has(idx)) cur.delete(idx); else cur.add(idx);
+    state.answers[qid] = Array.from(cur).sort((a, b) => a - b);
+  }
+  renderTestView();
+}
+
+function scoreQuestion(q, ans) {
+  if (ans === undefined || ans === null) return 0;
+  if (q.multi) {
+    const chosen = Array.isArray(ans) ? ans : [];
+    const right = q.a;
+    const same = chosen.length === right.length && chosen.every((v, i) => v === right[i]);
+    return same ? 4.75 : 0;
+  }
+  const pos = q.part === "A" ? 2 : 2;
+  const neg = q.part === "A" ? -0.5 : -0.5;
+  return ans === q.a ? pos : neg;
+}
+
+function renderTestView() {
+  const pool = getTestPool(state.testMode);
+  const q = pool[state.qIndex] || pool[0];
+  const root = document.getElementById("appRoot");
+
+  let totalScore = 0;
+  if (state.submitted) {
+    pool.forEach(item => { totalScore += scoreQuestion(item, state.answers[item.id]); });
+  }
+
+  const userAns = state.answers[q.id];
+
+  root.innerHTML = `
+    <button class="btn" onclick="renderHome()">← Home</button>
+    <div class="section-title">CSIR-NET Test Series</div>
+
+    <div class="tabs">
+      ${[
+        ["partA", "Part A"],
+        ["partB", "Part B"],
+        ["partC", "Part C (MSQ)"],
+        ["full", "Part A+B+C Full Mock"]
+      ].map(([m, label]) => `
+        <button class="btn ${state.testMode === m ? "active" : ""}" onclick="openTestSeries('${m}')">${label}</button>
+      `).join("")}
+    </div>
+
+    ${state.submitted ? `
+      <div class="card">
+        <div style="font-size:18px;font-weight:900;color:var(--gold2)">Test Submitted · Score: ${totalScore.toFixed(2)}</div>
+        <div class="muted" style="margin-top:4px">Review each question below with full step-by-step explanations.</div>
+      </div>
+    ` : ""}
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span class="muted">Question ${state.qIndex + 1} of ${pool.length} · Part ${esc(q.part)} · ${esc(q.exam)}</span>
+        <span class="muted">${esc(q.topic)}</span>
+      </div>
+
+      <div class="q-box">${esc(q.q)}</div>
+
+      ${q.o.map((optText, i) => {
+        const checked = q.multi
+          ? (Array.isArray(userAns) && userAns.includes(i))
+          : (userAns === i);
+        return `
+          <label class="opt" onclick="selectOption('${q.id}', ${i}, ${q.multi})">
+            <input type="${q.multi ? "checkbox" : "radio"}" ${checked ? "checked" : ""} onchange="event.stopPropagation()">
+            <span><b>${String.fromCharCode(65 + i)}.</b> ${esc(optText)}</span>
+          </label>
+        `;
+      }).join("")}
+
+      ${state.submitted ? `
+        <div class="sol-box">
+          <b>Correct Answer:</b> ${q.multi ? q.a.map(i => String.fromCharCode(65 + i)).join(", ") : String.fromCharCode(65 + q.a)}<br>
+          <b>Solution:</b> ${esc(q.e)}
+        </div>
+      ` : ""}
+
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn" onclick="if(state.qIndex>0){state.qIndex--;renderTestView();}">← Previous</button>
+        <button class="btn" onclick="if(state.qIndex<${pool.length-1}){state.qIndex++;renderTestView();}">Next →</button>
+        <button class="btn primary" onclick="state.submitted=true;renderTestView();">Submit &amp; View Solutions</button>
+      </div>
+    </div>
+  `;
+  typeset();
+}
+
+renderHome();
+</script>
+</body>
+</html>
